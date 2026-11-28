@@ -15,14 +15,17 @@ description=
 description=[h2]Supported mods[/h2]
 description=Enable the corresponding aircraft mod to carry its aircraft on either semitrailer.
 description=[list]
-description=[*]Project Aces - General Dynamics F-16CM Block 40 Fighting Falcon
-description=[*]Project Aces - Dassault Rafale B
-description=[*]Cessna 172 Plane Pack - Flyable Aircraft (Cessna 172, PA-18 Super Cub and Midwest Hornet)
-description=[*]MiG-29 Jet - BETA
-description=[*]UH-1B Helicopter
-description=[*]MH-92 Nightfang
-description=[*]AH-1 SuperCobra
-description=[*]Autotsar Tuning Atelier - Petyarbuilt 379 [B42] (standard cab, Sleeper and Sleeper Long, via the semitrailer coupling menu)
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824481785]Project Aces - General Dynamics F-16CM Block 40 Fighting Falcon[/url]
+description=[*]Project Aces - Dassault Rafale B (local build)
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794278331]Cessna 172 Plane Pack - Flyable Aircraft[/url] (Cessna 172, PA-18 Super Cub and Midwest Hornet)
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790837432]MiG-29 Jet - BETA[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3409723807]UH-1B Helicopter[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3786074122]MH-92 Nightfang[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3814489502]AH-1 SuperCobra[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3403314193]Autotsar Tuning Atelier - Petyarbuilt 379 [B42][/url] (standard cab, Sleeper and Sleeper Long, via the semitrailer coupling menu)
 description=[/list]
+description=
+description=[h2]Source code[/h2]
+description=[url=https://github.com/i218/AceProject-Highway]AceProject - Highway on GitHub[/url]
 tags=Build 42;Multiplayer;Vehicles
 visibility=public
