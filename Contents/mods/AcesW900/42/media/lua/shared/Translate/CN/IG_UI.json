@@ -1,0 +1,22 @@
+{
+  "IGUI_AcesW900_menu": "飞机运输半挂车",
+  "IGUI_AcesW900_load": "装载航空器",
+  "IGUI_AcesW900_loadAircraft": "装载 %1",
+  "IGUI_AcesW900_left": "向左卸载",
+  "IGUI_AcesW900_right": "向右卸载",
+  "IGUI_AcesW900_rear": "向后卸载",
+  "IGUI_AcesW900_unavailable": "货运服务不可用",
+  "IGUI_AcesW900_tooFar": "请站在同一层的挂车旁",
+  "IGUI_AcesW900_unsafeAircraft": "请将航空器停在附近、熄火并离开座舱",
+  "IGUI_AcesW900_missingAircraft": "请启用此航空器的模组后再卸载。货物已保留。",
+  "IGUI_AcesW900_unsafeGround": "卸载区必须有开阔、坚实的地面",
+  "IGUI_AcesW900_stop": "停车并站在挂车旁",
+  "IGUI_AcesW900_busy": "等待运输确认",
+  "IGUI_AcesW900_error": "运输暂停，货物记录已保留。",
+  "IGUI_AcesW900_empty": "挂车为空",
+  "IGUI_VehiclePartAcesW900ToolboxL": "左侧工具箱",
+  "IGUI_VehiclePartAcesW900ToolboxR": "右侧工具箱",
+  "IGUI_AcesW900_cartLeft": "卸载已保存的左侧手推车",
+  "IGUI_AcesW900_cartRight": "卸载已保存的右侧手推车",
+  "IGUI_AcesW900_couplePetyarbuilt": "连接到牵引车 %1"
+}

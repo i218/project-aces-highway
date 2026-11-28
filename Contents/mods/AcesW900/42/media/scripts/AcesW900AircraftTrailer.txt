@@ -1,0 +1,253 @@
+module Base
+{
+    model AcesW900TiedownsF16 { mesh = AcesW900TiedownsF16, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsF16Extended { mesh = AcesW900TiedownsF16Extended, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900CoveredRafale { mesh = AcesW900CoveredRafale, texture = Vehicles/AcesW900CoveredRafale, shader = vsc_surface, static = true, invertX = false, }
+    model AcesW900PackedRafale { mesh = AcesW900PackedRafale, texture = Vehicles/AcesW900PackedRafale, shader = vsc_surface, static = true, invertX = false, }
+    model AcesW900TiedownsCessna172 { mesh = AcesW900TiedownsCessna172, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsPA18SuperCub { mesh = AcesW900TiedownsPA18SuperCub, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsMidwestHornet { mesh = AcesW900TiedownsMidwestHornet, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsMiG29 { mesh = AcesW900TiedownsMiG29, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsUH1BHuey { mesh = AcesW900TiedownsUH1BHuey, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsMH92Nightfang { mesh = AcesW900TiedownsMH92Nightfang, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsMH92NightfangExtended { mesh = AcesW900TiedownsMH92NightfangExtended, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsAH1SuperCobra { mesh = AcesW900TiedownsAH1SuperCobra, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+
+    model AcesW900AircraftDeck
+    {
+        mesh = AcesW900AircraftDeck,
+        texture = Vehicles/AcesW900AircraftDeck,
+        shader = vehicle,
+        static = true,
+        scale = 1.0,
+    }
+
+    model AcesW900CoveredF16
+    {
+        mesh = AcesW900CoveredF16,
+        texture = Vehicles/AcesW900CoveredF16,
+        shader = vsc_surface,
+        static = true,
+        invertX = false,
+        scale = 1.0,
+    }
+
+    /* Source model references for clients without Zombie Buddy. */
+    model AcesW900PortableMH92Nightfang1 { mesh = vehicles/VX9NJ_Airframe|VX9NJ_Body, texture = Vehicles/VX9NJ_Skin, static = true, invertX = false, }
+    model AcesW900PortableMH92Nightfang2 { mesh = vehicles/VX9NJ_Airframe|VX9NJ_Cockpit, texture = Vehicles/VX9NJ_Skin, static = true, invertX = false, }
+    model AcesW900PortableMH92Nightfang3 { mesh = vehicles/VX9NJ_Rotor|VX9NJ_Hub, texture = Vehicles/VX9NJ_Skin, static = true, invertX = false, }
+    model AcesW900PortableMH92Nightfang4 { mesh = vehicles/VX9NJ_Rotor|VX9NJ_SwashRing, texture = Vehicles/VX9NJ_Skin, static = true, invertX = false, }
+    model AcesW900PortableUH1BHuey1 { mesh = Vehicles/UH1BHuey|UH1BHuey, texture = Vehicles/Vehicle_UH1BMain, static = true, invertX = false, }
+    model AcesW900PortableUH1BHuey2 { mesh = Vehicles/UH1BHuey|UH1BHueyHood, texture = Vehicles/Vehicle_UH1BMain, static = true, invertX = false, }
+    model AcesW900PortableUH1BHuey3 { mesh = Vehicles/UH1BHuey|UH1BHueyDoorFrontRight, texture = Vehicles/Vehicle_UH1BMain, static = true, invertX = false, }
+    model AcesW900PortableUH1BHuey4 { mesh = Vehicles/UH1BHuey|UH1BHueyDoorFrontLeft, texture = Vehicles/Vehicle_UH1BMain, static = true, invertX = false, }
+    model AcesW900PortableUH1BHuey5 { mesh = Vehicles/UH1BHuey|UH1BHueyDoorRearLeft, texture = Vehicles/Vehicle_UH1BMain, static = true, invertX = false, }
+    model AcesW900PortableUH1BHuey6 { mesh = Vehicles/UH1BHuey|UH1BHueyDoorRearRight, texture = Vehicles/Vehicle_UH1BMain, static = true, invertX = false, }
+    model AcesW900PortableMiG291 { mesh = vehicles/Vehicles_VX12Razor|VX12Razor_Body, texture = Vehicles/Vehicles_VX12Razor_Shell, static = true, invertX = false, }
+    model AcesW900PortableMiG292 { mesh = vehicles/Vehicles_VX12Razor|VX12Razor_GearDown, texture = Vehicles/Vehicles_VX12Razor_Shell, static = true, invertX = false, }
+    model AcesW900PortableCessna1721 { mesh = vehicles/Vehicles_Cessna172|Cessna172_Body, texture = Vehicles/Vehicles_Cessna172_Shell, static = true, invertX = false, }
+    model AcesW900PortableCessna1722 { mesh = vehicles/Vehicles_Cessna172|Cessna172_Prop, texture = Vehicles/Vehicles_Cessna172_Shell, static = true, invertX = false, }
+    model AcesW900PortableMidwestHornet1 { mesh = vehicles/Vehicles_MidwestHornet|MidwestHornet_Body, texture = Vehicles/Vehicles_MidwestHornet_Shell, static = true, invertX = false, }
+    model AcesW900PortableMidwestHornet2 { mesh = vehicles/Vehicles_MidwestHornet|MidwestHornet_Prop, texture = Vehicles/Vehicles_MidwestHornet_Shell, static = true, invertX = false, }
+    model AcesW900PortableMidwestHornet3 { mesh = vehicles/Vehicles_MidwestHornet|MidwestHornet_Rotor, texture = Vehicles/Vehicles_MidwestHornet_Shell, static = true, invertX = false, }
+    model AcesW900PortablePA18SuperCub1 { mesh = vehicles/Vehicles_PA18SuperCub|PA18SuperCub_Body, texture = Vehicles/Vehicles_PA18SuperCub_Shell, static = true, invertX = false, }
+    model AcesW900PortablePA18SuperCub2 { mesh = vehicles/Vehicles_PA18SuperCub|PA18SuperCub_Prop, texture = Vehicles/Vehicles_PA18SuperCub_Shell, static = true, invertX = false, }
+    model AcesW900PortableAH1SuperCobra1 { mesh = vehicles/AH1SC_Airframe|AH1SC_Body, texture = Vehicles/AH1SC_Skin, static = true, invertX = false, }
+    model AcesW900PortableAH1SuperCobra2 { mesh = vehicles/AH1SC_Rotor|AH1SC_Hub, texture = Vehicles/AH1SC_Skin, static = true, invertX = false, }
+
+    template vehicle AcesW900TrailerBase
+    {
+        skin { texture = Vehicles/AcesW900AircraftDeck, }
+        mechanicType = 2,
+        mass = 3400,
+        extents = 3.54 1.24 14.65,
+        physicsChassisShape = 3.54 0.28 13.58,
+        centerOfMassOffset = 0 0.26 0,
+        shadowExtents = 3.54 14.65,
+        shadowOffset = 0 0,
+        maxSpeed = 60,
+        brakingForce = 1,
+        stoppingMovementForce = 1,
+        rollInfluence = 0.15,
+        suspensionStiffness = 40,
+        suspensionCompression = 4.83,
+        suspensionDamping = 3.88,
+        maxSuspensionTravelCm = 15,
+        suspensionRestLength = 0.18,
+        wheelFriction = 1.0,
+        frontEndHealth = 150,
+        rearEndHealth = 150,
+        frontEndDurability = 450,
+        rearEndDurability = 600,
+        seats = 0,
+        wheel FrontLeft  { front = false, offset =  1.37 -0.28 -3.74, radius = 0.44, width = 0.34, }
+        wheel FrontRight { front = false, offset = -1.37 -0.28 -3.74, radius = 0.44, width = 0.34, }
+        wheel RearLeft   { front = false, offset =  1.37 -0.28 -4.79, radius = 0.44, width = 0.34, }
+        wheel RearRight  { front = false, offset = -1.37 -0.28 -4.79, radius = 0.44, width = 0.34, }
+        template = Tire/part/TireFrontLeft,
+        template = Tire/part/TireFrontRight,
+        template = Tire/part/TireRearLeft,
+        template = Tire/part/TireRearRight,
+        part TireFrontLeft
+        {
+            model InflatedTirePlusWheel { file = Rotators.TrailerVanFrontWheelLeft, scale = 1.08, }
+        }
+        part TireFrontRight
+        {
+            model InflatedTirePlusWheel { file = Rotators.TrailerVanFrontWheelRight, scale = 1.08, }
+        }
+        part TireRearLeft
+        {
+            model InflatedTirePlusWheel { file = Rotators.TrailerVanRearWheelLeft, scale = 1.08, }
+        }
+        part TireRearRight
+        {
+            model InflatedTirePlusWheel { file = Rotators.TrailerVanRearWheelRight, scale = 1.08, }
+        }
+        template = Suspension/part/SuspensionFrontLeft,
+        template = Suspension/part/SuspensionFrontRight,
+        template = Suspension/part/SuspensionRearLeft,
+        template = Suspension/part/SuspensionRearRight,
+        area TireFrontLeft  { xywh =  1.75 -3.74 1 1, }
+        area TireFrontRight { xywh = -1.75 -3.74 1 1, }
+        area TireRearLeft   { xywh =  1.75 -4.79 1 1, }
+        area TireRearRight  { xywh = -1.75 -4.79 1 1, }
+        part AcesW900Cargo
+        {
+            category = nodisplay,
+            model covered { file = AcesW900CoveredF16, scale = 1.0, }
+            model wrap { file = AcesW900TiedownsF16, scale = 1.0, }
+            model rafale { file = AcesW900CoveredRafale, scale = 1.0, }
+            model nightfang1 { file = AcesW900PortableMH92Nightfang1, scale = 2.5, offset = 0 0.927 -1.5, rotate = 0 0 0, }
+            model nightfang2 { file = AcesW900PortableMH92Nightfang2, scale = 2.5, offset = 0 0.927 -1.5, rotate = 0 0 0, }
+            model nightfang3 { file = AcesW900PortableMH92Nightfang3, scale = 2.5, offset = 0.0358 0.927 -0.7461, rotate = 0 0 0, }
+            model nightfang4 { file = AcesW900PortableMH92Nightfang4, scale = 2.5, offset = 0 0.927 -1.5, rotate = 0 0 0, }
+            model huey1 { file = AcesW900PortableUH1BHuey1, scale = 0.1, offset = 0 0.40182 2.1, rotate = 0 0 0, }
+            model huey2 { file = AcesW900PortableUH1BHuey2, scale = 0.1, offset = 0 0.40182 2.1, rotate = -90 0 0, }
+            model huey3 { file = AcesW900PortableUH1BHuey3, scale = 0.1, offset = 0 0.40182 2.1, rotate = -90 0 0, }
+            model huey4 { file = AcesW900PortableUH1BHuey4, scale = 0.1, offset = 0 0.40182 2.1, rotate = -90 0 0, }
+            model huey5 { file = AcesW900PortableUH1BHuey5, scale = 0.1, offset = 0 0.40182 2.1, rotate = -90 0 0, }
+            model huey6 { file = AcesW900PortableUH1BHuey6, scale = 0.1, offset = 0 0.40182 2.1, rotate = -90 0 0, }
+            model mig1 { file = AcesW900PortableMiG291, scale = 4, offset = 0 2.642 0, rotate = 0 0 0, }
+            model mig2 { file = AcesW900PortableMiG292, scale = 4, offset = 0 2.642 0, rotate = 0 0 0, }
+            model cessna1 { file = AcesW900PortableCessna1721, scale = 3.0625, offset = 0 1.740313 1.6, rotate = 0 0 0, }
+            model cessna2 { file = AcesW900PortableCessna1722, scale = 3.0625, offset = 0 1.740313 1.6, rotate = 0 0 0, }
+            model hornet1 { file = AcesW900PortableMidwestHornet1, scale = 3.0625, offset = 0 1.326875 0.5, rotate = 0 0 0, }
+            model hornet2 { file = AcesW900PortableMidwestHornet2, scale = 3.0625, offset = 0 1.326875 0.5, rotate = 0 0 0, }
+            model hornet3 { file = AcesW900PortableMidwestHornet3, scale = 3.0625, offset = -0 2.182675 0.3091, rotate = 0 0 0, }
+            model cub1 { file = AcesW900PortablePA18SuperCub1, scale = 3.0625, offset = 0 1.752563 1.15, rotate = 0 0 0, }
+            model cub2 { file = AcesW900PortablePA18SuperCub2, scale = 3.0625, offset = 0 1.752563 1.15, rotate = 0 0 0, }
+            model cobra1 { file = AcesW900PortableAH1SuperCobra1, scale = 2.5, offset = 0 0.9269975 0, rotate = 0 0 0, }
+            model cobra2 { file = AcesW900PortableAH1SuperCobra2, scale = 2.5, offset = 0 0.9269975 0, rotate = 0 0 0, }
+            model cessnaTies { file = AcesW900TiedownsCessna172, scale = 1.0, }
+            model cubTies { file = AcesW900TiedownsPA18SuperCub, scale = 1.0, }
+            model hornetTies { file = AcesW900TiedownsMidwestHornet, scale = 1.0, }
+            model migTies { file = AcesW900TiedownsMiG29, scale = 1.0, }
+            model hueyTies { file = AcesW900TiedownsUH1BHuey, scale = 1.0, }
+            model nightfangTies { file = AcesW900TiedownsMH92Nightfang, scale = 1.0, }
+            model cobraTies { file = AcesW900TiedownsAH1SuperCobra, scale = 1.0, }
+            lua { create = AcesW900.initCargo, init = AcesW900.initCargo, }
+        }
+        area AcesW900ToolboxL { xywh =  1.88 2.04 0.65 1.30, }
+        area AcesW900ToolboxR { xywh = -1.88 2.04 0.65 1.30, }
+        /* Left and Right in a door ID make the native key roll treat it as a side door into the cab. */
+        part AcesW900ToolboxL
+        {
+            category = bodywork,
+            area = AcesW900ToolboxL,
+            itemType = Base.TrunkDoor,
+            door { }
+            container { capacity = 25, conditionAffectsCapacity = false, test = AcesW900.toolboxAccess, }
+            anim Open { sound = VehicleTrunkOpenStandard, }
+            anim Close { sound = VehicleTrunkCloseStandard, }
+            anim Lock { sound = VehicleTrunkLockStandard, }
+            anim Unlock { sound = VehicleTrunkUnlockStandard, }
+            anim IsLocked { sound = VehicleDoorIsLockedStandard, }
+            lua { create = Vehicles.Create.TrunkDoor, use = Vehicles.Use.TrunkDoor, }
+        }
+        part AcesW900ToolboxR
+        {
+            category = bodywork,
+            area = AcesW900ToolboxR,
+            itemType = Base.TrunkDoor,
+            door { }
+            container { capacity = 25, conditionAffectsCapacity = false, test = AcesW900.toolboxAccess, }
+            anim Open { sound = VehicleTrunkOpenStandard, }
+            anim Close { sound = VehicleTrunkCloseStandard, }
+            anim Lock { sound = VehicleTrunkLockStandard, }
+            anim Unlock { sound = VehicleTrunkUnlockStandard, }
+            anim IsLocked { sound = VehicleDoorIsLockedStandard, }
+            lua { create = Vehicles.Create.TrunkDoor, use = Vehicles.Use.TrunkDoor, }
+        }
+        attachment trailerTruck
+        {
+            offset = 0 0.37 7.12,
+            rotate = 0 0 0,
+            canAttach = trailerTruck,
+            updateconstraint = false,
+        }
+    }
+
+    model AcesW900ExtendedDeck
+    {
+        mesh = AcesW900ExtendedDeck,
+        texture = Vehicles/AcesW900AircraftDeck,
+        shader = vehicle,
+        static = true,
+    }
+
+    model AcesW900PackedF16
+    {
+        mesh = AcesW900PackedF16,
+        texture = Vehicles/AcesW900PackedCargo,
+        shader = vsc_surface,
+        static = true,
+        invertX = false,
+    }
+
+    vehicle AcesW900AircraftTrailer
+    {
+        template! = Base.AcesW900TrailerBase,
+        model { file = AcesW900AircraftDeck, scale = 1.0, offset = 0 0 0, }
+    }
+
+    vehicle AcesW900AircraftTrailerExtended
+    {
+        template! = Base.AcesW900TrailerBase,
+        model { file = AcesW900ExtendedDeck, scale = 1.0, offset = 0 0 0, }
+        mass = 3900,
+        extents = 4.28 1.24 17.40,
+        useChassisPhysicsCollision = false,
+        physics box { offset = 0 0.265 0.61, extents = 4.28 0.28 14.81, rotate = 0 0 0, }
+        shadowExtents = 4.28 14.81,
+        shadowOffset = 0 0.61,
+        wheel FrontLeft  { front = false, offset =  1.644 -0.28 -3.74, radius = 0.44, width = 0.34, }
+        wheel FrontRight { front = false, offset = -1.644 -0.28 -3.74, radius = 0.44, width = 0.34, }
+        wheel RearLeft   { front = false, offset =  1.644 -0.28 -4.79, radius = 0.44, width = 0.34, }
+        wheel RearRight  { front = false, offset = -1.644 -0.28 -4.79, radius = 0.44, width = 0.34, }
+        area TireFrontLeft  { xywh =  2.10 -3.74 1 1, }
+        area TireFrontRight { xywh = -2.10 -3.74 1 1, }
+        area TireRearLeft   { xywh =  2.10 -4.79 1 1, }
+        area TireRearRight  { xywh = -2.10 -4.79 1 1, }
+        area AcesW900ToolboxL { xywh =  2.26 2.407 0.65 1.53, }
+        area AcesW900ToolboxR { xywh = -2.26 2.407 0.65 1.53, }
+        part AcesW900Cargo
+        {
+            model covered { file = AcesW900PackedF16, scale = 1.0, }
+            model wrap { file = AcesW900TiedownsF16Extended, scale = 1.0, }
+            model rafale { file = AcesW900PackedRafale, scale = 1.0, }
+            model nightfang1 { file = AcesW900PortableMH92Nightfang1, scale = 2.5, offset = 0 0.927 0, rotate = 0 0 0, }
+            model nightfang2 { file = AcesW900PortableMH92Nightfang2, scale = 2.5, offset = 0 0.927 0, rotate = 0 0 0, }
+            model nightfang3 { file = AcesW900PortableMH92Nightfang3, scale = 2.5, offset = 0.0358 0.927 0.7539, rotate = 0 0 0, }
+            model nightfang4 { file = AcesW900PortableMH92Nightfang4, scale = 2.5, offset = 0 0.927 0, rotate = 0 0 0, }
+            model nightfangTies { file = AcesW900TiedownsMH92NightfangExtended, scale = 1.0, }
+        }
+        attachment trailerTruck
+        {
+            offset = 0 0.37 8.40,
+            rotate = 0 0 0,
+            canAttach = trailerTruck,
+            updateconstraint = false,
+        }
+    }
+}

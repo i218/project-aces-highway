@@ -1,0 +1,175 @@
+"""Generate the aircraft semitrailer mesh and deck material atlas."""
+from pathlib import Path
+import math
+import sys
+from PIL import Image
+
+root = Path(__file__).resolve().parents[1]
+media = root / "Contents/mods/AcesW900/42/media"
+extended = "--extended" in sys.argv
+crated = "--crated" in sys.argv
+name = "AcesW900CratedAircraft" if crated else "AcesW900ExtendedDeck" if extended else "AcesW900AircraftDeck"
+vertices = []
+triangles = []
+uvs = []
+tile = 48
+palette = [(48, 64, 60), (86, 73, 54), (117, 98, 71), (37, 42, 41),
+           (132, 133, 115), (216, 175, 65), (148, 41, 28), (26, 27, 26),
+           (72, 85, 78), (110, 111, 103), (31, 34, 32), (199, 112, 34),
+           (224, 221, 196)]
+
+
+def triangle(points, color, uv=None):
+    triangles.append(tuple(range(len(vertices), len(vertices) + 3)))
+    vertices.extend(points)
+    coords = uv or ((.5,.5),)*3
+    uvs.extend(((color+.10+.80*u)/len(palette),.10+.80*v) for u,v in coords)
+
+
+def quad(points, color, mapped=False):
+    if mapped:
+        uv = ((0,0),(1,0),(1,1),(0,1))
+        triangle(points[:3], color, uv[:3])
+        triangle((points[0], points[2], points[3]), color, (uv[0],uv[2],uv[3]))
+    else:
+        triangle(points[:3], color)
+        triangle((points[0], points[2], points[3]), color)
+
+
+def beam(center, size, color):
+    x, y, z = center
+    a, b, c = (n / 2 for n in size)
+    p = [(x+dx*a, y+dy*b, z+dz*c)
+         for dx, dy, dz in ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),
+                            (-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))]
+    for indices in ((3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
+        quad([p[i] for i in indices], color, color in {0,1,2,8,9,10})
+
+
+# Vehicle coordinates are X across, Y vertical, Z longitudinal.
+beam((0,.265,0),(3.48,.24,13.58),0)
+for side in (-1,1):
+    beam((side*1.67,.19,0),(.15,.39,13.58),0)
+    beam((side*1.755,.35,0),(.065,.058,13.45),8)
+    beam((side*1.755,.039,0),(.075,.064,13.50),8)
+    beam((side*.89,.06,-.72),(.21,.20,11.90),3)
+    # Landing legs, jack sleeves and footplates.
+    beam((side*.70,-.16,4.45),(.19,.54,.22),8)
+    beam((side*.70,-.445,4.45),(.126,.23,.125),9)
+    beam((side*.70,-.555,4.45),(.32,.060,.36),3)
+    beam((side*1.04,-.02,4.45),(.52,.06,.07),8)
+    beam((side*1.31,-.045,4.34),(.045,.11,.23),9)
+    # Tool cabinet mounted under the side rail, with a recessed lid and latch.
+    beam((side*1.39,-.112,2.04),(.61,.49,1.26),0)
+    beam((side*1.701,-.112,2.04),(.022,.444,1.19),3)
+    beam((side*1.714,-.113,2.04),(.021,.400,1.144),8)
+    for station in (1.65,2.43):
+        beam((side*1.732,.065,station),(.035,.043,.09),9)
+        beam((side*1.36,.143,station),(.54,.086,.07),3)
+    beam((side*1.734,-.142,2.04),(.024,.118,.192),10)
+    beam((side*1.75,-.112,2.04),(.026,.039,.143),9)
+    # Frame web reinforcement, side markers and rub-rail fasteners.
+    for station in (-6.35,-5.6,-3.2,-1.7,0,1.7,3.3,4.8,6.2):
+        beam((side*1.762,.185,station),(.034,.135,.095),8)
+        for height in (.136,.236):
+            beam((side*1.785,height,station),(.013,.022,.025),9)
+    for station in (-6.18,-3.15,.55,4.95,6.25):
+        beam((side*1.778,.274,station),(.041,.065,.225),10)
+        beam((side*1.802,.274,station),(.012,.037,.146),11 if station > -6 else 6)
+    # Reflective conspicuity panels and rear mud flaps.
+    for i, joint in enumerate((-6.05,-5.53,-2.6,-1.55,-.5,.55,1.6,2.65,3.7,4.75,5.8)):
+        beam((side*1.752,.087,joint),(.017,.046,.28),6 if i%2 == 0 else 12)
+    beam((side*1.36,-.18,-5.33),(.52,.31,.048),10)
+    beam((side*1.36,-.043,-5.33),(.61,.036,.071),9)
+    beam((side*1.40,.19,-6.829),(.43,.235,.095),10)
+    for x, color in ((1.54,6),(1.33,6),(1.20,12)):
+        beam((side*x,.217,-6.883),(.095,.078,.016),color)
+    for axle in (-3.74,-4.79):
+        beam((side*1.02,-.075,axle),(.22,.16,.42),3)
+    for end in (-6.6,6.6):
+        beam((side*1.54,.397,end),(.27,.024,.17),5)
+beam((0,.28,-6.82),(3.46,.16,.075),8)
+beam((0,-.025,-6.81),(2.54,.105,.085),8)
+for x in (-1.17,1.17):
+    beam((x,.08,-6.81),(.08,.22,.075),3)
+beam((0,.24,6.95),(1.78,.25,.65),0)
+beam((0,.368,7.08),(1.66,.055,.45),9)
+beam((0,.375,7.12),(.26,.06,.27),4)
+for i in range(57):
+    z = -6.61+i*.236
+    beam((0,.39,z),(3.24,.020,.228),1 if (i*7)%11 < 7 else 2)
+    for x in (-1.36,1.36):
+        beam((x,.401,z),(.027,.002,.027),9)
+for z in (-6.0,-4.79,-3.74,-2.7,-.9,.9,2.7,4.45,6.0):
+    beam((0,.101,z),(3.08,.095,.128),3)
+for z in (-4.79,-3.74):
+    beam((0,-.28,z),(2.68,.14,.14),3)
+
+if extended:
+    vertices[:] = [(x*1.20, y, z*(1.18 if z > 0 else 1)) for x,y,z in vertices]
+
+if crated:
+    vertices.clear()
+    triangles.clear()
+    uvs.clear()
+    for z, length, height in ((1.3, 7.4, 2.1), (-4.1, 3.0, .85)):
+        bottom = .51
+        beam((0, bottom+height/2, z), (2.91, height, length), 1)
+        for side in (-1, 1):
+            beam((side*.94, .453, z), (.24, .105, length+.08), 0)
+            for station in (z-length/2+.08, z, z+length/2-.08):
+                beam((side*1.473, bottom+height/2, station), (.06, height+.03, .14), 2)
+            for y in (bottom+.06, bottom+height-.06):
+                beam((side*1.473, y, z), (.06, .15, length), 2)
+        for station in (z-length*.31, z+length*.31):
+            beam((0, bottom+height+.014, station), (3.03, .025, .085), 5)
+            for side in (-1, 1):
+                beam((side*1.516, bottom+height/2, station), (.026, height, .085), 5)
+                beam((side*1.608, .416, station), (.19, .025, .10), 4)
+
+normals = []
+for a, b, c in triangles:
+    o, p, q = (vertices[i] for i in (a,b,c))
+    u = tuple(p[i]-o[i] for i in range(3))
+    v = tuple(q[i]-o[i] for i in range(3))
+    n = (u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+    length = math.sqrt(sum(value*value for value in n))
+    normals.append(tuple(value/length for value in n))
+
+out = ["xof 0303txt 0032",f"Mesh {name} {{",f"{len(vertices)};",
+       *[f"{x:.5f};{y:.5f};{z:.5f};"+(";" if i == len(vertices)-1 else ",")
+         for i,(x,y,z) in enumerate(vertices)],
+       f"{len(triangles)};",
+       *[f"3;{a},{b},{c};"+(";" if i == len(triangles)-1 else ",")
+         for i,(a,b,c) in enumerate(triangles)],
+       "MeshNormals {",f"{len(normals)};",
+       *[f"{x:.5f};{y:.5f};{z:.5f};"+(";" if i == len(normals)-1 else ",")
+         for i,(x,y,z) in enumerate(normals)],
+       f"{len(normals)};",
+       *[f"3;{i},{i},{i};"+(";" if i == len(normals)-1 else ",")
+         for i in range(len(normals))],"}",
+       "MeshTextureCoords {", f"{len(vertices)};",
+       *[f"{u:.6f};{v:.6f};"+(";" if i == len(uvs)-1 else ",")
+         for i,(u,v) in enumerate(uvs)],"}","}"]
+model_dir = root/"build/cargo-previews/assets" if crated else media/"models_X"
+model_dir.mkdir(parents=True, exist_ok=True)
+(model_dir/(name + ".x")).write_text("\n".join(out)+"\n",encoding="ascii",newline="\n")
+if crated:
+    sys.exit(0)
+
+def texel(x, y):
+    column, u = divmod(x,tile)
+    color = palette[column]
+    grit = (((u*31+y*17+u*y*13)%101)/100-.5) * .12
+    if column in (1,2):
+        grain = math.sin((u+.7*math.sin(y*.18))*2.7) + .5*math.sin(u*6.4+y*.06)
+        grit += grain*.09
+    elif column in (0,8,9):
+        grit += (y/tile-.5)*.14
+    else:
+        grit = 0
+    return (*[max(0,min(255,round(c*(1+grit)))) for c in color],255)
+
+texture = Image.new("RGBA",(len(palette)*tile,tile))
+texture.putdata([texel(x,y) for y in range(tile) for x in range(texture.width)])
+texture.save(media/"textures/Vehicles/AcesW900AircraftDeck.png")

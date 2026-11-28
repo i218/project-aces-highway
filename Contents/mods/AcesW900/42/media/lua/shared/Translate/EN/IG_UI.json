@@ -1,0 +1,22 @@
+{
+  "IGUI_AcesW900_menu": "Aircraft semitrailer",
+  "IGUI_AcesW900_load": "Load aircraft",
+  "IGUI_AcesW900_loadAircraft": "Load %1",
+  "IGUI_AcesW900_left": "Unload left",
+  "IGUI_AcesW900_right": "Unload right",
+  "IGUI_AcesW900_rear": "Unload behind",
+  "IGUI_AcesW900_unavailable": "Cargo service unavailable",
+  "IGUI_AcesW900_tooFar": "Stand beside the trailer on the same level",
+  "IGUI_AcesW900_unsafeAircraft": "Park the aircraft nearby, shut it down and leave the cockpit",
+  "IGUI_AcesW900_missingAircraft": "Enable the aircraft's mod to unload it. The cargo is retained.",
+  "IGUI_AcesW900_unsafeGround": "The unload area needs clear, supported ground",
+  "IGUI_AcesW900_stop": "Stop the trailer and stay beside it",
+  "IGUI_AcesW900_busy": "Waiting for transfer confirmation",
+  "IGUI_AcesW900_error": "Transfer paused. The cargo record is retained.",
+  "IGUI_AcesW900_empty": "Trailer empty",
+  "IGUI_VehiclePartAcesW900ToolboxL": "Left toolbox",
+  "IGUI_VehiclePartAcesW900ToolboxR": "Right toolbox",
+  "IGUI_AcesW900_cartLeft": "Unload stored left cart",
+  "IGUI_AcesW900_cartRight": "Unload stored right cart",
+  "IGUI_AcesW900_couplePetyarbuilt": "Couple to %1"
+}

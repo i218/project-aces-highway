@@ -1,0 +1,4 @@
+[h1]AceProject - Highway 0.0.22[/h1]
+[list]
+[*]When Core's optional Zombie Buddy support is available, the cargo check runs before the unloaded vehicle appears. If the check fails, the trailer keeps its load.
+[/list]

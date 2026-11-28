@@ -1,0 +1,81 @@
+# AceProject - Highway
+
+Aircraft transport for Project Zomboid B42.22, W900 Semi-Truck and Project
+Aces Core 0.0.226 or newer. Enable the add-on on the server and clients in
+multiplayer. Zombie Buddy is optional for new cargo. With its aircraft
+support enabled, Highway verifies the restored vehicle in the world database.
+
+Use the debug vehicle spawn menu on clear, flat ground to create
+`Base.AcesW900AircraftTrailer` or `Base.AcesW900AircraftTrailerExtended`.
+Use the W900 fifth-wheel interaction to couple
+the semitrailer. Stop the truck and trailer, park an empty aircraft nearby, shut
+it down and exit. Right-click the ground by the trailer and choose the
+aircraft semitrailer menu. In multiplayer, reopen the menu after the first
+status reply if it is still waiting.
+
+With Petyarbuilt enabled, align the tractor's fifth wheel below the front of
+either Highway semitrailer. Use **Couple to [tractor]** in the semitrailer
+context menu. It uses the game's standard walking and hitch action.
+
+Unload left, right or behind the trailer on a clear solid surface at the
+same level. The server calculates the location and checks the full aircraft
+footprint. Cargo uses the trailer's persistent vehicle ID and the current
+save's AcesW900Cargo directory. Each trailer holds one aircraft. Compatible
+vehicles include the F-16, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29,
+UH-1B Huey, MH-92 Nightfang and AH-1 SuperCobra when their vehicle scripts are active. If a
+cargo aircraft's mod is disabled, its manifest remains in the trailer until
+the mod is enabled again.
+Cargo loaded in Highway 0.0.22 or earlier still needs Zombie Buddy for its
+first unload. Load it again to use the current format.
+The disassembled variant carries the F-16 with the wings stowed under the
+nose and the fin and stabilizers under the tail. Carts already loaded in
+version 0.0.5 can still be unloaded from the cargo menu.
+Both trailers show aircraft secured with cables. Airframes use their original
+models directly from the enabled aircraft mods. The Cessna keeps its wings fitted.
+The Huey and SuperCobra carry their stowed blades on rubber rollers. The Nightfang
+carries its main blades in two stacks and its tail rotor flat on rubber blocks.
+The stowed parts are visual and the vehicle's saved equipment stays intact.
+Aircraft which overhang the platform keep their original scale.
+The Rafale B uses its covered transport airframe on both trailers. Its wings,
+canards and fin are secured separately on the extended trailer.
+The semitrailer references the original dual-wheel models from W900.
+Each side has a 25-unit toolbox. If the game has not already provided a
+trailer key, check the left toolbox. Its lock is released when the key is placed.
+
+With F-16, Zombie Buddy support and Car Wreck Congestion enabled, one loaded convoy appears on the Muldraugh
+approach to the Dixie pileup. This uses the original Knox wreck zone and runs
+on the world authority. The tractor key is on one of two nearby soldiers. The
+aircraft's access card is in the ignition. A black Petyarbuilt Sleeper can
+appear when that mod is installed.
+
+## Verification
+
+The installed game parser accepted the new vehicle, deck dimensions and
+fifth-wheel attachment. Zombie Buddy recognized the Java component. The
+isolated Lua test covers command routing, rejection of the stock car trailer,
+invalid unload requests and a refused destination. Vehicle movement, save
+recovery in a live world and the multiplayer visual still need an in-game run.
+
+## Build
+
+`tools/Build-Java.ps1` takes the game directory and optionally a JDK directory.
+`tools/build_aircraft_tiedowns.py` generates the transport hardware and stowed rotors.
+Open `artwork/Rafale-Transport/Rafale-Transport.blend` in background Blender and
+run `tools/build_rafale_cargo.py`, passing Highway's `42/media` after `--`, to
+generate the two Rafale transport configurations.
+`tools/build_deck.py` uses Pillow. Run `tools/build_cargo_visual.py` in
+background Blender, passing Railroaded's and this add-on's `42/media`
+directories as the final two arguments. For `tools/render_preview.py`, pass
+this add-on's `42/media`, W900's `common/media` and the output directory.
+For the archived crate preview, run `tools/build_deck.py --crated` and then
+pass `--crates --tractor` to `tools/render_preview.py`.
+For the extended trailer, run `tools/build_deck.py --extended`, then open
+`artwork/F16-Transport/F16-Transport.blend` in background Blender with
+`tools/build_packed_cargo.py`. Pass Highway's `42/media` after `--`.
+Add `--extended` to the preview command to render that variant.
+Add `--tractor` to render the coupled black W900 sleeper.
+Pass the resulting `12-rig-cover-scene.png` and `--icon-scene 13-rig-icon-scene.png`
+to `tools/build_artwork.py` with Bahnschrift and an output directory.
+The add-on install folder is
+`Contents/mods/AcesW900`. File provenance and permissions are in
+`Contents/mods/AcesW900/common/info.license`.

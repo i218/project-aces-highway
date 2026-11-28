@@ -1,0 +1,17 @@
+[h1]AceProject - Highway 0.0.21[/h1]
+Cumulative changes since 0.0.14
+
+[h2]Aircraft transport[/h2]
+[list]
+[*]Both semitrailers can carry the Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29, UH-1B Huey, MH-92 Nightfang, and AH-1 SuperCobra when their aircraft mods are enabled.
+[*]The F-16 is optional. The convoy near the Dixie pileup appears when the F-16 mod and the Car Wreck Congestion event are both enabled.
+[*]Loaded aircraft retain their original scale. Cables cross the airframe from side to side. The Cessna 172 keeps its wings fitted.
+[*]The Huey and SuperCobra carry their removed rotor blades on rubber rollers beneath the fuselage. The Nightfang carries its main blades in two stacks, with the tail rotor flat on rubber blocks and its forward cables routed over the stacks.
+[*]The compact semitrailer carries the Rafale B assembled with a cockpit cover. Its wings, canards, and fin are secured separately on the extended trailer. The wing stack faces inward to clear the nose gear, and the airframe sits 1.90 m farther forward.
+[*]Cargo keeps its aircraft type, equipment, and parked height. It remains saved if its aircraft mod is temporarily disabled.
+[/list]
+
+[h2]Workshop[/h2]
+[list]
+[*]The description lists compatible mods. The gallery shows all nine supported aircraft from above at the same scale, with creator credits.
+[/list]

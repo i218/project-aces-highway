@@ -1,0 +1,22 @@
+{
+  "IGUI_AcesW900_menu": "Полуприцеп для самолёта",
+  "IGUI_AcesW900_load": "Погрузить авиатехнику",
+  "IGUI_AcesW900_loadAircraft": "Погрузить %1",
+  "IGUI_AcesW900_left": "Выгрузить влево",
+  "IGUI_AcesW900_right": "Выгрузить вправо",
+  "IGUI_AcesW900_rear": "Выгрузить назад",
+  "IGUI_AcesW900_unavailable": "Служба перевозки недоступна",
+  "IGUI_AcesW900_tooFar": "Подойдите к полуприцепу на том же уровне",
+  "IGUI_AcesW900_unsafeAircraft": "Припаркуйте авиатехнику рядом, выключите двигатель и выйдите из кабины",
+  "IGUI_AcesW900_missingAircraft": "Для выгрузки включите мод этой авиатехники. Груз сохранён.",
+  "IGUI_AcesW900_unsafeGround": "Для выгрузки нужна свободная площадка с твёрдым покрытием",
+  "IGUI_AcesW900_stop": "Остановите полуприцеп и подойдите к нему",
+  "IGUI_AcesW900_busy": "Ожидание подтверждения перевозки",
+  "IGUI_AcesW900_error": "Перевозка приостановлена. Груз сохранён.",
+  "IGUI_AcesW900_empty": "Полуприцеп пуст",
+  "IGUI_VehiclePartAcesW900ToolboxL": "Левый инструментальный ящик",
+  "IGUI_VehiclePartAcesW900ToolboxR": "Правый инструментальный ящик",
+  "IGUI_AcesW900_cartLeft": "Выгрузить сохранённую левую тележку",
+  "IGUI_AcesW900_cartRight": "Выгрузить сохранённую правую тележку",
+  "IGUI_AcesW900_couplePetyarbuilt": "Сцепить с тягачом %1"
+}

@@ -1,0 +1,12 @@
+require "AcesW900"
+local M = AcesW900
+
+Events.OnClientCommand.Add(function(module, action, player, args)
+    if module ~= M.channel or not player then return end
+    local result = M.handle(player, action, args)
+    sendServerCommand(player, M.channel, "result", {
+        trailer = type(args) == "table" and tonumber(args.trailer) or nil,
+        slot = type(args) == "table" and args.slot or nil,
+        action = action, result = result,
+    })
+end)

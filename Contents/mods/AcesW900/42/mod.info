@@ -1,0 +1,13 @@
+name=AceProject - Highway
+id=AcesW900
+description=Aircraft transport semitrailer for the W900.
+modversion=0.0.23
+versionMin=42.22
+versionMax=42.22
+require=\ProjectAcesCore,\rSemiTruck
+loadModAfter=ZombieBuddy,ProjectAcesCore,AcesJavaBridge,rSemiTruck
+javaJarFile=media/java/AcesW900.jar
+javaPkgName=aces.w900
+ZBVersionMin=2.0.0
+icon=icon.png
+poster=poster.png
