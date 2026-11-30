@@ -9,7 +9,7 @@ description=[*]The Rafale B has a transport cover on both platforms. On the exte
 description=[*]Park the trailer and shut down the aircraft nearby. Leave the cockpit and use [b]Aircraft semitrailer[/b] in the right-click menu. Unload to either side or behind the trailer on clear, solid ground at the same level.
 description=[*]Each trailer has two side toolboxes. If the game does not spawn its key, check the unlocked left toolbox.
 description=[*]New cargo can be loaded and unloaded without Zombie Buddy when the current Project Aces Core is enabled. Cargo loaded in 0.0.22 or earlier needs Zombie Buddy for its first unload.
-description=[*]With the F-16, Zombie Buddy support and Car Wreck Congestion enabled, find one loaded convoy on the approach to the Dixie pileup. One soldier carries the tractor key. The F-16's access card is in the ignition.
+description=[*]With the F-16 and Car Wreck Congestion enabled, find one loaded convoy on the approach to the Dixie pileup. One soldier carries the tractor key. The F-16's access card is in the ignition.
 description=[/list]
 description=
 description=[h2]Supported mods[/h2]
@@ -30,6 +30,6 @@ description=[url=https://github.com/i218/AceProject-Highway]AceProject - Highway
 description=
 description=[h2]Workshop ID / Mod ID[/h2]
 description=Workshop ID: [b]3847494870[/b]
-description=Mod ID: [b]AcesW900[/b]
+description=Mod ID: [b]AceProjectHighway[/b]
 tags=Build 42;Multiplayer;Vehicles
 visibility=public

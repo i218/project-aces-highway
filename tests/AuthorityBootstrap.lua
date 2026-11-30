@@ -4,7 +4,7 @@ local trailer = { getScriptName=function() return "Base.AcesW900AircraftTrailer"
 local extended = { getScriptName=function() return "Base.AcesW900AircraftTrailerExtended" end }
 local stock = { getScriptName=function() return "Base.SemiTrailerCartrailer" end }
 local aircraft = {}
-local token = string.rep("a",36)
+local token = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 local square = {getZ=function() return 0 end}
 local player = {getCurrentSquare=function() return square end, isDead=function() return false end,
     getX=function() return 0 end, getY=function() return 0 end}
@@ -21,8 +21,11 @@ isClient = function() return client == true end
 getTimestampMs = function() return 0 end
 local legacy = true
 local stored = "empty"
-AcesW900 = {storage={legacy=function() return legacy end, status=function() return stored end,
-    script=function() return "Base.VSCF16Block40" end, tick=function() end}}
+AcesW900 = {storage={
+    available=function() return false end, legacy=function() return legacy end,
+    status=function() return stored end, script=function() return "Base.VSCF16Block40" end,
+    tick=function() end,
+}}
 function require(name) assert(name=="AcesW900CargoStorage") end
 getVehicleById = function(id) return ({[12]=trailer,[13]=stock,[14]=aircraft,[15]=extended})[id] end
 AcesW900CargoStatus = function(p,v,slot)

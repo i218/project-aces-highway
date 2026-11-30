@@ -1,0 +1,20 @@
+[h1]AceProject - Highway 0.0.25[/h1]
+
+[h2]Aircraft transport[/h2]
+[list]
+[*]New loads can be carried without Zombie Buddy when the current Project Aces Core is enabled. Both trailers still show the loaded aircraft on the deck.
+[*]Cargo stays on the trailer across reconnects. Unloading preserves the original key or access card, fuel, removed parts and items in nested containers.
+[*]If placement fails, the trailer keeps the cargo and blocks another attempt until the failed placement has been removed. An already unloaded aircraft cannot be unloaded a second time.
+[*]With Zombie Buddy aircraft support enabled, unloading also checks that the aircraft has been saved in the world database before clearing the trailer.
+[*]Cargo loaded in 0.0.22 or earlier still needs Zombie Buddy for its first unload. The next load uses the new format.
+[/list]
+
+[h2]Dixie convoy[/h2]
+[list]
+[*]The loaded convoy can now appear without Zombie Buddy when the F-16 and Car Wreck Congestion are enabled. Aircraft found on newly spawned convoys use the same cargo format as regular loads.
+[/list]
+
+[h2]Mod ID[/h2]
+[list]
+[*]The Mod ID is now [b]AceProjectHighway[/b]. Enable Highway again in existing saves. Dedicated servers should replace [b]AcesW900[/b] with [b]AceProjectHighway[/b] in Mods=. The Workshop subscription carries over.
+[/list]

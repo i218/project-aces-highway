@@ -1,7 +1,7 @@
 name=AceProject - Highway
-id=AcesW900
+id=AceProjectHighway
 description=Aircraft transport semitrailer for the W900.
-modversion=0.0.23
+modversion=0.0.25
 versionMin=42.22
 versionMax=42.22
 require=\ProjectAcesCore,\rSemiTruck

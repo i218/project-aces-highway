@@ -1,9 +1,11 @@
 # AceProject - Highway
 
 Aircraft transport for Project Zomboid B42.22, W900 Semi-Truck and Project
-Aces Core 0.0.226 or newer. Enable the add-on on the server and clients in
+Aces Core 0.0.227 or newer. Enable the add-on on the server and clients in
 multiplayer. Zombie Buddy is optional for new cargo. With its aircraft
 support enabled, Highway verifies the restored vehicle in the world database.
+
+The Mod ID is now `AceProjectHighway`. For existing saves, enable AceProject - Highway again in the save's mod list. On a dedicated server, replace `AcesW900` with `AceProjectHighway` in `Mods=`. The Workshop item ID stays `3847494870`.
 
 Use the debug vehicle spawn menu on clear, flat ground to create
 `Base.AcesW900AircraftTrailer` or `Base.AcesW900AircraftTrailerExtended`.
@@ -42,7 +44,7 @@ The semitrailer references the original dual-wheel models from W900.
 Each side has a 25-unit toolbox. If the game has not already provided a
 trailer key, check the left toolbox. Its lock is released when the key is placed.
 
-With F-16, Zombie Buddy support and Car Wreck Congestion enabled, one loaded convoy appears on the Muldraugh
+With F-16 and Car Wreck Congestion enabled, one loaded convoy appears on the Muldraugh
 approach to the Dixie pileup. This uses the original Knox wreck zone and runs
 on the world authority. The tractor key is on one of two nearby soldiers. The
 aircraft's access card is in the ignition. A black Petyarbuilt Sleeper can

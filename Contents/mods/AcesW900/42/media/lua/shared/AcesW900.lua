@@ -82,7 +82,7 @@ function M.handle(player, action, args)
         return status == "empty" and "empty" or "pending"
     end
     if action == "status" then return status end
-    if not (VSC and VSC.VehicleTransport) then return "unavailable" end
+    if not storage.available() then return "unavailable" end
     local tractor = trailer:getVehicleTowedBy()
     if not trailer:isStopped() or (tractor and not tractor:isStopped()) then return "stop" end
     if action == "load" then
