@@ -20,7 +20,7 @@ return {
         "workshopGyrocopter1", "workshopGyrocopter2", "workshopGyrocopter3", "workshopGyrocopter4", "workshopGyrocopter5", "workshopGyrocopterAirframe", "workshopGyrocopterTies"
     } },
     ["Base.HomemadeGyro"] = {length = 3, width = 3.5, maxHeight = .60, family = "Gyrocopter", reserveCanModel = "workshopHomemadeGyroReserveCan", models = {
-        "workshopHomemadeGyro1", "workshopHomemadeGyro2", "workshopHomemadeGyro3", "workshopHomemadeGyro4", "workshopHomemadeGyro5", "workshopHomemadeGyro6", "workshopHomemadeGyro7", "workshopHomemadeGyro8", "workshopHomemadeGyroTies"
+        "workshopHomemadeGyro1", "workshopHomemadeGyro2", "workshopHomemadeGyro3", "workshopHomemadeGyro4", "workshopHomemadeGyro5", "workshopHomemadeGyro6", "workshopHomemadeGyro7", "workshopHomemadeGyro8", "workshopHomemadeGyroFuelCanMount", "workshopHomemadeGyroTies"
     } },
     ["Base.LV93BusinessJet"] = {length = 9.5, width = 7, maxHeight = .55, wingsmith = true, extended = true, models = {
         "workshopLV93BusinessJet1", "workshopLV93BusinessJet2", "workshopLV93BusinessJet3", "workshopLV93BusinessJet4", "workshopLV93BusinessJet5", "workshopLV93BusinessJet6", "workshopLV93BusinessJet7", "workshopLV93BusinessJet8", "workshopLV93BusinessJet9", "workshopLV93BusinessJet10", "workshopLV93BusinessJet11", "workshopLV93BusinessJet12", "workshopLV93BusinessJet13", "workshopLV93BusinessJet14", "workshopLV93BusinessJet15", "workshopLV93BusinessJetTies"

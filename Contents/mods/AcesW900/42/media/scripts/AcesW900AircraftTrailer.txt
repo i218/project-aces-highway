@@ -130,6 +130,7 @@ module Base
     model AcesW900TiedownsAirBuzzSparrow { mesh = AcesW900TiedownsAirBuzzSparrow, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
 
     model AcesW900_workshopGyrocopterReserveCan { mesh = vehicles/Gyrocopter_ReserveCan, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyroFuelCanMount { mesh = vehicles/HomemadeGyro_FuelCanMount, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopHomemadeGyroReserveCan { mesh = vehicles/Gyrocopter_ReserveCan, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
 
     model AcesW900AircraftDeck
@@ -262,12 +263,12 @@ module Base
             model workshopUH111 { file = AcesW900_workshopUH111, scale = 1, offset = 1.02 1.002 6.10719, rotate = 0 0 0, }
             model workshopLittleBird1 { file = AcesW900_workshopLittleBird1, scale = 1, offset = 0 1.53616 2.50186, rotate = 0 0 0, }
             model workshopLittleBird2 { file = AcesW900_workshopLittleBird2, scale = 1, offset = -0.00123 0.85579 -5.49805, rotate = 0 0 0, }
-            model workshopGyrocopter1 { file = AcesW900_workshopGyrocopter1, scale = 1, offset = 0 1.90273 0.44313, rotate = 0 0 0, }
-            model workshopGyrocopter2 { file = AcesW900_workshopGyrocopter2, scale = 1, offset = 0 1.20273 0.44313, rotate = 0 0 0, }
-            model workshopGyrocopter3 { file = AcesW900_workshopGyrocopter3, scale = 1, offset = 0 1.20273 0.44313, rotate = 0 0 0, }
+            model workshopGyrocopter1 { file = AcesW900_workshopGyrocopter1, scale = 1, offset = 0 1.252 0.44313, rotate = 0 0 0, }
+            model workshopGyrocopter2 { file = AcesW900_workshopGyrocopter2, scale = 1, offset = 0 1.252 0.44313, rotate = 0 0 0, }
+            model workshopGyrocopter3 { file = AcesW900_workshopGyrocopter3, scale = 1, offset = 0 1.252 0.44313, rotate = 0 0 0, }
             model workshopGyrocopter4 { file = AcesW900_workshopGyrocopter4, scale = 1, offset = -1.495 0.488 0.61, rotate = 0 -90 0, }
             model workshopGyrocopter5 { file = AcesW900_workshopGyrocopter5, scale = 1, offset = -0 0.918 -5.5025, rotate = 0 0 0, }
-            model workshopHomemadeGyro1 { file = AcesW900_workshopHomemadeGyro1, scale = 1, offset = 0 1.952 1.15525, rotate = 0 0 0, }
+            model workshopHomemadeGyro1 { file = AcesW900_workshopHomemadeGyro1, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model workshopHomemadeGyro2 { file = AcesW900_workshopHomemadeGyro2, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model workshopHomemadeGyro3 { file = AcesW900_workshopHomemadeGyro3, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model workshopHomemadeGyro4 { file = AcesW900_workshopHomemadeGyro4, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
@@ -327,7 +328,7 @@ module Base
             model workshopBlackHawkTies { file = AcesW900TiedownsBlackHawk, scale = 1, }
             model workshopUH1Ties { file = AcesW900TiedownsUH1, scale = 1, }
             model workshopLittleBirdTies { file = AcesW900TiedownsLittleBird, scale = 1, }
-            model workshopGyrocopterAirframe { file = AcesW900_workshopGyrocopterAirframe, scale = 1, offset = 0 1.20273 0.44313, rotate = 0 0 0, }
+            model workshopGyrocopterAirframe { file = AcesW900_workshopGyrocopterAirframe, scale = 1, offset = 0 1.252 0.44313, rotate = 0 0 0, }
             model workshopGyrocopterTies { file = AcesW900TiedownsGyrocopter, scale = 1, }
             model workshopHomemadeGyroTies { file = AcesW900TiedownsHomemadeGyro, scale = 1, }
             model workshopLV93BusinessJetTies { file = AcesW900TiedownsLV93BusinessJet, scale = 1, }
@@ -345,7 +346,8 @@ module Base
             model workshopAirBuzzSparrow12 { file = AcesW900_workshopAirBuzzSparrow12, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
             model workshopAirBuzzSparrow13 { file = AcesW900_workshopAirBuzzSparrow13, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
             model workshopAirBuzzSparrowTies { file = AcesW900TiedownsAirBuzzSparrow, scale = 1, }
-            model workshopGyrocopterReserveCan { file = AcesW900_workshopGyrocopterReserveCan, scale = 1, offset = 0 1.20273 0.44313, rotate = 0 0 0, }
+            model workshopGyrocopterReserveCan { file = AcesW900_workshopGyrocopterReserveCan, scale = 1, offset = 0 1.252 0.44313, rotate = 0 0 0, }
+            model workshopHomemadeGyroFuelCanMount { file = AcesW900_workshopHomemadeGyroFuelCanMount, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model workshopHomemadeGyroReserveCan { file = AcesW900_workshopHomemadeGyroReserveCan, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model covered { file = AcesW900CoveredF16, scale = 1.0, }
             model wrap { file = AcesW900TiedownsF16, scale = 1.0, }
