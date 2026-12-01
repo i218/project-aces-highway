@@ -103,6 +103,17 @@ module Base
     model AcesW900TiedownsNyxOrca { mesh = AcesW900TiedownsNyxOrca, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
     model AcesW900TiedownsNyxHellcat { mesh = AcesW900TiedownsNyxHellcat, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
 
+    model AcesW900TiedownsScrapMinicopter { mesh = AcesW900TiedownsScrapMinicopter, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsChinook { mesh = AcesW900TiedownsChinook, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900_workshopBlackHawkStowedTail { mesh = vehicles/BlackHawk_TailRotor, texture = Vehicles/BlackHawk_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900TiedownsBlackHawk { mesh = AcesW900TiedownsBlackHawk, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsUH1 { mesh = AcesW900TiedownsUH1, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsLittleBird { mesh = AcesW900TiedownsLittleBird, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900_workshopGyrocopterAirframe { mesh = vehicles/Gyrocopter_PaintGrey, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900TiedownsGyrocopter { mesh = AcesW900TiedownsGyrocopter, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsHomemadeGyro { mesh = AcesW900TiedownsHomemadeGyro, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsLV93BusinessJet { mesh = AcesW900TiedownsLV93BusinessJet, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+
     model AcesW900AircraftDeck
     {
         mesh = AcesW900AircraftDeck,
@@ -209,19 +220,19 @@ module Base
             model workshopScrapMinicopter2 { file = AcesW900_workshopScrapMinicopter2, scale = 1, offset = 0 0.632 1.765, rotate = 0 0 0, }
             model workshopScrapMinicopter3 { file = AcesW900_workshopScrapMinicopter3, scale = 1, offset = 0 0.632 1.765, rotate = 0 0 0, }
             model workshopScrapMinicopter4 { file = AcesW900_workshopScrapMinicopter4, scale = 1, offset = 0 0.632 1.765, rotate = 0 0 0, }
-            model workshopScrapMinicopter5 { file = AcesW900_workshopScrapMinicopter5, scale = 1, offset = -1.85 0.558 0.61, rotate = 0 -90 0, }
-            model workshopScrapMinicopter6 { file = AcesW900_workshopScrapMinicopter6, scale = 1, offset = 2.135 0.868 0.61, rotate = 0 0 0, }
+            model workshopScrapMinicopter5 { file = AcesW900_workshopScrapMinicopter5, scale = 1, offset = -1.474 0.558 0.61, rotate = 0 -90 0, }
+            model workshopScrapMinicopter6 { file = AcesW900_workshopScrapMinicopter6, scale = 1, offset = 0.285 0.868 -5.5, rotate = 0 0 0, }
             model workshopChinook1 { file = AcesW900_workshopChinook1, scale = 1, offset = 0 2.39468 0.56741, rotate = 0 0 0, }
             model workshopChinook2 { file = AcesW900_workshopChinook2, scale = 1, offset = 1.03 1.21468 5.52741, rotate = 0 0 0, }
             model workshopChinook3 { file = AcesW900_workshopChinook3, scale = 1, offset = 0 1.69468 0.56741, rotate = 0 0 0, }
-            model workshopChinook4 { file = AcesW900_workshopChinook4, scale = 1, offset = -0.01643 1.16082 -3.2961, rotate = -28 0 0, }
+            model workshopChinook4 { file = AcesW900_workshopChinook4, scale = 1, offset = -0.01642 1.16082 -3.2961, rotate = -28 0 0, }
             model workshopBlackHawk1 { file = AcesW900_workshopBlackHawk1, scale = 1, offset = 0 1.39234 3.70426, rotate = 0 0 0, }
             model workshopBlackHawk2 { file = AcesW900_workshopBlackHawk2, scale = 1, offset = 1.135 1.12234 3.74426, rotate = 0 0 0, }
             model workshopBlackHawk3 { file = AcesW900_workshopBlackHawk3, scale = 1, offset = -1.135 1.12234 3.74426, rotate = 0 0 0, }
             model workshopBlackHawk4 { file = AcesW900_workshopBlackHawk4, scale = 1, offset = 1.05 1.14234 6.96426, rotate = 0 0 0, }
             model workshopBlackHawk5 { file = AcesW900_workshopBlackHawk5, scale = 1, offset = -1.05 1.14234 6.96426, rotate = 0 0 0, }
             model workshopUH11 { file = AcesW900_workshopUH11, scale = 1, offset = 0 1.322 2.85719, rotate = 0 0 0, }
-            model workshopUH12 { file = AcesW900_workshopUH12, scale = 1, offset = -1.83941 1.79839 0.30438, rotate = 0 0 0, }
+            model workshopUH12 { file = AcesW900_workshopUH12, scale = 1, offset = 0.01059 1.79839 5.24438, rotate = 0 0 0, }
             model workshopUH13 { file = AcesW900_workshopUH13, scale = 1, offset = 1.05 1.252 2.20719, rotate = 0 0 0, }
             model workshopUH14 { file = AcesW900_workshopUH14, scale = 1, offset = -1.05 1.252 2.20719, rotate = 0 0 0, }
             model workshopUH15 { file = AcesW900_workshopUH15, scale = 1, offset = 1.02 1.002 6.10719, rotate = 0 0 0, }
@@ -232,20 +243,20 @@ module Base
             model workshopUH110 { file = AcesW900_workshopUH110, scale = 1, offset = -1.02 1.002 6.10719, rotate = 0 0 0, }
             model workshopUH111 { file = AcesW900_workshopUH111, scale = 1, offset = 1.02 1.002 6.10719, rotate = 0 0 0, }
             model workshopLittleBird1 { file = AcesW900_workshopLittleBird1, scale = 1, offset = 0 1.53616 2.50186, rotate = 0 0 0, }
-            model workshopLittleBird2 { file = AcesW900_workshopLittleBird2, scale = 1, offset = -1.85123 0.85579 0.61195, rotate = 0 0 0, }
-            model workshopGyrocopter1 { file = AcesW900_workshopGyrocopter1, scale = 1, offset = 0 1.48912 0.46092, rotate = 0 0 0, }
-            model workshopGyrocopter2 { file = AcesW900_workshopGyrocopter2, scale = 1, offset = 0 0.78912 0.46092, rotate = 0 0 0, }
-            model workshopGyrocopter3 { file = AcesW900_workshopGyrocopter3, scale = 1, offset = 0 0.78912 0.46092, rotate = 0 0 0, }
-            model workshopGyrocopter4 { file = AcesW900_workshopGyrocopter4, scale = 1, offset = -1.85 0.488 0.61, rotate = 0 -90 0, }
-            model workshopGyrocopter5 { file = AcesW900_workshopGyrocopter5, scale = 1, offset = 1.85 0.918 0.6075, rotate = 0 0 0, }
+            model workshopLittleBird2 { file = AcesW900_workshopLittleBird2, scale = 1, offset = -0.00123 0.85579 -5.49805, rotate = 0 0 0, }
+            model workshopGyrocopter1 { file = AcesW900_workshopGyrocopter1, scale = 1, offset = 0 1.90273 0.44313, rotate = 0 0 0, }
+            model workshopGyrocopter2 { file = AcesW900_workshopGyrocopter2, scale = 1, offset = 0 1.20273 0.44313, rotate = 0 0 0, }
+            model workshopGyrocopter3 { file = AcesW900_workshopGyrocopter3, scale = 1, offset = 0 1.20273 0.44313, rotate = 0 0 0, }
+            model workshopGyrocopter4 { file = AcesW900_workshopGyrocopter4, scale = 1, offset = -1.495 0.488 0.61, rotate = 0 -90 0, }
+            model workshopGyrocopter5 { file = AcesW900_workshopGyrocopter5, scale = 1, offset = -0 0.918 -5.5025, rotate = 0 0 0, }
             model workshopHomemadeGyro1 { file = AcesW900_workshopHomemadeGyro1, scale = 1, offset = 0 1.952 1.15525, rotate = 0 0 0, }
             model workshopHomemadeGyro2 { file = AcesW900_workshopHomemadeGyro2, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model workshopHomemadeGyro3 { file = AcesW900_workshopHomemadeGyro3, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model workshopHomemadeGyro4 { file = AcesW900_workshopHomemadeGyro4, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model workshopHomemadeGyro5 { file = AcesW900_workshopHomemadeGyro5, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model workshopHomemadeGyro6 { file = AcesW900_workshopHomemadeGyro6, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
-            model workshopHomemadeGyro7 { file = AcesW900_workshopHomemadeGyro7, scale = 1, offset = -1.85 0.488 0.61, rotate = 0 -90 0, }
-            model workshopHomemadeGyro8 { file = AcesW900_workshopHomemadeGyro8, scale = 1, offset = 1.85 1.028 0.6575, rotate = 0 0 0, }
+            model workshopHomemadeGyro7 { file = AcesW900_workshopHomemadeGyro7, scale = 1, offset = -1.495 0.488 0.61, rotate = 0 -90 0, }
+            model workshopHomemadeGyro8 { file = AcesW900_workshopHomemadeGyro8, scale = 1, offset = -0 1.028 -5.4525, rotate = 0 0 0, }
             model workshopLV93BusinessJet1 { file = AcesW900_workshopLV93BusinessJet1, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
             model workshopLV93BusinessJet2 { file = AcesW900_workshopLV93BusinessJet2, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
             model workshopLV93BusinessJet3 { file = AcesW900_workshopLV93BusinessJet3, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
@@ -292,6 +303,16 @@ module Base
             model workshopNyxHummingbirdTies { file = AcesW900TiedownsNyxHummingbird, scale = 1, }
             model workshopNyxOrcaTies { file = AcesW900TiedownsNyxOrca, scale = 1, }
             model workshopNyxHellcatTies { file = AcesW900TiedownsNyxHellcat, scale = 1, }
+            model workshopScrapMinicopterTies { file = AcesW900TiedownsScrapMinicopter, scale = 1, }
+            model workshopChinookTies { file = AcesW900TiedownsChinook, scale = 1, }
+            model workshopBlackHawkStowedTail { file = AcesW900_workshopBlackHawkStowedTail, scale = 1, offset = 0.00003 1.44348 5.55, rotate = 0 0 0, }
+            model workshopBlackHawkTies { file = AcesW900TiedownsBlackHawk, scale = 1, }
+            model workshopUH1Ties { file = AcesW900TiedownsUH1, scale = 1, }
+            model workshopLittleBirdTies { file = AcesW900TiedownsLittleBird, scale = 1, }
+            model workshopGyrocopterAirframe { file = AcesW900_workshopGyrocopterAirframe, scale = 1, offset = 0 1.20273 0.44313, rotate = 0 0 0, }
+            model workshopGyrocopterTies { file = AcesW900TiedownsGyrocopter, scale = 1, }
+            model workshopHomemadeGyroTies { file = AcesW900TiedownsHomemadeGyro, scale = 1, }
+            model workshopLV93BusinessJetTies { file = AcesW900TiedownsLV93BusinessJet, scale = 1, }
             model covered { file = AcesW900CoveredF16, scale = 1.0, }
             model wrap { file = AcesW900TiedownsF16, scale = 1.0, }
             model rafale { file = AcesW900CoveredRafale, scale = 1.0, }
