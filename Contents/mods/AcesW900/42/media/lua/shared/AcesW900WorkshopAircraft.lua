@@ -10,7 +10,7 @@ return {
     ["Base.BlackHawk"] = {length = 11.5, width = 6.5, maxHeight = .38, family = "BlackHawk", extended = true, models = {
         "workshopBlackHawk1", "workshopBlackHawk2", "workshopBlackHawk3", "workshopBlackHawk4", "workshopBlackHawk5", "workshopBlackHawkStowedTail", "workshopBlackHawkTies"
     } },
-    ["Base.UH1"] = {length = 10.5, width = 8, maxHeight = .38, family = "UH1", extended = true, models = {
+    ["Base.UH1"] = {length = 10.5, width = 8, maxHeight = .38, family = "UH1", models = {
         "workshopUH11", "workshopUH12", "workshopUH13", "workshopUH14", "workshopUH15", "workshopUH16", "workshopUH17", "workshopUH18", "workshopUH19", "workshopUH110", "workshopUH111", "workshopUH1Ties"
     } },
     ["Base.LittleBird"] = {length = 6, width = 4, maxHeight = .43, family = "LittleBird", models = {
@@ -25,7 +25,7 @@ return {
     ["Base.LV93BusinessJet"] = {length = 9.5, width = 7, maxHeight = .55, wingsmith = true, extended = true, models = {
         "workshopLV93BusinessJet1", "workshopLV93BusinessJet2", "workshopLV93BusinessJet3", "workshopLV93BusinessJet4", "workshopLV93BusinessJet5", "workshopLV93BusinessJet6", "workshopLV93BusinessJet7", "workshopLV93BusinessJet8", "workshopLV93BusinessJet9", "workshopLV93BusinessJet10", "workshopLV93BusinessJet11", "workshopLV93BusinessJet12", "workshopLV93BusinessJet13", "workshopLV93BusinessJet14", "workshopLV93BusinessJet15", "workshopLV93BusinessJetTies"
     } },
-    ["Base.AirBuzzSparrow"] = {length = 5.2, width = 6.2, maxHeight = .55, wingsmith = true, extended = true, models = {
+    ["Base.AirBuzzSparrow"] = {length = 5.2, width = 6.2, maxHeight = .55, wingsmith = true, models = {
         "workshopAirBuzzSparrow1", "workshopAirBuzzSparrow2", "workshopAirBuzzSparrow3", "workshopAirBuzzSparrow4", "workshopAirBuzzSparrow5", "workshopAirBuzzSparrow6", "workshopAirBuzzSparrow7", "workshopAirBuzzSparrow8", "workshopAirBuzzSparrow9", "workshopAirBuzzSparrow10", "workshopAirBuzzSparrow11", "workshopAirBuzzSparrow12", "workshopAirBuzzSparrow13", "workshopAirBuzzSparrowTies"
     } },
     ["Base.NyxHummingbirdOlive"] = {length = 5, width = 3.5, ftz = true, models = {

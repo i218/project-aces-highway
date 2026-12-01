@@ -250,17 +250,17 @@ module Base
             model workshopBlackHawk3 { file = AcesW900_workshopBlackHawk3, scale = 1, offset = -1.135 1.12234 3.74426, rotate = 0 0 0, }
             model workshopBlackHawk4 { file = AcesW900_workshopBlackHawk4, scale = 1, offset = 1.05 1.14234 6.96426, rotate = 0 0 0, }
             model workshopBlackHawk5 { file = AcesW900_workshopBlackHawk5, scale = 1, offset = -1.05 1.14234 6.96426, rotate = 0 0 0, }
-            model workshopUH11 { file = AcesW900_workshopUH11, scale = 1, offset = 0 1.322 2.85719, rotate = 0 0 0, }
-            model workshopUH12 { file = AcesW900_workshopUH12, scale = 1, offset = 0.01059 1.79839 5.24438, rotate = 0 0 0, }
-            model workshopUH13 { file = AcesW900_workshopUH13, scale = 1, offset = 1.05 1.252 2.20719, rotate = 0 0 0, }
-            model workshopUH14 { file = AcesW900_workshopUH14, scale = 1, offset = -1.05 1.252 2.20719, rotate = 0 0 0, }
-            model workshopUH15 { file = AcesW900_workshopUH15, scale = 1, offset = 1.02 1.002 6.10719, rotate = 0 0 0, }
-            model workshopUH16 { file = AcesW900_workshopUH16, scale = 1, offset = -1.02 1.002 6.10719, rotate = 0 0 0, }
-            model workshopUH17 { file = AcesW900_workshopUH17, scale = 1, offset = 0 0.802 2.85719, rotate = 0 0 0, }
-            model workshopUH18 { file = AcesW900_workshopUH18, scale = 1, offset = -1.05 1.252 2.20719, rotate = 0 0 0, }
-            model workshopUH19 { file = AcesW900_workshopUH19, scale = 1, offset = 1.05 1.252 2.20719, rotate = 0 0 0, }
-            model workshopUH110 { file = AcesW900_workshopUH110, scale = 1, offset = -1.02 1.002 6.10719, rotate = 0 0 0, }
-            model workshopUH111 { file = AcesW900_workshopUH111, scale = 1, offset = 1.02 1.002 6.10719, rotate = 0 0 0, }
+            model workshopUH11 { file = AcesW900_workshopUH11, scale = 1, offset = 0 1.322 2.24719, rotate = 0 0 0, }
+            model workshopUH12 { file = AcesW900_workshopUH12, scale = 1, offset = 0.01059 1.79839 4.63438, rotate = 0 0 0, }
+            model workshopUH13 { file = AcesW900_workshopUH13, scale = 1, offset = 1.05 1.252 1.59719, rotate = 0 0 0, }
+            model workshopUH14 { file = AcesW900_workshopUH14, scale = 1, offset = -1.05 1.252 1.59719, rotate = 0 0 0, }
+            model workshopUH15 { file = AcesW900_workshopUH15, scale = 1, offset = 1.02 1.002 5.49719, rotate = 0 0 0, }
+            model workshopUH16 { file = AcesW900_workshopUH16, scale = 1, offset = -1.02 1.002 5.49719, rotate = 0 0 0, }
+            model workshopUH17 { file = AcesW900_workshopUH17, scale = 1, offset = 0 0.802 2.24719, rotate = 0 0 0, }
+            model workshopUH18 { file = AcesW900_workshopUH18, scale = 1, offset = -1.05 1.252 1.59719, rotate = 0 0 0, }
+            model workshopUH19 { file = AcesW900_workshopUH19, scale = 1, offset = 1.05 1.252 1.59719, rotate = 0 0 0, }
+            model workshopUH110 { file = AcesW900_workshopUH110, scale = 1, offset = -1.02 1.002 5.49719, rotate = 0 0 0, }
+            model workshopUH111 { file = AcesW900_workshopUH111, scale = 1, offset = 1.02 1.002 5.49719, rotate = 0 0 0, }
             model workshopLittleBird1 { file = AcesW900_workshopLittleBird1, scale = 1, offset = 0 1.53616 2.50186, rotate = 0 0 0, }
             model workshopLittleBird2 { file = AcesW900_workshopLittleBird2, scale = 1, offset = -0.00123 0.85579 -5.49805, rotate = 0 0 0, }
             model workshopGyrocopter1 { file = AcesW900_workshopGyrocopter1, scale = 1, offset = 0 1.252 0.44313, rotate = 0 0 0, }
@@ -371,8 +371,8 @@ module Base
             model hornet3 { file = AcesW900PortableMidwestHornet3, scale = 3.0625, offset = -0 2.182675 0.3091, rotate = 0 0 0, }
             model cub1 { file = AcesW900PortablePA18SuperCub1, scale = 3.0625, offset = 0 1.752563 1.15, rotate = 0 0 0, }
             model cub2 { file = AcesW900PortablePA18SuperCub2, scale = 3.0625, offset = 0 1.752563 1.15, rotate = 0 0 0, }
-            model cobra1 { file = AcesW900PortableAH1SuperCobra1, scale = 2.5, offset = 0 0.9269975 0, rotate = 0 0 0, }
-            model cobra2 { file = AcesW900PortableAH1SuperCobra2, scale = 2.5, offset = 0 0.9269975 0, rotate = 0 0 0, }
+            model cobra1 { file = AcesW900PortableAH1SuperCobra1, scale = 2.5, offset = 0 0.9269975 1.5, rotate = 0 0 0, }
+            model cobra2 { file = AcesW900PortableAH1SuperCobra2, scale = 2.5, offset = 0 0.9269975 1.5, rotate = 0 0 0, }
             model cessnaTies { file = AcesW900TiedownsCessna172, scale = 1.0, }
             model cubTies { file = AcesW900TiedownsPA18SuperCub, scale = 1.0, }
             model hornetTies { file = AcesW900TiedownsMidwestHornet, scale = 1.0, }

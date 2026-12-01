@@ -13,7 +13,7 @@ description=[*]With the F-16 and Car Wreck Congestion enabled, find one loaded c
 description=[/list]
 description=
 description=[h2]Supported aircraft mods[/h2]
-description=Enable the aircraft mod for the vehicle you want to carry. The Chinook, Black Hawk, Kafeena's UH-1 Huey, LV-93 and Cumulus Sparrow use the extended semitrailer.
+description=Enable the aircraft mod for the vehicle you want to carry. The Chinook, Black Hawk and LV-93 require the extended semitrailer.
 description=[list]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824481785]Project Aces - F-16CM Block 40 Fighting Falcon[/url]
 description=[*]Project Aces - Dassault Rafale B (local build)

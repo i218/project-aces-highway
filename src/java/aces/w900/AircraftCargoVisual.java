@@ -36,7 +36,7 @@ public final class AircraftCargoVisual {
         AircraftCargoProfile.NIGHTFANG, new Airframe(-.21f, 0, false, List.of(
             new PartModel("VX9NJ_Airframe", "body"), new PartModel("VX9NJ_Airframe", "cockpit"),
             new PartModel("VX9NJ_Rotor", "hub"), new PartModel("VX9NJ_Rotor", "swashring"))),
-        AircraftCargoProfile.COBRA, new Airframe(-.21f, 0, false, List.of(
+        AircraftCargoProfile.COBRA, new Airframe(-.21f, 1.5f, false, List.of(
             new PartModel("AH1SC_Airframe", "body"), new PartModel("AH1SC_Rotor", "hub")))
     );
 
