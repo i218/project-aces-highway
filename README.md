@@ -11,9 +11,10 @@ Use the debug vehicle spawn menu on clear, flat ground to create
 `Base.AcesW900AircraftTrailer` or `Base.AcesW900AircraftTrailerExtended`.
 Use the W900 fifth-wheel interaction to couple
 the semitrailer. Stop the truck and trailer, park an empty aircraft nearby, shut
-it down and exit. Right-click the ground by the trailer and choose the
-aircraft semitrailer menu. In multiplayer, reopen the menu after the first
-status reply if it is still waiting.
+it down and exit. Open **V** outside the trailer or right-click its deck.
+Viewpoint uses the same load and unload actions in its vehicle interaction menu.
+Both decks support walking and running with the Aces Core Java Bridge and
+Viewpoint Source Movement.
 
 With Petyarbuilt enabled, align the tractor's fifth wheel below the front of
 either Highway semitrailer. Use **Couple to [tractor]** in the semitrailer

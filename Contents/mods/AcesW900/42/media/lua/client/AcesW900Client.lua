@@ -1,5 +1,7 @@
 require "AcesW900"
 require "AcesW900Petyarbuilt"
+require "Vehicles/ISUI/ISVehicleMenu"
+local deck = require "AcesW900Deck"
 local M = AcesW900
 local last = setmetatable({}, {__mode="k"})
 local nextView = 0
@@ -87,14 +89,20 @@ Events.OnServerCommand.Add(function(module, action, args)
     if player then receive(player, args.action, args.trailer, args.slot, args.result, args.reserveCan, args.cargoStatus) end
 end)
 
-local function nearestTrailer(x, y, z)
+local function reachable(player, vehicle)
+    if not vehicle or M.lastSlot(vehicle) < 0 then return false end
+    local from, square = player:getCurrentSquare(), vehicle:getCurrentSquare()
+    return from and square and from:getZ() == square:getZ()
+        and (vehicle:getX()-player:getX())^2 + (vehicle:getY()-player:getY())^2 <= 11^2
+end
+
+local function nearestTrailer(player, distanceToDeck, limit)
     local iter = getCell():getVehicles():iterator()
-    local vehicle, distance = nil, 11^2
+    local vehicle, distance = nil, limit
     while iter:hasNext() do
         local item = iter:next()
-        local square = item:getCurrentSquare()
-        if M.lastSlot(item) >= 0 and square and square:getZ() == z then
-            local d = (item:getX()-x)^2 + (item:getY()-y)^2
+        if reachable(player,item) then
+            local d = distanceToDeck(item)
             if d < distance then vehicle, distance = item, d end
         end
     end
@@ -116,18 +124,50 @@ local function aircraftNear(trailer, x, y, z)
     return aircraft
 end
 
+local function pointedTrailer(player, context, objects)
+    local sx, sy = context.requestX, context.requestY
+    if sx and sy then
+        local index = player:getPlayerNum()
+        local zoom = getCore():getZoom(index)
+        local picked = IsoObjectPicker.Instance:PickVehicle(sx*zoom,sy*zoom)
+        if reachable(player,picked) then return picked end
+        return nearestTrailer(player,function(trailer)
+            if not deck.containsScreenPoint(trailer,index,sx,sy) then return math.huge end
+            return (trailer:getX()-player:getX())^2+(trailer:getY()-player:getY())^2
+        end,math.huge)
+    end
+    local target = objects and objects[1]
+    local square = target and target.getSquare and target:getSquare()
+    if not square then return nil end
+    local trailer = square:getVehicleContainer()
+    if reachable(player,trailer) then return trailer end
+end
+
+local function cargoActions(player, trailer, slot, emit)
+    local id = trailer:getId()
+    send(player,"status",id,slot,{})
+    local status = last[trailer] and last[trailer][slot]
+    if slot == 0 and status == "empty" then
+        local aircraft = aircraftNear(trailer,player:getX(),player:getY(),player:getCurrentSquare():getZ())
+        for _, vehicle in ipairs(aircraft) do
+            emit(label("loadAircraft",ISVehicleMenu.getVehicleDisplayName(vehicle)),"load",{aircraft=vehicle:getId()})
+        end
+        if #aircraft == 0 then emit(label("load")) end
+    elseif status and #status == 36 then
+        for _, direction in ipairs(directions) do
+            emit(label(direction[2]),"unload",{token=status,side=direction[1]})
+        end
+    elseif slot == 0 then
+        emit(label(status or "busy"))
+    end
+end
+
 Events.OnFillWorldObjectContextMenu.Add(function(index, context, objects, test)
     if test then return end
     local player = getSpecificPlayer(index)
     if not player or player:getVehicle() then return end
-    local square = player:getCurrentSquare()
-    if not square then return end
-    local target = objects and objects[1]
-    local picked = target and target.getSquare and target:getSquare()
-    if picked and picked:getZ() ~= square:getZ() then return end
-    local x, y = player:getX(), player:getY()
-    local trailer = nearestTrailer(picked and picked:getX()+.5 or x, picked and picked:getY()+.5 or y, square:getZ())
-    if not trailer or (trailer:getX()-x)^2+(trailer:getY()-y)^2 > 11^2 then return end
+    local trailer = pointedTrailer(player,context,objects)
+    if not trailer then return end
     local id = trailer:getId()
     local row = context:addOption(label("menu"))
     local menu = ISContextMenu:getNew(context)
@@ -139,41 +179,52 @@ Events.OnFillWorldObjectContextMenu.Add(function(index, context, objects, test)
     end
     for slot = 0, M.lastSlot(trailer) do
         local cargoSlot = slot
-        send(player, "status", id, cargoSlot, {})
-        local status = last[trailer] and last[trailer][cargoSlot]
-        if cargoSlot == 0 and status == "empty" then
-            local aircraft = aircraftNear(trailer, x, y, square:getZ())
-            for _, vehicle in ipairs(aircraft) do
-                local vehicleId = vehicle:getId()
-                local name = ISVehicleMenu.getVehicleDisplayName(vehicle)
-                menu:addOption(label("loadAircraft", name), target, function()
-                    send(player, "load", id, cargoSlot, {aircraft = vehicleId})
-                end)
-            end
-            if #aircraft == 0 then menu:addOption(label("load"), target).notAvailable = true end
-        elseif status and #status == 36 then
-            local destination = menu
-            if cargoSlot > 0 then
+        local destination = cargoSlot == 0 and menu or nil
+        cargoActions(player,trailer,cargoSlot,function(title,action,args)
+            if not destination then
                 local option = menu:addOption(label(cargoSlot == 1 and "cartLeft" or "cartRight"))
                 destination = ISContextMenu:getNew(context)
                 menu:addSubMenu(option, destination)
             end
-            for _, direction in ipairs(directions) do
-                local side = direction[1]
-                destination:addOption(label(direction[2]), target, function()
-                    send(player, "unload", id, cargoSlot, {token=status, side=side})
-                end)
+            if action then
+                destination:addOption(title,trailer,function() send(player,action,id,cargoSlot,args) end)
+            else
+                destination:addOption(title,trailer).notAvailable = true
             end
-        elseif cargoSlot == 0 then
-            menu:addOption(label(status or "busy"), target).notAvailable = true
-        end
+        end)
     end
 end)
+
+-- Viewpoint 1.7 harvests this same stock external vehicle radial via a proxy.
+local fillPartMenu = ISVehicleMenu.FillPartMenu
+function ISVehicleMenu.FillPartMenu(index, context, radial, vehicle)
+    fillPartMenu(index,context,radial,vehicle)
+    if not radial then return end
+    local player = getSpecificPlayer(index)
+    if not player or player:getVehicle() or not reachable(player,vehicle) then return end
+    cargoActions(player,vehicle,0,function(title,action,args)
+        local icon = getTexture(action == "unload" and "media/ui/ZoomOut.png" or "media/ui/ZoomIn.png")
+        if action then
+            radial:addSlice(title,icon,function() send(player,action,vehicle:getId(),0,args) end)
+        else
+            radial:addSlice(title,icon)
+        end
+    end)
+end
+
+local pickVehicle = ISVehicleMenu.getVehicleToInteractWith
+function ISVehicleMenu.getVehicleToInteractWith(player)
+    local picked = pickVehicle(player)
+    if picked or player:getVehicle() or not getCell() then return picked end
+    local x,y = player:getX(),player:getY()
+    return nearestTrailer(player,function(vehicle) return deck.distanceSquared(vehicle,x,y) end,2^2)
+end
 
 Events.OnTick.Add(function()
     local now = getTimestampMs()
     if now < nextView then return end
     nextView = now + 1250
+    deck.registerWalkSurfaces()
     local player, cell = getPlayer(), getCell()
     if not player or not cell then return end
     local x, y = player:getX(), player:getY()
