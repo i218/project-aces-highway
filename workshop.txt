@@ -6,32 +6,37 @@ description=[h2]Transport[/h2]
 description=[list]
 description=[*]Aircraft are visibly secured with cables. The F-16 is carried with its cockpit covered or with its wings and tail stowed. The Huey, Nightfang and SuperCobra carry their rotor blades on the deck. The Cessna 172 keeps its wings fitted.
 description=[*]The Rafale B has a transport cover on both platforms. On the extended platform its wings, canards and fin are secured separately on the deck.
-description=[*]Park the trailer and shut down the aircraft nearby. Leave the cockpit and use [b]Aircraft semitrailer[/b] in the right-click menu. Unload to either side or behind the trailer on clear, solid ground at the same level.
+description=[*]Park the trailer and shut down the aircraft nearby. Leave the cockpit and use the outside [b]V[/b] menu or right-click anywhere on the deck. Unload to either side or behind the trailer on clear, solid ground at the same level.
 description=[*]Each trailer has two side toolboxes. If the game does not spawn its key, check the unlocked left toolbox.
 description=[*]New cargo can be loaded and unloaded without Zombie Buddy when the current Project Aces Core is enabled. Cargo loaded in 0.0.22 or earlier needs Zombie Buddy for its first unload.
 description=[*]With the F-16 and Car Wreck Congestion enabled, find one loaded convoy on the approach to the Dixie pileup. One soldier carries the tractor key. The F-16's access card is in the ignition.
 description=[/list]
 description=
-description=[h2]Supported mods[/h2]
-description=Enable the corresponding aircraft mod to carry it. Use the extended semitrailer for the Chinook, Black Hawk, UH-1 Huey and LV-93.
+description=[h2]Supported aircraft mods[/h2]
+description=Enable the aircraft mod for the vehicle you want to carry. The Chinook, Black Hawk, Kafeena's UH-1 Huey, LV-93 and Cumulus Sparrow use the extended semitrailer.
 description=[list]
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824481785]Project Aces - General Dynamics F-16CM Block 40 Fighting Falcon[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824481785]Project Aces - F-16CM Block 40 Fighting Falcon[/url]
 description=[*]Project Aces - Dassault Rafale B (local build)
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794278331]Cessna 172 Plane Pack - Flyable Aircraft[/url] (Cessna 172, PA-18 Super Cub and Midwest Hornet)
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790837432]MiG-29 Jet - BETA[/url]
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3409723807]UH-1B Helicopter[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794278331]Cessna 172 Plane Pack[/url] (Cessna 172, PA-18 Super Cub and Midwest Hornet)
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790837432]MiG-29 Jet[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3409723807]UH-1B Helicopter[/url] by User
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3786074122]MH-92 Nightfang[/url]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3814489502]AH-1 SuperCobra[/url]
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3403314193]Autotsar Tuning Atelier - Petyarbuilt 379 [B42][/url] (standard cab, Sleeper and Sleeper Long, via the semitrailer coupling menu)
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824297397]Scrap Minicopter[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824297397]Scrap Copters[/url] (Scrap Minicopter)
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3811987208]Chinook[/url]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3813112276]Black Hawk[/url]
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3821934230]UH-1 Huey by Kafeena[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3821934230]UH-1 Huey[/url] by Kafeena
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3807588367]Little Bird[/url]
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819451599]Gyrocopter[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819451599]Gyrocopters[/url] (factory and homemade)
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3822736890]LV-93 Business Jet[/url]
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842315345]Cumulus Sparrow[/url] (extended semitrailer)
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3825500218]FTZ Helicopters[/url] (Hummingbird, Orca and Hellcat in all four liveries each)
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842315345]Cumulus Sparrow[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3825500218]FTZ Helicopters[/url] (Hummingbird, Orca and Hellcat, all 12 liveries)
+description=[/list]
+description=
+description=[h2]Optional integrations[/h2]
+description=[list]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3403314193]Autotsar Tuning Atelier - Petyarbuilt 379 [B42][/url] (standard cab, Sleeper and Sleeper Long, via the semitrailer coupling menu)
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809306528]Viewpoint[/url] vehicle interaction menu. Both decks support walking with the Aces Core Java Bridge and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3811141563]Viewpoint Source Movement[/url].
 description=[/list]
 description=
 description=[h2]Source code[/h2]
