@@ -13,7 +13,7 @@ description=[*]With the F-16 and Car Wreck Congestion enabled, find one loaded c
 description=[/list]
 description=
 description=[h2]Supported mods[/h2]
-description=Enable the corresponding aircraft mod to carry its aircraft on either semitrailer.
+description=Enable the corresponding aircraft mod to carry it. Use the extended semitrailer for the Chinook, Black Hawk, UH-1 Huey and LV-93.
 description=[list]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824481785]Project Aces - General Dynamics F-16CM Block 40 Fighting Falcon[/url]
 description=[*]Project Aces - Dassault Rafale B (local build)
@@ -23,6 +23,13 @@ description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=34097
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3786074122]MH-92 Nightfang[/url]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3814489502]AH-1 SuperCobra[/url]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3403314193]Autotsar Tuning Atelier - Petyarbuilt 379 [B42][/url] (standard cab, Sleeper and Sleeper Long, via the semitrailer coupling menu)
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824297397]Scrap Minicopter[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3811987208]Chinook[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3813112276]Black Hawk[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3821934230]UH-1 Huey by Kafeena[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3807588367]Little Bird[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819451599]Gyrocopter[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3822736890]LV-93 Business Jet[/url]
 description=[/list]
 description=
 description=[h2]Source code[/h2]

@@ -26,7 +26,11 @@ AcesW900 = {storage={
     status=function() return stored end, script=function() return "Base.VSCF16Block40" end,
     tick=function() end,
 }}
-function require(name) assert(name=="AcesW900CargoStorage") end
+function require(name)
+    if name == "AcesW900WorkshopAircraft" then return {} end
+    if name == "AcesW900WorkshopAircraftParked" then return function() return true end end
+    assert(name == "AcesW900CargoStorage")
+end
 getVehicleById = function(id) return ({[12]=trailer,[13]=stock,[14]=aircraft,[15]=extended})[id] end
 AcesW900CargoStatus = function(p,v,slot)
     assert(p==player and (v==trailer and slot==0 or v==extended and slot==2))

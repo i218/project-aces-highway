@@ -13,6 +13,63 @@ module Base
     model AcesW900TiedownsMH92NightfangExtended { mesh = AcesW900TiedownsMH92NightfangExtended, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
     model AcesW900TiedownsAH1SuperCobra { mesh = AcesW900TiedownsAH1SuperCobra, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
 
+    model AcesW900_workshopScrapMinicopter1 { mesh = vehicles/ScrapMinicopter_Chassis, texture = Vehicles/ScrapCopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopScrapMinicopter2 { mesh = vehicles/ScrapMinicopter_Seats, texture = Vehicles/ScrapCopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopScrapMinicopter3 { mesh = vehicles/ScrapMinicopter_Engine, texture = Vehicles/ScrapCopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopScrapMinicopter4 { mesh = vehicles/ScrapMinicopter_Mast, texture = Vehicles/ScrapCopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopScrapMinicopter5 { mesh = vehicles/ScrapMinicopter_Rotor, texture = Vehicles/ScrapCopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopScrapMinicopter6 { mesh = vehicles/ScrapMinicopter_TailRotor, texture = Vehicles/ScrapCopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopChinook1 { mesh = vehicles/Chinook_Body, texture = Vehicles/Chinook_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopChinook2 { mesh = vehicles/Chinook_SideDoor, texture = Vehicles/Chinook_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopChinook3 { mesh = vehicles/Chinook_Shell, texture = Vehicles/Chinook_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopChinook4 { mesh = vehicles/Chinook_Ramp, texture = Vehicles/Chinook_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopBlackHawk1 { mesh = vehicles/BlackHawk_Body, texture = Vehicles/BlackHawk_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopBlackHawk2 { mesh = vehicles/BlackHawk_DoorRight, texture = Vehicles/BlackHawk_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopBlackHawk3 { mesh = vehicles/BlackHawk_DoorLeft, texture = Vehicles/BlackHawk_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopBlackHawk4 { mesh = vehicles/BlackHawk_PilotDoorRight, texture = Vehicles/BlackHawk_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopBlackHawk5 { mesh = vehicles/BlackHawk_PilotDoorLeft, texture = Vehicles/BlackHawk_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH11 { mesh = vehicles/UH1_Body, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH12 { mesh = vehicles/UH1_TailRotor, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH13 { mesh = vehicles/UH1_DoorRight, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH14 { mesh = vehicles/UH1_DoorLeft, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH15 { mesh = vehicles/UH1_PilotDoorRight, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH16 { mesh = vehicles/UH1_PilotDoorLeft, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH17 { mesh = vehicles/UH1_GlassBody, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH18 { mesh = vehicles/UH1_GlassDoorLeft, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH19 { mesh = vehicles/UH1_GlassDoorRight, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH110 { mesh = vehicles/UH1_GlassPilotDoorLeft, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopUH111 { mesh = vehicles/UH1_GlassPilotDoorRight, texture = Vehicles/UH1_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLittleBird1 { mesh = vehicles/LittleBird_Body, texture = Vehicles/LittleBird_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLittleBird2 { mesh = vehicles/LittleBird_TailRotor, texture = Vehicles/LittleBird_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopGyrocopter1 { mesh = vehicles/Gyrocopter_BodyCore, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopGyrocopter2 { mesh = vehicles/Gyrocopter_Toolbox, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopGyrocopter3 { mesh = vehicles/Gyrocopter_FuelCanMount, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopGyrocopter4 { mesh = vehicles/Gyrocopter_MainRotor, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopGyrocopter5 { mesh = vehicles/Gyrocopter_TailRotor, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyro1 { mesh = vehicles/HomemadeGyro_BuildFrame, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyro2 { mesh = vehicles/HomemadeGyro_BuildGear, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyro3 { mesh = vehicles/HomemadeGyro_BuildEngine, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyro4 { mesh = vehicles/HomemadeGyro_BuildDrum, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyro5 { mesh = vehicles/HomemadeGyro_BuildCockpit, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyro6 { mesh = vehicles/HomemadeGyro_BuildTail, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyro7 { mesh = vehicles/HomemadeGyro_MainRotor, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyro8 { mesh = vehicles/HomemadeGyro_TailRotor, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet1 { mesh = vehicles/LV93_Body|bj_fus_fl, texture = Vehicles/LV93_FusFL, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet2 { mesh = vehicles/LV93_Body|bj_fus_fr, texture = Vehicles/LV93_FusFR, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet3 { mesh = vehicles/LV93_Body|bj_fus_rl, texture = Vehicles/LV93_FusRL, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet4 { mesh = vehicles/LV93_Body|bj_fus_rr, texture = Vehicles/LV93_FusRR, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet5 { mesh = vehicles/LV93_Body|bj_wing, texture = Vehicles/LV93_Wing, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet6 { mesh = vehicles/LV93_Body|bj_fin, texture = Vehicles/LV93_Fin, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet7 { mesh = vehicles/LV93_Body|bj_eng_l, texture = Vehicles/LV93_EngL, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet8 { mesh = vehicles/LV93_Body|bj_eng_r, texture = Vehicles/LV93_EngR, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet9 { mesh = vehicles/LV93_Body|bj_roll, texture = Vehicles/LV93_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet10 { mesh = vehicles/LV93_Body|bj_pitch, texture = Vehicles/LV93_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet11 { mesh = vehicles/LV93_Body|bj_yaw, texture = Vehicles/LV93_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet12 { mesh = vehicles/LV93_Body|bj_gear, texture = Vehicles/LV93_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet13 { mesh = vehicles/LV93_Body|bj_door, texture = Vehicles/LV93_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet14 { mesh = vehicles/LV93_Body|bj_cowl, texture = Vehicles/LV93_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopLV93BusinessJet15 { mesh = vehicles/LV93_Body|bj_fan, texture = Vehicles/LV93_Shell, shader = vehiclewheel, static = true, invertX = false, }
+
     model AcesW900AircraftDeck
     {
         mesh = AcesW900AircraftDeck,
@@ -115,6 +172,62 @@ module Base
         part AcesW900Cargo
         {
             category = nodisplay,
+            model workshopScrapMinicopter1 { file = AcesW900_workshopScrapMinicopter1, scale = 1, offset = 0 0.402 1.165, rotate = 0 0 0, }
+            model workshopScrapMinicopter2 { file = AcesW900_workshopScrapMinicopter2, scale = 1, offset = 0 0.632 1.765, rotate = 0 0 0, }
+            model workshopScrapMinicopter3 { file = AcesW900_workshopScrapMinicopter3, scale = 1, offset = 0 0.632 1.765, rotate = 0 0 0, }
+            model workshopScrapMinicopter4 { file = AcesW900_workshopScrapMinicopter4, scale = 1, offset = 0 0.632 1.765, rotate = 0 0 0, }
+            model workshopScrapMinicopter5 { file = AcesW900_workshopScrapMinicopter5, scale = 1, offset = -1.85 0.558 0.61, rotate = 0 -90 0, }
+            model workshopScrapMinicopter6 { file = AcesW900_workshopScrapMinicopter6, scale = 1, offset = 2.135 0.868 0.61, rotate = 0 0 0, }
+            model workshopChinook1 { file = AcesW900_workshopChinook1, scale = 1, offset = 0 2.39468 0.56741, rotate = 0 0 0, }
+            model workshopChinook2 { file = AcesW900_workshopChinook2, scale = 1, offset = 1.03 1.21468 5.52741, rotate = 0 0 0, }
+            model workshopChinook3 { file = AcesW900_workshopChinook3, scale = 1, offset = 0 1.69468 0.56741, rotate = 0 0 0, }
+            model workshopChinook4 { file = AcesW900_workshopChinook4, scale = 1, offset = -0.01643 1.16082 -3.2961, rotate = -28 0 0, }
+            model workshopBlackHawk1 { file = AcesW900_workshopBlackHawk1, scale = 1, offset = 0 1.39234 3.70426, rotate = 0 0 0, }
+            model workshopBlackHawk2 { file = AcesW900_workshopBlackHawk2, scale = 1, offset = 1.135 1.12234 3.74426, rotate = 0 0 0, }
+            model workshopBlackHawk3 { file = AcesW900_workshopBlackHawk3, scale = 1, offset = -1.135 1.12234 3.74426, rotate = 0 0 0, }
+            model workshopBlackHawk4 { file = AcesW900_workshopBlackHawk4, scale = 1, offset = 1.05 1.14234 6.96426, rotate = 0 0 0, }
+            model workshopBlackHawk5 { file = AcesW900_workshopBlackHawk5, scale = 1, offset = -1.05 1.14234 6.96426, rotate = 0 0 0, }
+            model workshopUH11 { file = AcesW900_workshopUH11, scale = 1, offset = 0 1.322 2.85719, rotate = 0 0 0, }
+            model workshopUH12 { file = AcesW900_workshopUH12, scale = 1, offset = -1.83941 1.79839 0.30438, rotate = 0 0 0, }
+            model workshopUH13 { file = AcesW900_workshopUH13, scale = 1, offset = 1.05 1.252 2.20719, rotate = 0 0 0, }
+            model workshopUH14 { file = AcesW900_workshopUH14, scale = 1, offset = -1.05 1.252 2.20719, rotate = 0 0 0, }
+            model workshopUH15 { file = AcesW900_workshopUH15, scale = 1, offset = 1.02 1.002 6.10719, rotate = 0 0 0, }
+            model workshopUH16 { file = AcesW900_workshopUH16, scale = 1, offset = -1.02 1.002 6.10719, rotate = 0 0 0, }
+            model workshopUH17 { file = AcesW900_workshopUH17, scale = 1, offset = 0 0.802 2.85719, rotate = 0 0 0, }
+            model workshopUH18 { file = AcesW900_workshopUH18, scale = 1, offset = -1.05 1.252 2.20719, rotate = 0 0 0, }
+            model workshopUH19 { file = AcesW900_workshopUH19, scale = 1, offset = 1.05 1.252 2.20719, rotate = 0 0 0, }
+            model workshopUH110 { file = AcesW900_workshopUH110, scale = 1, offset = -1.02 1.002 6.10719, rotate = 0 0 0, }
+            model workshopUH111 { file = AcesW900_workshopUH111, scale = 1, offset = 1.02 1.002 6.10719, rotate = 0 0 0, }
+            model workshopLittleBird1 { file = AcesW900_workshopLittleBird1, scale = 1, offset = 0 1.53616 2.50186, rotate = 0 0 0, }
+            model workshopLittleBird2 { file = AcesW900_workshopLittleBird2, scale = 1, offset = -1.85123 0.85579 0.61195, rotate = 0 0 0, }
+            model workshopGyrocopter1 { file = AcesW900_workshopGyrocopter1, scale = 1, offset = 0 1.48912 0.46092, rotate = 0 0 0, }
+            model workshopGyrocopter2 { file = AcesW900_workshopGyrocopter2, scale = 1, offset = 0 0.78912 0.46092, rotate = 0 0 0, }
+            model workshopGyrocopter3 { file = AcesW900_workshopGyrocopter3, scale = 1, offset = 0 0.78912 0.46092, rotate = 0 0 0, }
+            model workshopGyrocopter4 { file = AcesW900_workshopGyrocopter4, scale = 1, offset = -1.85 0.488 0.61, rotate = 0 -90 0, }
+            model workshopGyrocopter5 { file = AcesW900_workshopGyrocopter5, scale = 1, offset = 1.85 0.918 0.6075, rotate = 0 0 0, }
+            model workshopHomemadeGyro1 { file = AcesW900_workshopHomemadeGyro1, scale = 1, offset = 0 1.952 1.15525, rotate = 0 0 0, }
+            model workshopHomemadeGyro2 { file = AcesW900_workshopHomemadeGyro2, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
+            model workshopHomemadeGyro3 { file = AcesW900_workshopHomemadeGyro3, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
+            model workshopHomemadeGyro4 { file = AcesW900_workshopHomemadeGyro4, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
+            model workshopHomemadeGyro5 { file = AcesW900_workshopHomemadeGyro5, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
+            model workshopHomemadeGyro6 { file = AcesW900_workshopHomemadeGyro6, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
+            model workshopHomemadeGyro7 { file = AcesW900_workshopHomemadeGyro7, scale = 1, offset = -1.85 0.488 0.61, rotate = 0 -90 0, }
+            model workshopHomemadeGyro8 { file = AcesW900_workshopHomemadeGyro8, scale = 1, offset = 1.85 1.028 0.6575, rotate = 0 0 0, }
+            model workshopLV93BusinessJet1 { file = AcesW900_workshopLV93BusinessJet1, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet2 { file = AcesW900_workshopLV93BusinessJet2, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet3 { file = AcesW900_workshopLV93BusinessJet3, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet4 { file = AcesW900_workshopLV93BusinessJet4, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet5 { file = AcesW900_workshopLV93BusinessJet5, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet6 { file = AcesW900_workshopLV93BusinessJet6, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet7 { file = AcesW900_workshopLV93BusinessJet7, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet8 { file = AcesW900_workshopLV93BusinessJet8, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet9 { file = AcesW900_workshopLV93BusinessJet9, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet10 { file = AcesW900_workshopLV93BusinessJet10, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet11 { file = AcesW900_workshopLV93BusinessJet11, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet12 { file = AcesW900_workshopLV93BusinessJet12, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet13 { file = AcesW900_workshopLV93BusinessJet13, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet14 { file = AcesW900_workshopLV93BusinessJet14, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopLV93BusinessJet15 { file = AcesW900_workshopLV93BusinessJet15, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
             model covered { file = AcesW900CoveredF16, scale = 1.0, }
             model wrap { file = AcesW900TiedownsF16, scale = 1.0, }
             model rafale { file = AcesW900CoveredRafale, scale = 1.0, }

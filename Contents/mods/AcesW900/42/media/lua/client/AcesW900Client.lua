@@ -17,18 +17,24 @@ local portableModels = {
     ["Base.VSCRafaleB"] = {"rafale"},
 }
 
+local function modelsFor(script)
+    local aircraft = M.workshopAircraft[script]
+    return aircraft and aircraft.models or portableModels[script] or {}
+end
+
 local function showCargo(vehicle, script)
-    if AcesW900ShowAircraftCargo then
-        AcesW900ShowAircraftCargo(vehicle,script)
-        return
-    end
     if script and not getScriptManager():getVehicle(script) then script = nil end
     local previous = shown[vehicle]
     if previous == script then return end
     local part = vehicle:getPartById("AcesW900Cargo")
     if not part then return end
-    for _,model in ipairs(portableModels[previous] or {}) do part:setModelVisible(model,false) end
-    for _,model in ipairs(portableModels[script] or {}) do part:setModelVisible(model,true) end
+    for _, model in ipairs(modelsFor(previous)) do part:setModelVisible(model, false) end
+    if AcesW900ShowAircraftCargo and not M.workshopAircraft[script] then
+        AcesW900ShowAircraftCargo(vehicle, script)
+    else
+        if AcesW900ShowAircraftCargo then AcesW900ShowAircraftCargo(vehicle, nil) end
+        for _, model in ipairs(modelsFor(script)) do part:setModelVisible(model, true) end
+    end
     shown[vehicle] = script
 end
 
@@ -88,7 +94,7 @@ local function aircraftNear(trailer, x, y, z)
     while iter:hasNext() do
         local item = iter:next()
         local square = item:getCurrentSquare()
-        if M.isTransportAircraft(item) and square and square:getZ() == z
+        if M.isTransportAircraft(item, trailer) and square and square:getZ() == z
             and (item:getX()-x)^2 + (item:getY()-y)^2 < 12^2
             and (item:getX()-trailer:getX())^2 + (item:getY()-trailer:getY())^2 <= 15^2 then
             aircraft[#aircraft+1] = item

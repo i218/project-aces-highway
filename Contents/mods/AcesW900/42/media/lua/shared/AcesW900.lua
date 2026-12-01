@@ -1,6 +1,9 @@
 require "AcesW900CargoStorage"
 local M = AcesW900
 local storage = M.storage
+local workshopAircraft = require "AcesW900WorkshopAircraft"
+local workshopParked = require "AcesW900WorkshopAircraftParked"
+M.workshopAircraft = workshopAircraft
 M.channel = "AcesW900"
 M.trailer = "Base.AcesW900AircraftTrailer"
 M.extended = "Base.AcesW900AircraftTrailerExtended"
@@ -20,8 +23,12 @@ local aircraft = {
     ["Base.AH1SuperCobra"] = rotorcraft,
 }
 
-function M.isTransportAircraft(vehicle)
-    return vehicle ~= nil and aircraft[vehicle:getScriptName()] ~= nil
+function M.isTransportAircraft(vehicle, trailer)
+    if not vehicle then return false end
+    local script = vehicle:getScriptName()
+    if aircraft[script] then return true end
+    local profile = workshopAircraft[script]
+    return profile ~= nil and (not profile.extended or trailer:getScriptName() == M.extended)
 end
 
 function M.lastSlot(vehicle)
@@ -87,24 +94,30 @@ function M.handle(player, action, args)
     if not trailer:isStopped() or (tractor and not tractor:isStopped()) then return "stop" end
     if action == "load" then
         local plane = getVehicleById(args.aircraft)
-        if not M.isTransportAircraft(plane) or not near(player,plane:getX(),plane:getY(),level,12)
+        if not M.isTransportAircraft(plane,trailer) or not near(player,plane:getX(),plane:getY(),level,12)
             or not within(x,y,plane,15) then return "unsafeAircraft" end
+        local profile = workshopAircraft[plane:getScriptName()]
+        if profile and not workshopParked(plane, profile) then return "unsafeAircraft" end
         return storage.load(carrier,plane,level)
     end
     if status ~= args.token then return status == "empty" and "empty" or "busy" end
-    local dimensions = aircraft[storage.script(carrier,slot)]
-    if not dimensions then return "missingAircraft" end
+    local script = storage.script(carrier,slot)
+    local dimensions = aircraft[script]
+    local profile = workshopAircraft[script]
+    local length = dimensions and dimensions[1] or profile and profile.length
+    local width = dimensions and dimensions[2] or profile and profile.width
+    if not length or not width then return "missingAircraft" end
     local axis = trailer:getForwardVector(Vector3f.new())
     local dx,dy = axis:x(),axis:z()
     local norm = math.sqrt(dx*dx+dy*dy)
     if not (norm>=.9 and norm<math.huge) then return "unsafeGround" end
     dx,dy = dx/norm,dy/norm
     local long = last == 2
-    local aft = args.side == 0 and math.max(17,(long and 9 or 7.5)+dimensions[1]) or 0
-    local lateral = args.side*math.max(long and 12 or 10,3.5+dimensions[2])
+    local aft = args.side == 0 and math.max(17,(long and 9 or 7.5)+length) or 0
+    local lateral = args.side*math.max(long and 12 or 10,3.5+width)
     local tx,ty = math.floor(x-aft*dx-lateral*dy),math.floor(y-aft*dy+lateral*dx)
-    if not near(player,tx+.5,ty+.5,level,18) then return "unsafeGround" end
-    return storage.unload(carrier,args.token,tx,ty,level,math.deg(math.atan2(dx,dy)),dimensions[1],dimensions[2])
+    if not near(player,tx+.5,ty+.5,level,math.max(18, length + 9)) then return "unsafeGround" end
+    return storage.unload(carrier,args.token,tx,ty,level,math.deg(math.atan2(dx,dy)),length,width)
 end
 
 local pendingKeys = setmetatable({}, { __mode = "k" })
