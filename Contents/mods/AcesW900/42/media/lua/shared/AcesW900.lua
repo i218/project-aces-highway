@@ -85,7 +85,12 @@ function M.handle(player, action, args)
     end
     local status = storage.status(carrier,slot)
     if action == "view" then
-        if #status == 36 then return "loaded:"..storage.script(carrier,slot) end
+        if #status == 36 then
+            local script = storage.script(carrier,slot)
+            local profile = workshopAircraft[script]
+            local reserveCan = profile and profile.reserveCanModel and storage.hasReserveCan(carrier,status)
+            return "loaded:"..script, reserveCan
+        end
         return status == "empty" and "empty" or "pending"
     end
     if action == "status" then return status end

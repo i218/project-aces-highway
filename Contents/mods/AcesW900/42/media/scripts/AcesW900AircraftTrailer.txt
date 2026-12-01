@@ -129,6 +129,9 @@ module Base
     model AcesW900_workshopAirBuzzSparrow13 { mesh = vehicles/SPR_Body|spr_gear, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900TiedownsAirBuzzSparrow { mesh = AcesW900TiedownsAirBuzzSparrow, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
 
+    model AcesW900_workshopGyrocopterReserveCan { mesh = vehicles/Gyrocopter_ReserveCan, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopHomemadeGyroReserveCan { mesh = vehicles/Gyrocopter_ReserveCan, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
+
     model AcesW900AircraftDeck
     {
         mesh = AcesW900AircraftDeck,
@@ -342,6 +345,8 @@ module Base
             model workshopAirBuzzSparrow12 { file = AcesW900_workshopAirBuzzSparrow12, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
             model workshopAirBuzzSparrow13 { file = AcesW900_workshopAirBuzzSparrow13, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
             model workshopAirBuzzSparrowTies { file = AcesW900TiedownsAirBuzzSparrow, scale = 1, }
+            model workshopGyrocopterReserveCan { file = AcesW900_workshopGyrocopterReserveCan, scale = 1, offset = 0 1.20273 0.44313, rotate = 0 0 0, }
+            model workshopHomemadeGyroReserveCan { file = AcesW900_workshopHomemadeGyroReserveCan, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model covered { file = AcesW900CoveredF16, scale = 1.0, }
             model wrap { file = AcesW900TiedownsF16, scale = 1.0, }
             model rafale { file = AcesW900CoveredRafale, scale = 1.0, }

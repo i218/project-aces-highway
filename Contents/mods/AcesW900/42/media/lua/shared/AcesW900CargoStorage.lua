@@ -1,8 +1,9 @@
 require "VSC/VehicleCargo"
 AcesW900 = AcesW900 or {}
 
+local recordsName = "AcesW900CargoLuaV1"
 local cargo = VSC and VSC.VehicleCargo and VSC.VehicleCargo.new({
-    records = "AcesW900CargoLuaV1",
+    records = recordsName,
     journal = "AcesW900CargoPlacements",
     marker = "AcesW900PortableCargoReceipt",
     log = "[Aces Highway]",
@@ -28,6 +29,15 @@ end
 
 function S.script(car, slot)
     if cargo then return cargo.script(car, slot) end
+end
+
+function S.hasReserveCan(car, receipt)
+    -- Read the item from the saved aircraft, including aircraft loaded by older Highway builds.
+    local records = ModData.get(recordsName)
+    local row = records and records[tostring(car)..":0"]
+    if not row or row.receipt ~= receipt then return false end
+    local part = row.state.portable.parts.GYFuelCan
+    return part and part.item and part.item.kind == "Base.PetrolCan" or false
 end
 
 function S.load(car, vehicle, level)

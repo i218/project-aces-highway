@@ -22,33 +22,41 @@ local function modelsFor(script)
     return aircraft and aircraft.models or portableModels[script] or {}
 end
 
-local function showCargo(vehicle, script)
+local function showCargo(vehicle, script, reserveCan)
     if script and not getScriptManager():getVehicle(script) then script = nil end
+    local profile = M.workshopAircraft[script]
+    local canModel = reserveCan and profile and profile.reserveCanModel or nil
     local previous = shown[vehicle]
-    if previous == script then return end
+    local previousScript = previous and previous.script
+    local previousCan = previous and previous.reserveCan
+    if previousScript == script and previousCan == canModel then return end
     local part = vehicle:getPartById("AcesW900Cargo")
     if not part then return end
-    for _, model in ipairs(modelsFor(previous)) do part:setModelVisible(model, false) end
-    if AcesW900ShowAircraftCargo and not M.workshopAircraft[script] then
-        AcesW900ShowAircraftCargo(vehicle, script)
-    else
-        if AcesW900ShowAircraftCargo then AcesW900ShowAircraftCargo(vehicle, nil) end
-        for _, model in ipairs(modelsFor(script)) do part:setModelVisible(model, true) end
+    if previousScript ~= script then
+        for _, model in ipairs(modelsFor(previousScript)) do part:setModelVisible(model, false) end
+        if AcesW900ShowAircraftCargo and not profile then
+            AcesW900ShowAircraftCargo(vehicle, script)
+        else
+            if AcesW900ShowAircraftCargo then AcesW900ShowAircraftCargo(vehicle, nil) end
+            for _, model in ipairs(modelsFor(script)) do part:setModelVisible(model, true) end
+        end
     end
-    shown[vehicle] = script
+    if previousCan then part:setModelVisible(previousCan, false) end
+    if canModel then part:setModelVisible(canModel, true) end
+    shown[vehicle] = {script=script, reserveCan=canModel}
 end
 
 local function label(key, ...)
     return getText("IGUI_AcesW900_" .. key, ...)
 end
 
-local function receive(player, action, trailer, slot, result)
+local function receive(player, action, trailer, slot, result, reserveCan)
     if type(result) ~= "string" or type(trailer) ~= "number" then return end
     if action == "view" then
         local vehicle = getVehicleById(trailer)
         local script = result:match("^loaded:(.+)$")
         if vehicle and (script or result == "empty" or result == "pending") then
-            showCargo(vehicle, script)
+            showCargo(vehicle, script, reserveCan == true)
         end
         return
     end
@@ -71,7 +79,7 @@ end
 Events.OnServerCommand.Add(function(module, action, args)
     if module ~= M.channel or action ~= "result" or type(args) ~= "table" then return end
     local player = getPlayer()
-    if player then receive(player, args.action, args.trailer, args.slot, args.result) end
+    if player then receive(player, args.action, args.trailer, args.slot, args.result, args.reserveCan) end
 end)
 
 local function nearestTrailer(x, y, z)

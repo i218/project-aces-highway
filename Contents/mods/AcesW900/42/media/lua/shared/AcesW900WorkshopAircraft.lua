@@ -16,10 +16,10 @@ return {
     ["Base.LittleBird"] = {length = 6, width = 4, maxHeight = .43, family = "LittleBird", models = {
         "workshopLittleBird1", "workshopLittleBird2", "workshopLittleBirdTies"
     } },
-    ["Base.Gyrocopter"] = {length = 3, width = 3.5, maxHeight = .44, family = "Gyrocopter", models = {
+    ["Base.Gyrocopter"] = {length = 3, width = 3.5, maxHeight = .54, family = "Gyrocopter", reserveCanModel = "workshopGyrocopterReserveCan", models = {
         "workshopGyrocopter1", "workshopGyrocopter2", "workshopGyrocopter3", "workshopGyrocopter4", "workshopGyrocopter5", "workshopGyrocopterAirframe", "workshopGyrocopterTies"
     } },
-    ["Base.HomemadeGyro"] = {length = 3, width = 3.5, maxHeight = .60, family = "Gyrocopter", models = {
+    ["Base.HomemadeGyro"] = {length = 3, width = 3.5, maxHeight = .60, family = "Gyrocopter", reserveCanModel = "workshopHomemadeGyroReserveCan", models = {
         "workshopHomemadeGyro1", "workshopHomemadeGyro2", "workshopHomemadeGyro3", "workshopHomemadeGyro4", "workshopHomemadeGyro5", "workshopHomemadeGyro6", "workshopHomemadeGyro7", "workshopHomemadeGyro8", "workshopHomemadeGyroTies"
     } },
     ["Base.LV93BusinessJet"] = {length = 9.5, width = 7, maxHeight = .55, wingsmith = true, extended = true, models = {
