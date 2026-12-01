@@ -117,7 +117,12 @@ function testW900()
     legacy = false
     assert(C.handle(player,"view",{trailer=12})=="empty")
     stored = token
-    assert(C.handle(player,"view",{trailer=12})=="loaded:Base.VSCF16Block40")
+    local visual, reserveCan, menuStatus = C.handle(player,"view",{trailer=12})
+    assert(visual=="loaded:Base.VSCF16Block40" and not reserveCan and menuStatus==token)
+    player.getX = function() return 20 end
+    visual, reserveCan, menuStatus = C.handle(player,"view",{trailer=12})
+    assert(visual=="loaded:Base.VSCF16Block40" and menuStatus==nil)
+    player.getX = function() return 0 end
     assert(C.handle(player,"unload",{trailer=12,side=1,token=token})=="unavailable")
     assert(C.handle(player,"status",{trailer=12})==token)
     legacy = true

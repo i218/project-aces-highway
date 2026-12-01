@@ -1,7 +1,7 @@
 require "AcesW900"
 require "AcesW900Petyarbuilt"
 local M = AcesW900
-local last = {}
+local last = setmetatable({}, {__mode="k"})
 local nextView = 0
 local directions = {{-1,"left"},{1,"right"},{0,"rear"}}
 local shown = setmetatable({}, {__mode="k"})
@@ -50,19 +50,24 @@ local function label(key, ...)
     return getText("IGUI_AcesW900_" .. key, ...)
 end
 
-local function receive(player, action, trailer, slot, result, reserveCan)
+local function receive(player, action, trailer, slot, result, reserveCan, cargoStatus)
     if type(result) ~= "string" or type(trailer) ~= "number" then return end
+    local vehicle = getVehicleById(trailer)
+    if not vehicle or M.lastSlot(vehicle) < 0 then return end
     if action == "view" then
-        local vehicle = getVehicleById(trailer)
         local script = result:match("^loaded:(.+)$")
-        if vehicle and (script or result == "empty" or result == "pending") then
+        if script or result == "empty" or result == "pending" then
             showCargo(vehicle, script, reserveCan == true)
+        end
+        if type(cargoStatus) == "string" then
+            last[vehicle] = last[vehicle] or {}
+            last[vehicle][0] = cargoStatus
         end
         return
     end
     if slot ~= 0 and slot ~= 1 and slot ~= 2 then return end
-    last[trailer] = last[trailer] or {}
-    last[trailer][slot] = result
+    last[vehicle] = last[vehicle] or {}
+    last[vehicle][slot] = result
     if action ~= "status" then player:setHaloNote(label(result)) end
 end
 
@@ -79,7 +84,7 @@ end
 Events.OnServerCommand.Add(function(module, action, args)
     if module ~= M.channel or action ~= "result" or type(args) ~= "table" then return end
     local player = getPlayer()
-    if player then receive(player, args.action, args.trailer, args.slot, args.result, args.reserveCan) end
+    if player then receive(player, args.action, args.trailer, args.slot, args.result, args.reserveCan, args.cargoStatus) end
 end)
 
 local function nearestTrailer(x, y, z)
@@ -135,7 +140,7 @@ Events.OnFillWorldObjectContextMenu.Add(function(index, context, objects, test)
     for slot = 0, M.lastSlot(trailer) do
         local cargoSlot = slot
         send(player, "status", id, cargoSlot, {})
-        local status = last[id] and last[id][cargoSlot]
+        local status = last[trailer] and last[trailer][cargoSlot]
         if cargoSlot == 0 and status == "empty" then
             local aircraft = aircraftNear(trailer, x, y, square:getZ())
             for _, vehicle in ipairs(aircraft) do
@@ -181,4 +186,7 @@ Events.OnTick.Add(function()
     end
 end)
 
-Events.OnGameStart.Add(function() last, nextView, shown = {}, 0, setmetatable({}, {__mode="k"}) end)
+Events.OnGameStart.Add(function()
+    last, shown = setmetatable({}, {__mode="k"}), setmetatable({}, {__mode="k"})
+    nextView = 0
+end)
