@@ -114,6 +114,21 @@ module Base
     model AcesW900TiedownsHomemadeGyro { mesh = AcesW900TiedownsHomemadeGyro, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
     model AcesW900TiedownsLV93BusinessJet { mesh = AcesW900TiedownsLV93BusinessJet, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
 
+    model AcesW900_workshopAirBuzzSparrow1 { mesh = vehicles/SPR_Body|spr_fus_fl, texture = Vehicles/SPR_FusFL, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow2 { mesh = vehicles/SPR_Body|spr_fus_fr, texture = Vehicles/SPR_FusFR, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow3 { mesh = vehicles/SPR_Body|spr_fus_rl, texture = Vehicles/SPR_FusRL, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow4 { mesh = vehicles/SPR_Body|spr_fus_rr, texture = Vehicles/SPR_FusRR, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow5 { mesh = vehicles/SPR_Body|spr_wing, texture = Vehicles/SPR_Wing, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow6 { mesh = vehicles/SPR_Body|spr_tail, texture = Vehicles/SPR_Tail, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow7 { mesh = vehicles/SPR_Body|spr_eng, texture = Vehicles/SPR_Eng, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow8 { mesh = vehicles/SPR_Body|spr_shell, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow9 { mesh = vehicles/SPR_Body|spr_aill, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow10 { mesh = vehicles/SPR_Body|spr_ailr, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow11 { mesh = vehicles/SPR_Body|spr_rvl, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow12 { mesh = vehicles/SPR_Body|spr_rvr, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow13 { mesh = vehicles/SPR_Body|spr_gear, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900TiedownsAirBuzzSparrow { mesh = AcesW900TiedownsAirBuzzSparrow, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+
     model AcesW900AircraftDeck
     {
         mesh = AcesW900AircraftDeck,
@@ -313,6 +328,20 @@ module Base
             model workshopGyrocopterTies { file = AcesW900TiedownsGyrocopter, scale = 1, }
             model workshopHomemadeGyroTies { file = AcesW900TiedownsHomemadeGyro, scale = 1, }
             model workshopLV93BusinessJetTies { file = AcesW900TiedownsLV93BusinessJet, scale = 1, }
+            model workshopAirBuzzSparrow1 { file = AcesW900_workshopAirBuzzSparrow1, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow2 { file = AcesW900_workshopAirBuzzSparrow2, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow3 { file = AcesW900_workshopAirBuzzSparrow3, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow4 { file = AcesW900_workshopAirBuzzSparrow4, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow5 { file = AcesW900_workshopAirBuzzSparrow5, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow6 { file = AcesW900_workshopAirBuzzSparrow6, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow7 { file = AcesW900_workshopAirBuzzSparrow7, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow8 { file = AcesW900_workshopAirBuzzSparrow8, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow9 { file = AcesW900_workshopAirBuzzSparrow9, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow10 { file = AcesW900_workshopAirBuzzSparrow10, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow11 { file = AcesW900_workshopAirBuzzSparrow11, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow12 { file = AcesW900_workshopAirBuzzSparrow12, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow13 { file = AcesW900_workshopAirBuzzSparrow13, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrowTies { file = AcesW900TiedownsAirBuzzSparrow, scale = 1, }
             model covered { file = AcesW900CoveredF16, scale = 1.0, }
             model wrap { file = AcesW900TiedownsF16, scale = 1.0, }
             model rafale { file = AcesW900CoveredRafale, scale = 1.0, }

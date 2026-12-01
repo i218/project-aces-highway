@@ -22,8 +22,11 @@ return {
     ["Base.HomemadeGyro"] = {length = 3, width = 3.5, maxHeight = .60, family = "Gyrocopter", models = {
         "workshopHomemadeGyro1", "workshopHomemadeGyro2", "workshopHomemadeGyro3", "workshopHomemadeGyro4", "workshopHomemadeGyro5", "workshopHomemadeGyro6", "workshopHomemadeGyro7", "workshopHomemadeGyro8", "workshopHomemadeGyroTies"
     } },
-    ["Base.LV93BusinessJet"] = {length = 9.5, width = 7, maxHeight = .55, extended = true, models = {
+    ["Base.LV93BusinessJet"] = {length = 9.5, width = 7, maxHeight = .55, wingsmith = true, extended = true, models = {
         "workshopLV93BusinessJet1", "workshopLV93BusinessJet2", "workshopLV93BusinessJet3", "workshopLV93BusinessJet4", "workshopLV93BusinessJet5", "workshopLV93BusinessJet6", "workshopLV93BusinessJet7", "workshopLV93BusinessJet8", "workshopLV93BusinessJet9", "workshopLV93BusinessJet10", "workshopLV93BusinessJet11", "workshopLV93BusinessJet12", "workshopLV93BusinessJet13", "workshopLV93BusinessJet14", "workshopLV93BusinessJet15", "workshopLV93BusinessJetTies"
+    } },
+    ["Base.AirBuzzSparrow"] = {length = 5.2, width = 6.2, maxHeight = .55, wingsmith = true, extended = true, models = {
+        "workshopAirBuzzSparrow1", "workshopAirBuzzSparrow2", "workshopAirBuzzSparrow3", "workshopAirBuzzSparrow4", "workshopAirBuzzSparrow5", "workshopAirBuzzSparrow6", "workshopAirBuzzSparrow7", "workshopAirBuzzSparrow8", "workshopAirBuzzSparrow9", "workshopAirBuzzSparrow10", "workshopAirBuzzSparrow11", "workshopAirBuzzSparrow12", "workshopAirBuzzSparrow13", "workshopAirBuzzSparrowTies"
     } },
     ["Base.NyxHummingbirdOlive"] = {length = 5, width = 3.5, ftz = true, models = {
         "workshopNyxHummingbirdOlive1", "workshopNyxHummingbirdOlive2", "workshopNyxHummingbirdTies"

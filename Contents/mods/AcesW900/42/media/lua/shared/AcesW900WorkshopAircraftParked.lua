@@ -40,7 +40,7 @@ return function(vehicle, profile)
         if aircraft and aircraft.Landing and aircraft.Landing.inspect then
             return aircraft.Landing.inspect(vehicle)
         end
-    elseif vehicle:getScriptName() == "Base.LV93BusinessJet" and data.WingsmithGear == "up" then
+    elseif profile.wingsmith and data.WingsmithGear == "up" then
         return false
     end
 
