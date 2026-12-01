@@ -70,6 +70,39 @@ module Base
     model AcesW900_workshopLV93BusinessJet14 { mesh = vehicles/LV93_Body|bj_cowl, texture = Vehicles/LV93_Shell, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopLV93BusinessJet15 { mesh = vehicles/LV93_Body|bj_fan, texture = Vehicles/LV93_Shell, shader = vehiclewheel, static = true, invertX = false, }
 
+    model AcesW900_workshopNyxHummingbirdOlive1 { mesh = vehicles/Vehicles_NyxHummingbird_Body, texture = Vehicles/Vehicles_NyxHummingbird_Olive, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHummingbirdOlive2 { mesh = vehicles/Vehicles_NyxHummingbird_Tail, texture = Vehicles/Vehicles_NyxHummingbird_Olive, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHummingbirdDigital1 { mesh = vehicles/Vehicles_NyxHummingbird_Body, texture = Vehicles/Vehicles_NyxHummingbird_Digital, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHummingbirdDigital2 { mesh = vehicles/Vehicles_NyxHummingbird_Tail, texture = Vehicles/Vehicles_NyxHummingbird_Digital, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHummingbirdBlack1 { mesh = vehicles/Vehicles_NyxHummingbird_Body, texture = Vehicles/Vehicles_NyxHummingbird_Black, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHummingbirdBlack2 { mesh = vehicles/Vehicles_NyxHummingbird_Tail, texture = Vehicles/Vehicles_NyxHummingbird_Black, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHummingbirdUrban1 { mesh = vehicles/Vehicles_NyxHummingbird_Body, texture = Vehicles/Vehicles_NyxHummingbird_Urban, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHummingbirdUrban2 { mesh = vehicles/Vehicles_NyxHummingbird_Tail, texture = Vehicles/Vehicles_NyxHummingbird_Urban, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaHex1 { mesh = vehicles/Vehicles_NyxOrca_Body, texture = Vehicles/Vehicles_NyxOrca_Hex, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaHex2 { mesh = vehicles/Vehicles_NyxOrca_DoorRearLeft, texture = Vehicles/Vehicles_NyxOrca_Hex, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaHex3 { mesh = vehicles/Vehicles_NyxOrca_DoorRearRight, texture = Vehicles/Vehicles_NyxOrca_Hex, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaHex4 { mesh = vehicles/Vehicles_NyxOrca_Tail, texture = Vehicles/Vehicles_NyxOrca_Hex, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaDigital1 { mesh = vehicles/Vehicles_NyxOrca_Body, texture = Vehicles/Vehicles_NyxOrca_Digital, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaDigital2 { mesh = vehicles/Vehicles_NyxOrca_DoorRearLeft, texture = Vehicles/Vehicles_NyxOrca_Digital, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaDigital3 { mesh = vehicles/Vehicles_NyxOrca_DoorRearRight, texture = Vehicles/Vehicles_NyxOrca_Digital, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaDigital4 { mesh = vehicles/Vehicles_NyxOrca_Tail, texture = Vehicles/Vehicles_NyxOrca_Digital, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaBlack1 { mesh = vehicles/Vehicles_NyxOrca_Body, texture = Vehicles/Vehicles_NyxOrca_Black, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaBlack2 { mesh = vehicles/Vehicles_NyxOrca_DoorRearLeft, texture = Vehicles/Vehicles_NyxOrca_Black, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaBlack3 { mesh = vehicles/Vehicles_NyxOrca_DoorRearRight, texture = Vehicles/Vehicles_NyxOrca_Black, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaBlack4 { mesh = vehicles/Vehicles_NyxOrca_Tail, texture = Vehicles/Vehicles_NyxOrca_Black, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaBlue1 { mesh = vehicles/Vehicles_NyxOrca_Body, texture = Vehicles/Vehicles_NyxOrca_Blue, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaBlue2 { mesh = vehicles/Vehicles_NyxOrca_DoorRearLeft, texture = Vehicles/Vehicles_NyxOrca_Blue, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaBlue3 { mesh = vehicles/Vehicles_NyxOrca_DoorRearRight, texture = Vehicles/Vehicles_NyxOrca_Blue, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxOrcaBlue4 { mesh = vehicles/Vehicles_NyxOrca_Tail, texture = Vehicles/Vehicles_NyxOrca_Blue, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHellcatGreen1 { mesh = vehicles/Vehicles_NyxHellcat_Body, texture = Vehicles/Vehicles_NyxHellcat_Green, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHellcatDigital1 { mesh = vehicles/Vehicles_NyxHellcat_Body, texture = Vehicles/Vehicles_NyxHellcat_Digital, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHellcatLdf1 { mesh = vehicles/Vehicles_NyxHellcat_Body, texture = Vehicles/Vehicles_NyxHellcat_Ldf, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopNyxHellcatBlack1 { mesh = vehicles/Vehicles_NyxHellcat_Body, texture = Vehicles/Vehicles_NyxHellcat_Black, shader = vehiclewheel, static = true, invertX = false, }
+
+    model AcesW900TiedownsNyxHummingbird { mesh = AcesW900TiedownsNyxHummingbird, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsNyxOrca { mesh = AcesW900TiedownsNyxOrca, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+    model AcesW900TiedownsNyxHellcat { mesh = AcesW900TiedownsNyxHellcat, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
+
     model AcesW900AircraftDeck
     {
         mesh = AcesW900AircraftDeck,
@@ -228,6 +261,37 @@ module Base
             model workshopLV93BusinessJet13 { file = AcesW900_workshopLV93BusinessJet13, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
             model workshopLV93BusinessJet14 { file = AcesW900_workshopLV93BusinessJet14, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
             model workshopLV93BusinessJet15 { file = AcesW900_workshopLV93BusinessJet15, scale = 0.1, offset = 0 1.402 0.75, rotate = 0 0 0, }
+            model workshopNyxHummingbirdOlive1 { file = AcesW900_workshopNyxHummingbirdOlive1, scale = 1, offset = 0 1.102 1.84804, rotate = 0 0 0, }
+            model workshopNyxHummingbirdOlive2 { file = AcesW900_workshopNyxHummingbirdOlive2, scale = 1, offset = 0.00001 0.44047 -4.50001, rotate = 0 0 -90, }
+            model workshopNyxHummingbirdDigital1 { file = AcesW900_workshopNyxHummingbirdDigital1, scale = 1, offset = 0 1.102 1.84804, rotate = 0 0 0, }
+            model workshopNyxHummingbirdDigital2 { file = AcesW900_workshopNyxHummingbirdDigital2, scale = 1, offset = 0.00001 0.44047 -4.50001, rotate = 0 0 -90, }
+            model workshopNyxHummingbirdBlack1 { file = AcesW900_workshopNyxHummingbirdBlack1, scale = 1, offset = 0 1.102 1.84804, rotate = 0 0 0, }
+            model workshopNyxHummingbirdBlack2 { file = AcesW900_workshopNyxHummingbirdBlack2, scale = 1, offset = 0.00001 0.44047 -4.50001, rotate = 0 0 -90, }
+            model workshopNyxHummingbirdUrban1 { file = AcesW900_workshopNyxHummingbirdUrban1, scale = 1, offset = 0 1.102 1.84804, rotate = 0 0 0, }
+            model workshopNyxHummingbirdUrban2 { file = AcesW900_workshopNyxHummingbirdUrban2, scale = 1, offset = 0.00001 0.44047 -4.50001, rotate = 0 0 -90, }
+            model workshopNyxOrcaHex1 { file = AcesW900_workshopNyxOrcaHex1, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaHex2 { file = AcesW900_workshopNyxOrcaHex2, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaHex3 { file = AcesW900_workshopNyxOrcaHex3, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaHex4 { file = AcesW900_workshopNyxOrcaHex4, scale = 1, offset = -0.00002 0.42783 -5.69999, rotate = 0 0 -90, }
+            model workshopNyxOrcaDigital1 { file = AcesW900_workshopNyxOrcaDigital1, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaDigital2 { file = AcesW900_workshopNyxOrcaDigital2, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaDigital3 { file = AcesW900_workshopNyxOrcaDigital3, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaDigital4 { file = AcesW900_workshopNyxOrcaDigital4, scale = 1, offset = -0.00002 0.42783 -5.69999, rotate = 0 0 -90, }
+            model workshopNyxOrcaBlack1 { file = AcesW900_workshopNyxOrcaBlack1, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaBlack2 { file = AcesW900_workshopNyxOrcaBlack2, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaBlack3 { file = AcesW900_workshopNyxOrcaBlack3, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaBlack4 { file = AcesW900_workshopNyxOrcaBlack4, scale = 1, offset = -0.00002 0.42783 -5.69999, rotate = 0 0 -90, }
+            model workshopNyxOrcaBlue1 { file = AcesW900_workshopNyxOrcaBlue1, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaBlue2 { file = AcesW900_workshopNyxOrcaBlue2, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaBlue3 { file = AcesW900_workshopNyxOrcaBlue3, scale = 1, offset = 0 1.10171 2.34658, rotate = 0 0 0, }
+            model workshopNyxOrcaBlue4 { file = AcesW900_workshopNyxOrcaBlue4, scale = 1, offset = -0.00002 0.42783 -5.69999, rotate = 0 0 -90, }
+            model workshopNyxHellcatGreen1 { file = AcesW900_workshopNyxHellcatGreen1, scale = 1, offset = 0 1.102 2.16538, rotate = 0 0 0, }
+            model workshopNyxHellcatDigital1 { file = AcesW900_workshopNyxHellcatDigital1, scale = 1, offset = 0 1.102 2.16538, rotate = 0 0 0, }
+            model workshopNyxHellcatLdf1 { file = AcesW900_workshopNyxHellcatLdf1, scale = 1, offset = 0 1.102 2.16538, rotate = 0 0 0, }
+            model workshopNyxHellcatBlack1 { file = AcesW900_workshopNyxHellcatBlack1, scale = 1, offset = 0 1.102 2.16538, rotate = 0 0 0, }
+            model workshopNyxHummingbirdTies { file = AcesW900TiedownsNyxHummingbird, scale = 1, }
+            model workshopNyxOrcaTies { file = AcesW900TiedownsNyxOrca, scale = 1, }
+            model workshopNyxHellcatTies { file = AcesW900TiedownsNyxHellcat, scale = 1, }
             model covered { file = AcesW900CoveredF16, scale = 1.0, }
             model wrap { file = AcesW900TiedownsF16, scale = 1.0, }
             model rafale { file = AcesW900CoveredRafale, scale = 1.0, }

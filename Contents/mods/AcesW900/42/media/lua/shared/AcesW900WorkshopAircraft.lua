@@ -25,4 +25,40 @@ return {
     ["Base.LV93BusinessJet"] = {length = 9.5, width = 7, maxHeight = .55, extended = true, models = {
         "workshopLV93BusinessJet1", "workshopLV93BusinessJet2", "workshopLV93BusinessJet3", "workshopLV93BusinessJet4", "workshopLV93BusinessJet5", "workshopLV93BusinessJet6", "workshopLV93BusinessJet7", "workshopLV93BusinessJet8", "workshopLV93BusinessJet9", "workshopLV93BusinessJet10", "workshopLV93BusinessJet11", "workshopLV93BusinessJet12", "workshopLV93BusinessJet13", "workshopLV93BusinessJet14", "workshopLV93BusinessJet15",
     } },
+    ["Base.NyxHummingbirdOlive"] = {length = 5, width = 3.5, ftz = true, models = {
+        "workshopNyxHummingbirdOlive1", "workshopNyxHummingbirdOlive2", "workshopNyxHummingbirdTies"
+    } },
+    ["Base.NyxHummingbirdDigital"] = {length = 5, width = 3.5, ftz = true, models = {
+        "workshopNyxHummingbirdDigital1", "workshopNyxHummingbirdDigital2", "workshopNyxHummingbirdTies"
+    } },
+    ["Base.NyxHummingbirdBlack"] = {length = 5, width = 3.5, ftz = true, models = {
+        "workshopNyxHummingbirdBlack1", "workshopNyxHummingbirdBlack2", "workshopNyxHummingbirdTies"
+    } },
+    ["Base.NyxHummingbirdUrban"] = {length = 5, width = 3.5, ftz = true, models = {
+        "workshopNyxHummingbirdUrban1", "workshopNyxHummingbirdUrban2", "workshopNyxHummingbirdTies"
+    } },
+    ["Base.NyxOrcaHex"] = {length = 8, width = 6, ftz = true, models = {
+        "workshopNyxOrcaHex1", "workshopNyxOrcaHex2", "workshopNyxOrcaHex3", "workshopNyxOrcaHex4", "workshopNyxOrcaTies"
+    } },
+    ["Base.NyxOrcaDigital"] = {length = 8, width = 6, ftz = true, models = {
+        "workshopNyxOrcaDigital1", "workshopNyxOrcaDigital2", "workshopNyxOrcaDigital3", "workshopNyxOrcaDigital4", "workshopNyxOrcaTies"
+    } },
+    ["Base.NyxOrcaBlack"] = {length = 8, width = 6, ftz = true, models = {
+        "workshopNyxOrcaBlack1", "workshopNyxOrcaBlack2", "workshopNyxOrcaBlack3", "workshopNyxOrcaBlack4", "workshopNyxOrcaTies"
+    } },
+    ["Base.NyxOrcaBlue"] = {length = 8, width = 6, ftz = true, models = {
+        "workshopNyxOrcaBlue1", "workshopNyxOrcaBlue2", "workshopNyxOrcaBlue3", "workshopNyxOrcaBlue4", "workshopNyxOrcaTies"
+    } },
+    ["Base.NyxHellcatGreen"] = {length = 7.5, width = 4.5, ftz = true, models = {
+        "workshopNyxHellcatGreen1", "workshopNyxHellcatTies"
+    } },
+    ["Base.NyxHellcatDigital"] = {length = 7.5, width = 4.5, ftz = true, models = {
+        "workshopNyxHellcatDigital1", "workshopNyxHellcatTies"
+    } },
+    ["Base.NyxHellcatLdf"] = {length = 7.5, width = 4.5, ftz = true, models = {
+        "workshopNyxHellcatLdf1", "workshopNyxHellcatTies"
+    } },
+    ["Base.NyxHellcatBlack"] = {length = 7.5, width = 4.5, ftz = true, models = {
+        "workshopNyxHellcatBlack1", "workshopNyxHellcatTies"
+    } },
 }

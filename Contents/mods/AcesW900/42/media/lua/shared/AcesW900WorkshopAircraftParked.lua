@@ -4,6 +4,17 @@ end
 
 return function(vehicle, profile)
     local data = vehicle:getModData()
+    if profile.ftz then
+        local state = data.NyxAviationAirbornePersistenceV1
+        if (state and state.airborne == true) or (tonumber(data.nyxRotorRPM) or 0) > 1
+            or (tonumber(data.nyxTailRotorRPM) or 0) > 1 then
+            return false
+        end
+        local persistence = NyxAviation and NyxAviation.AirbornePersistence
+        if not persistence or not persistence.ClassifyFromWorld then return false end
+        local ok, airborne, _, support = pcall(persistence.ClassifyFromWorld, vehicle)
+        return ok and not airborne and support ~= nil
+    end
     local family = profile.family
     if family then
         local flight = data[family .. "Flight"]
