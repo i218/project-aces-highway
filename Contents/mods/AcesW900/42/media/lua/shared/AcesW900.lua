@@ -4,6 +4,7 @@ local storage = M.storage
 local workshopAircraft = require "AcesW900WorkshopAircraft"
 local workshopParked = require "AcesW900WorkshopAircraftParked"
 local trailerKeys = require "AcesW900TrailerKeys"
+local alignment = require "AcesW900TrailerAlignment"
 M.workshopAircraft = workshopAircraft
 M.channel = "AcesW900"
 M.trailer = "Base.AcesW900AircraftTrailer"
@@ -59,7 +60,7 @@ function M.handle(player, action, args)
         if not integer(args.aircraft,-32768,32767) then return "unavailable" end
     elseif action == "unload" then
         if not integer(args.side,-1,1) or type(args.token) ~= "string" or #args.token ~= 36 then return "unavailable" end
-    elseif action ~= "status" and action ~= "view" then return "unavailable" end
+    elseif action ~= "status" and action ~= "view" and action ~= "align" then return "unavailable" end
 
     local carrier = trailer:getSqlId()
     local square = trailer:getCurrentSquare()
@@ -69,6 +70,10 @@ function M.handle(player, action, args)
         if player:isDead() or not within(x,y,player,58) then return "tooFar" end
     elseif not near(player,x,y,level,11) then return "tooFar" end
     local status = storage.status(carrier)
+    if action == "align" then
+        if player:getVehicle() or status == "busy" then return "busy" end
+        return alignment.apply(trailer,level,trailer:getScriptName() == M.extended)
+    end
     if action == "view" then
         local cargoStatus = near(player,x,y,level,11) and status or nil
         if #status == 36 then
@@ -112,19 +117,6 @@ function M.handle(player, action, args)
 end
 
 local pendingKeys = setmetatable({}, { __mode = "k" })
-
-local function setTrailerSpawnHeight(trailer)
-    if isClient() or not M.isTrailer(trailer) then return end
-    local height = trailer:getDebugZ()
-    local level = math.floor(trailer:getZ())
-    if math.floor(height) ~= level or height >= level + 0.32 then return end
-    local square = getCell():getGridSquare(math.floor(trailer:getX()), math.floor(trailer:getY()), level)
-    if not square or not square:TreatAsSolidFloor() or square:isWaterSquare() then return end
-    -- Adjust the newly built physics transform before the first update sends it to clients.
-    trailer:setDebugZ(0.32)
-end
-
-Events.OnSpawnVehicleEnd.Add(setTrailerSpawnHeight)
 
 local function ensureKey(trailer)
     if trailer:isRemovedFromWorld() then return true end

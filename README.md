@@ -12,6 +12,9 @@ Use the debug vehicle spawn menu on clear, flat ground to create
 Use the W900 fifth-wheel interaction to couple
 the semitrailer. Stop the truck and trailer, park an empty aircraft nearby, shut
 it down and exit. Open **V** outside the trailer or right-click its deck.
+Use **Level trailer** in the deck context menu to right a stopped and
+uncoupled trailer. It can shift the trailer onto nearby clear ground on
+the same level if the current position is obstructed.
 Viewpoint uses the same load and unload actions in its vehicle interaction menu.
 Both decks support walking and running with the Aces Core Java Bridge and
 Viewpoint Source Movement.

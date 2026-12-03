@@ -137,7 +137,7 @@ module Base
     {
         mesh = AcesW900AircraftDeck,
         texture = Vehicles/AcesW900AircraftDeck,
-        shader = vehicle,
+        shader = vehiclewheel,
         static = true,
         scale = 1.0,
     }
@@ -180,7 +180,8 @@ module Base
         skin { texture = Vehicles/AcesW900AircraftDeck, }
         mechanicType = 2,
         mass = 3400,
-        extents = 3.54 1.24 14.65,
+        /* Spawn height is computed from the bounds before suspension settles. */
+        extents = 3.54 2.088 14.65,
         physicsChassisShape = 3.54 0.28 13.58,
         centerOfMassOffset = 0 0.26 0,
         shadowExtents = 3.54 14.65,
@@ -426,7 +427,7 @@ module Base
     {
         mesh = AcesW900ExtendedDeck,
         texture = Vehicles/AcesW900AircraftDeck,
-        shader = vehicle,
+        shader = vehiclewheel,
         static = true,
     }
 
@@ -455,7 +456,7 @@ module Base
         template! = Base.AcesW900TrailerBase,
         model { file = AcesW900ExtendedDeck, scale = 1.0, offset = 0 0 0, }
         mass = 3900,
-        extents = 4.28 1.24 17.40,
+        extents = 4.28 2.088 17.40,
         useChassisPhysicsCollision = false,
         physics box { offset = 0 0.265 0.61, extents = 4.28 0.28 14.81, rotate = 0 0 0, }
         physics box { offset =  0.84 -0.275 5.251, extents = 0.384 0.62 0.425, rotate = 0 0 0, }

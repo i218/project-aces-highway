@@ -84,12 +84,16 @@ function testHighwayClient()
     local row=context.rows[1].child.rows[1]
     assert(row.text=="IGUI_AcesW900_loadAircraft", "first context menu failed to use the synchronized empty slot");row.callback()
     assert(sent[#sent].verb=="load" and sent[#sent].args.aircraft==13)
+    local align=context.rows[1].child.rows[2]
+    assert(align.text=="IGUI_AcesW900_align")
+    align.callback()
+    assert(sent[#sent].verb=="align" and sent[#sent].args.trailer==12)
     local token=string.rep("a",36)
     response("view","loaded:Base.VSCF16Block40",token)
     context=menu()
     callbacks.OnFillWorldObjectContextMenu(0,context,nil,false)
     local unload=context.rows[1].child.rows
-    assert(#unload==3, "menu did not refresh after remote loading")
+    assert(#unload==4, "menu did not refresh after remote loading")
     for idx,side in ipairs({-1,1,0}) do
         unload[idx].callback()
         assert(sent[#sent].verb=="unload" and sent[#sent].args.side==side and sent[#sent].args.token==token)

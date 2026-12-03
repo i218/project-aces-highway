@@ -182,6 +182,7 @@ Events.OnFillWorldObjectContextMenu.Add(function(index, context, objects, test)
             menu:addOption(title,trailer).notAvailable = true
         end
     end)
+    menu:addOption(label("align"),trailer,function() send(player,"align",id,0,{}) end)
 end)
 
 -- Viewpoint 1.7 harvests this same stock external vehicle radial via a proxy.
