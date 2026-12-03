@@ -1,4 +1,6 @@
 {
+  "IGUI_VehicleNameAcesW900AircraftTrailer": "Aircraft semitrailer",
+  "IGUI_VehicleNameAcesW900AircraftTrailerExtended": "Disassembled aircraft semitrailer",
   "IGUI_AcesW900_menu": "Aircraft semitrailer",
   "IGUI_AcesW900_load": "Load aircraft",
   "IGUI_AcesW900_loadAircraft": "Load %1",

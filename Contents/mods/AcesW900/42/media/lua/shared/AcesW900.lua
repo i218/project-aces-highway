@@ -128,6 +128,19 @@ end
 
 local pendingKeys = setmetatable({}, { __mode = "k" })
 
+local function setTrailerSpawnHeight(trailer)
+    if isClient() or M.lastSlot(trailer) < 0 then return end
+    local height = trailer:getDebugZ()
+    local level = math.floor(trailer:getZ())
+    if math.floor(height) ~= level or height >= level + 0.32 then return end
+    local square = getCell():getGridSquare(math.floor(trailer:getX()), math.floor(trailer:getY()), level)
+    if not square or not square:TreatAsSolidFloor() or square:isWaterSquare() then return end
+    -- Adjust the newly built physics transform before the first update sends it to clients.
+    trailer:setDebugZ(0.32)
+end
+
+Events.OnSpawnVehicleEnd.Add(setTrailerSpawnHeight)
+
 local function ensureKey(trailer)
     if AcesW900EnsureTrailerKey then return AcesW900EnsureTrailerKey(trailer) end
     if trailer:isRemovedFromWorld() then return true end

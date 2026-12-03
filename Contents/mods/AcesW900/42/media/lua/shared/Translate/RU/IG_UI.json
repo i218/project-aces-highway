@@ -1,4 +1,6 @@
 {
+  "IGUI_VehicleNameAcesW900AircraftTrailer": "Полуприцеп для самолёта",
+  "IGUI_VehicleNameAcesW900AircraftTrailerExtended": "Полуприцеп для разобранного самолёта",
   "IGUI_AcesW900_menu": "Полуприцеп для самолёта",
   "IGUI_AcesW900_load": "Погрузить авиатехнику",
   "IGUI_AcesW900_loadAircraft": "Погрузить %1",

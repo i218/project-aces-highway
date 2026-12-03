@@ -16,7 +16,7 @@ for id, vehicle in ipairs({trailer,extended}) do
     vehicle.isRemovedFromWorld = function() return false end
 end
 local tick, client
-Events = {OnTick={Add=function(fn) tick=fn end}}
+Events = {OnTick={Add=function(fn) tick=fn end}, OnSpawnVehicleEnd={Add=function() end}}
 isClient = function() return client == true end
 getTimestampMs = function() return 0 end
 local legacy = true
