@@ -29,6 +29,7 @@ AcesW900 = {storage={
 function require(name)
     if name == "AcesW900WorkshopAircraft" then return {} end
     if name == "AcesW900WorkshopAircraftParked" then return function() return true end end
+    if name == "AcesW900TrailerKeys" then return { track=function() end, style=function() end } end
     assert(name == "AcesW900CargoStorage")
 end
 getVehicleById = function(id) return ({[12]=trailer,[13]=stock,[14]=aircraft,[15]=extended})[id] end

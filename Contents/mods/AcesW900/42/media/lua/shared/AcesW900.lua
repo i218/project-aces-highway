@@ -3,6 +3,7 @@ local M = AcesW900
 local storage = M.storage
 local workshopAircraft = require "AcesW900WorkshopAircraft"
 local workshopParked = require "AcesW900WorkshopAircraftParked"
+local trailerKeys = require "AcesW900TrailerKeys"
 M.workshopAircraft = workshopAircraft
 M.channel = "AcesW900"
 M.trailer = "Base.AcesW900AircraftTrailer"
@@ -151,6 +152,7 @@ local function ensureKey(trailer)
         local toolbox = trailer:getPartById("AcesW900ToolboxL")
         local container,door = toolbox:getItemContainer(),toolbox:getDoor()
         local key = trailer:createVehicleKey()
+        trailerKeys.style(key)
         if not key or not container or not door or not container:AddItem(key) then return false end
         door:setLocked(false)
         if isServer() then
@@ -164,6 +166,7 @@ local function ensureKey(trailer)
 end
 
 function M.initCargo(vehicle, part)
+    trailerKeys.track(vehicle)
     part:setModelVisible("covered", false)
     part:setModelVisible("wrap", false)
     part:setModelVisible("rafale", false)
