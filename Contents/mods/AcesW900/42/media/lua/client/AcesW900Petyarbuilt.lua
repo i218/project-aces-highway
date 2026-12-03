@@ -34,7 +34,7 @@ function ISVehicleTrailerUtils.getTowableVehicleNear(square, tractor, attachment
     local x, y, level = tractor:getX(), tractor:getY(), square:getZ()
     while vehicles:hasNext() do
         local trailer = vehicles:next()
-        if M.lastSlot(trailer) >= 0 then
+        if M.isTrailer(trailer) then
             local d = (trailer:getX()-x)^2 + (trailer:getY()-y)^2
             if d < distance and compatible(tractor, trailer, level) then
                 nearest, distance = trailer, d
@@ -46,7 +46,7 @@ end
 
 function M.petyarbuiltTractor(trailer)
     if isClient() and getServerOptions():getBoolean("DisableTrailerTowing") then return end
-    if M.lastSlot(trailer) < 0 or trailer:getVehicleTowedBy() or trailer:getVehicleTowing() then return end
+    if not M.isTrailer(trailer) or trailer:getVehicleTowedBy() or trailer:getVehicleTowing() then return end
     local square = trailer:getCurrentSquare()
     if not square then return end
     local vehicles = getCell():getVehicles():iterator()

@@ -2,8 +2,8 @@
 
 Aircraft transport for Project Zomboid B42.22, W900 Semi-Truck and Project
 Aces Core 0.0.227 or newer. Enable the add-on on the server and clients in
-multiplayer. Zombie Buddy is optional for new cargo. With its aircraft
-support enabled, Highway verifies the restored vehicle in the world database.
+multiplayer. Loading, unloading and trailer keys work in Lua through the
+normal game APIs. Zombie Buddy is optional for cargo model rendering.
 
 The Mod ID is now `AceProjectHighway`. For existing saves, enable AceProject - Highway again in the save's mod list. On a dedicated server, replace `AcesW900` with `AceProjectHighway` in `Mods=`. The Workshop item ID stays `3847494870`.
 
@@ -23,16 +23,15 @@ context menu. It uses the game's standard walking and hitch action.
 Unload left, right or behind the trailer on a clear solid surface at the
 same level. The server calculates the location and checks the full aircraft
 footprint. Cargo uses the trailer's persistent vehicle ID and the current
-save's AcesW900Cargo directory. Each trailer holds one aircraft. Compatible
+world ModData. Back up the world save together with the AcesW900CargoPlacements journal from the Lua cache folder. Each trailer holds one aircraft. Compatible
 vehicles include the F-16, Rafale B, Cessna 172, PA-18 Super Cub, Midwest Hornet, MiG-29,
 UH-1B Huey, MH-92 Nightfang and AH-1 SuperCobra when their vehicle scripts are active. If a
 cargo aircraft's mod is disabled, its manifest remains in the trailer until
 the mod is enabled again.
-Cargo loaded in Highway 0.0.22 or earlier still needs Zombie Buddy for its
-first unload. Load it again to use the current format.
+To carry cargo forward from Highway 0.0.22 or earlier, unload it with the old
+version before updating.
 The disassembled variant carries the F-16 with the wings stowed under the
-nose and the fin and stabilizers under the tail. Carts already loaded in
-version 0.0.5 can still be unloaded from the cargo menu.
+nose and the fin and stabilizers under the tail.
 Both trailers show aircraft secured with cables. Airframes use their original
 models directly from the enabled aircraft mods. The Cessna keeps its wings fitted.
 The Huey and SuperCobra carry their stowed blades on rubber rollers. The Nightfang

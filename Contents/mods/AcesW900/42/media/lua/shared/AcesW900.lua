@@ -32,11 +32,9 @@ function M.isTransportAircraft(vehicle, trailer)
     return profile ~= nil and (not profile.extended or trailer:getScriptName() == M.extended)
 end
 
-function M.lastSlot(vehicle)
-    local script = vehicle:getScriptName()
-    if script == M.extended then return 2 end
-    if script == M.trailer then return 0 end
-    return -1
+function M.isTrailer(vehicle)
+    local script = vehicle and vehicle:getScriptName()
+    return script == M.trailer or script == M.extended
 end
 
 local function integer(value, min, max)
@@ -52,24 +50,13 @@ local function near(player, x, y, level, radius)
     return not player:isDead() and square and square:getZ()==level and within(x,y,player,radius)
 end
 
-local function nativeTransfer(player, action, args, trailer, slot)
-    if action == "view" then return AcesW900CargoView and AcesW900CargoView(player,trailer) or "pending" end
-    if action == "status" then return AcesW900CargoStatus and AcesW900CargoStatus(player,trailer,slot) or "busy" end
-    if action == "load" then
-        return AcesW900CargoLoad and AcesW900CargoLoad(player,trailer,getVehicleById(args.aircraft),slot) or "unavailable"
-    end
-    return AcesW900CargoUnload and AcesW900CargoUnload(player,trailer,args.token,args.side,slot) or "busy"
-end
-
 function M.handle(player, action, args)
     if not player or type(args) ~= "table" or not integer(args.trailer, -32768, 32767) then return "unavailable" end
     local trailer = getVehicleById(args.trailer)
-    local last = trailer and M.lastSlot(trailer) or -1
-    if last < 0 then return "tooFar" end
-    local slot = (action == "view" or args.slot == nil) and 0 or args.slot
-    if not integer(slot, 0, last) then return "unavailable" end
+    if not M.isTrailer(trailer) then return "tooFar" end
+    if args.slot ~= nil and args.slot ~= 0 then return "unavailable" end
     if action == "load" then
-        if slot ~= 0 or not integer(args.aircraft,-32768,32767) then return "unavailable" end
+        if not integer(args.aircraft,-32768,32767) then return "unavailable" end
     elseif action == "unload" then
         if not integer(args.side,-1,1) or type(args.token) ~= "string" or #args.token ~= 36 then return "unavailable" end
     elseif action ~= "status" and action ~= "view" then return "unavailable" end
@@ -81,14 +68,11 @@ function M.handle(player, action, args)
     if action == "view" then
         if player:isDead() or not within(x,y,player,58) then return "tooFar" end
     elseif not near(player,x,y,level,11) then return "tooFar" end
-    if slot ~= 0 or storage.legacy(carrier,slot) then
-        return nativeTransfer(player,action,args,trailer,slot)
-    end
-    local status = storage.status(carrier,slot)
+    local status = storage.status(carrier)
     if action == "view" then
         local cargoStatus = near(player,x,y,level,11) and status or nil
         if #status == 36 then
-            local script = storage.script(carrier,slot)
+            local script = storage.script(carrier)
             local profile = workshopAircraft[script]
             local reserveCan = profile and profile.reserveCanModel and storage.hasReserveCan(carrier,status)
             return "loaded:"..script, reserveCan, cargoStatus
@@ -108,7 +92,7 @@ function M.handle(player, action, args)
         return storage.load(carrier,plane,level)
     end
     if status ~= args.token then return status == "empty" and "empty" or "busy" end
-    local script = storage.script(carrier,slot)
+    local script = storage.script(carrier)
     local dimensions = aircraft[script]
     local profile = workshopAircraft[script]
     local length = dimensions and dimensions[1] or profile and profile.length
@@ -119,7 +103,7 @@ function M.handle(player, action, args)
     local norm = math.sqrt(dx*dx+dy*dy)
     if not (norm>=.9 and norm<math.huge) then return "unsafeGround" end
     dx,dy = dx/norm,dy/norm
-    local long = last == 2
+    local long = trailer:getScriptName() == M.extended
     local aft = args.side == 0 and math.max(17,(long and 9 or 7.5)+length) or 0
     local lateral = args.side*math.max(long and 12 or 10,3.5+width)
     local tx,ty = math.floor(x-aft*dx-lateral*dy),math.floor(y-aft*dy+lateral*dx)
@@ -130,7 +114,7 @@ end
 local pendingKeys = setmetatable({}, { __mode = "k" })
 
 local function setTrailerSpawnHeight(trailer)
-    if isClient() or M.lastSlot(trailer) < 0 then return end
+    if isClient() or not M.isTrailer(trailer) then return end
     local height = trailer:getDebugZ()
     local level = math.floor(trailer:getZ())
     if math.floor(height) ~= level or height >= level + 0.32 then return end
@@ -143,22 +127,29 @@ end
 Events.OnSpawnVehicleEnd.Add(setTrailerSpawnHeight)
 
 local function ensureKey(trailer)
-    if AcesW900EnsureTrailerKey then return AcesW900EnsureTrailerKey(trailer) end
     if trailer:isRemovedFromWorld() then return true end
-    if not trailer:getCurrentSquare() then return false end
+    -- Wait until the vanilla key roll and registration of the trailer have finished.
+    if not trailer:getCurrentSquare() or trailer:getSqlId() <= 0 then return false end
     local data = trailer:getModData()
     if data.AcesW900KeyProvisioned then return true end
     if not trailer:getKeySpawned() and not trailer:getCurrentKey() then
         local toolbox = trailer:getPartById("AcesW900ToolboxL")
-        local container,door = toolbox:getItemContainer(),toolbox:getDoor()
-        local key = trailer:createVehicleKey()
-        trailerKeys.style(key)
-        if not key or not container or not door or not container:AddItem(key) then return false end
-        door:setLocked(false)
-        if isServer() then
-            trailer:transmitPartDoor(toolbox)
-            sendAddItemToContainer(container,key)
+        local container = toolbox and toolbox:getItemContainer()
+        local door = toolbox and toolbox:getDoor()
+        if not container or not door then return false end
+        if not container:haveThisKeyId(trailer:getKeyId()) then
+            local key = trailer:createVehicleKey()
+            trailerKeys.style(key)
+            if not key or not container:AddItem(key) then return false end
+            door:setLocked(false)
+            if isServer() then
+                trailer:transmitPartDoor(toolbox)
+                sendAddItemToContainer(container,key)
+            end
         end
+        -- Unlocking the toolbox takes the place of opening a vehicle door.
+        -- The stock spawn path uses this flag to skip another key roll on reload.
+        trailer:setPreviouslyEntered(true)
     end
     data.AcesW900KeyProvisioned=true
     trailer:transmitModData()
@@ -184,5 +175,4 @@ Events.OnTick.Add(function()
         if ensureKey(trailer) then pendingKeys[trailer] = nil end
     end
     storage.tick(getTimestampMs())
-    if AcesW900CargoTick then AcesW900CargoTick() end
 end)

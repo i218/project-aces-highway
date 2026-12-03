@@ -20,7 +20,5 @@
   "IGUI_AcesW900_empty": "Полуприцеп пуст",
   "IGUI_VehiclePartAcesW900ToolboxL": "Левый инструментальный ящик",
   "IGUI_VehiclePartAcesW900ToolboxR": "Правый инструментальный ящик",
-  "IGUI_AcesW900_cartLeft": "Выгрузить сохранённую левую тележку",
-  "IGUI_AcesW900_cartRight": "Выгрузить сохранённую правую тележку",
   "IGUI_AcesW900_couplePetyarbuilt": "Сцепить с тягачом %1"
 }

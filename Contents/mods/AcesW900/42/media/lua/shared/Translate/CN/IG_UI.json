@@ -20,7 +20,5 @@
   "IGUI_AcesW900_empty": "挂车为空",
   "IGUI_VehiclePartAcesW900ToolboxL": "左侧工具箱",
   "IGUI_VehiclePartAcesW900ToolboxR": "右侧工具箱",
-  "IGUI_AcesW900_cartLeft": "卸载已保存的左侧手推车",
-  "IGUI_AcesW900_cartRight": "卸载已保存的右侧手推车",
   "IGUI_AcesW900_couplePetyarbuilt": "连接到牵引车 %1"
 }

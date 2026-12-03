@@ -20,7 +20,5 @@
   "IGUI_AcesW900_empty": "Trailer empty",
   "IGUI_VehiclePartAcesW900ToolboxL": "Left toolbox",
   "IGUI_VehiclePartAcesW900ToolboxR": "Right toolbox",
-  "IGUI_AcesW900_cartLeft": "Unload stored left cart",
-  "IGUI_AcesW900_cartRight": "Unload stored right cart",
   "IGUI_AcesW900_couplePetyarbuilt": "Couple to %1"
 }

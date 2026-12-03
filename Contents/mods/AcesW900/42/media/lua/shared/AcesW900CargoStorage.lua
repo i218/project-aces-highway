@@ -18,17 +18,12 @@ function S.available()
     return cargo ~= nil
 end
 
-function S.legacy(car, slot)
-    local suffix = slot ~= 0 and "-cart-"..slot or ""
-    return checkSaveFileExists and checkSaveFileExists("AcesW900Cargo/"..car..suffix..".bin")
+function S.status(car)
+    return cargo and cargo.status(car, 0) or "unavailable"
 end
 
-function S.status(car, slot)
-    return cargo and cargo.status(car, slot) or "unavailable"
-end
-
-function S.script(car, slot)
-    if cargo then return cargo.script(car, slot) end
+function S.script(car)
+    if cargo then return cargo.script(car, 0) end
 end
 
 function S.hasReserveCan(car, receipt)

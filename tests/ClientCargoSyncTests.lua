@@ -42,7 +42,7 @@ local picked
 IsoObjectPicker={Instance={PickVehicle=function() return picked end}}
 local vehicles={trailer,plane}
 AcesW900={workshopAircraft={},channel="AcesW900",trailer=trailer:getScriptName(),extended=extended:getScriptName(),
-    lastSlot=function(v) return v==trailer and 0 or v==extended and 2 or -1 end,
+    isTrailer=function(v) return v==trailer or v==extended end,
     isTransportAircraft=function(v) return v==plane end,petyarbuiltTractor=function() end}
 getVehicleById=function(id) if id==12 then return trailer end end
 getScriptManager=function() return {getVehicle=function(_,s) return s=="Base.VSCF16Block40" or s=="Base.VSCRafaleB" end} end
