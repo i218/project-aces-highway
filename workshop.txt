@@ -49,10 +49,10 @@ description=
 description=[h2]Source code[/h2]
 description=[url=https://github.com/i218/AceProject-Highway]AceProject - Highway on GitHub[/url]
 description=
-description=[h2]Workshop ID / Mod ID[/h2]
-description=Workshop ID: [b]3847494870[/b]
-description=Mod ID: [b]AceProjectHighway[/b]
-description=Standard semitrailer: [b]Base.AcesW900AircraftTrailer[/b]
-description=Extended semitrailer: [b]Base.AcesW900AircraftTrailerExtended[/b]
+description=[h2]Vehicle IDs[/h2]
+description=[list]
+description=[*][b]Base.AcesW900AircraftTrailer[/b] — standard semitrailer
+description=[*][b]Base.AcesW900AircraftTrailerExtended[/b] — extended semitrailer
+description=[/list]
 tags=Build 42;Multiplayer;Vehicles
 visibility=public
