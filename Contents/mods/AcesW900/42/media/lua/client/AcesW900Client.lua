@@ -228,6 +228,7 @@ Events.OnTick.Add(function()
 end)
 
 Events.OnGameStart.Add(function()
+    deck.registerWalkSurfaces()
     last, shown = setmetatable({}, {__mode="k"}), setmetatable({}, {__mode="k"})
     nextView = 0
 end)

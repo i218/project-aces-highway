@@ -149,11 +149,12 @@ function testHighwayClient()
     assert(#corner.rows==0)
     local registered={}
     VSCRegisterAircraftWalkSurface=function(script,triangles,excluded)
-        assert(#triangles==18 and #excluded==9 and not registered[script])
+        assert(#triangles==54 and #excluded==0 and not registered[script])
         registered[script]=triangles
     end
     AcesW900.deck.registerWalkSurfaces()
     AcesW900.deck.registerWalkSurfaces()
-    assert(registered[AcesW900.trailer][2]==.402 and registered[AcesW900.extended][9]==8.0122)
+    assert(registered[AcesW900.trailer][2]==.400 and registered[AcesW900.extended][9]==8.0122)
+    assert(registered[AcesW900.trailer][45]==7.305 and registered[AcesW900.extended][45]==7.305*1.18)
     print("PASS Highway client sync, stock V and Viewpoint radial proxy, entire deck picking and walk registration")
 end

@@ -1,0 +1,42 @@
+[h1]AceProject - Highway 0.0.41[/h1]
+
+[h2]Semitrailers[/h2]
+[list]
+[*]Extended the front frame rails and added a crossmember on both semitrailers. Viewpoint keeps the trailer frame visible near the camera. Parkour support uses the deck height and follows the steps down to the coupling plate.
+[*]Corrected the deck material and texture maps used by both semitrailers in isometric view. Revised the extended semitrailer suspension and axle clearance so it no longer sinks as far when it settles.
+[*]Added clickable part diagrams for the wheels, suspension and toolboxes in vanilla mechanics and NeatUI Mechanics. Both semitrailers show their translated names.
+[*]Use [b]Level trailer[/b] in the deck context menu to right an uncoupled, stopped trailer. When obstructed, it can move to clear ground nearby on the same level. The clearance check follows the physical deck, including the extended platform.
+[*]Highway semitrailer keys now identify the standard or extended trailer and use one of three finishes: black, white or gray.
+[*]Trailer key fallback now runs in Lua. If the game did not provide a key, check the unlocked left toolbox.
+[*]The old cargo format and cart slots have been retired. Unload cargo stored on Highway 0.0.22 or earlier with the old version before updating.
+[/list]
+
+[h2]Multiplayer[/h2]
+[list]
+[*]The trailer menu now follows cargo changes made by other players when it is opened near the trailer.
+[/list]
+
+[h2]Trailer interaction[/h2]
+[list]
+[*]Load and unload aircraft from the outside V menu, including the vehicle interaction menu in Viewpoint. Unload to the left, right or rear.
+[*]Right-click the visible deck to open the trailer menu. Both semitrailers have walkable decks with the Aces Core Java Bridge and Viewpoint Source Movement.
+[/list]
+
+[h2]Mod ID[/h2]
+[list]
+[*]The Mod ID is now [b]AceProjectHighway[/b]. Replace the old [b]AcesW900[/b] entry with [b]AceProjectHighway[/b] in existing saves. Dedicated servers should replace [b]AcesW900[/b] with [b]AceProjectHighway[/b] in Mods=. The Workshop subscription carries over.
+[/list]
+
+[h2]Aircraft compatibility[/h2]
+[list]
+[*]Added transport for Scrap Minicopter, Chinook, Black Hawk, the UH-1 Huey by Kafeena, Little Bird, both Gyrocopters, and the LV-93 Business Jet.
+[*]Use the extended semitrailer for the Chinook, Black Hawk and LV-93.
+[*]The Cumulus Sparrow and Kafeena's UH-1 Huey fit on either deck with revised tie-downs. Lower the Sparrow's landing gear and shut down before loading.
+[*]Both Gyrocopters now show their reserve gas can on the semitrailer when the can was installed at loading. An empty cradle stays empty. A stock Gyrocopter parked on its wheels can now be loaded at its normal ground height.
+[*]Corrected the transported gyrocopters so the frame and its parts are aligned, the wheels rest on the deck and the straps follow the corrected models.
+[*]Added visible tie-downs for Scrap Minicopter, Chinook, Black Hawk, Kafeena's UH-1 Huey, Little Bird, both Gyrocopters and LV-93. Stowed rotors have their own straps.
+[*]The AH-1 SuperCobra now sits farther forward so its tail clears the standard semitrailer.
+[*]The stock Gyrocopter's front tie-down now crosses the seat and the rear tie-down crosses the structural tail tube.
+[*]Added FTZ Helicopters transport. Hummingbird, Orca and Hellcat retain their livery and appear secured with tie-downs on either semitrailer. Land, shut down and wait for the rotors to stop before loading. Use Core 0.0.230 or newer to preserve items on seats and liquids in cargo.
+[*]Remove any sling load before loading a helicopter. Put loose items from the Chinook cabin floor into its cargo hold. Rotor placement on the deck is visual. The aircraft retains its original equipment when unloaded.
+[/list]
