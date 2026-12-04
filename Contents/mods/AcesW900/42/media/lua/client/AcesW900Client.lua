@@ -228,6 +228,10 @@ Events.OnTick.Add(function()
 end)
 
 Events.OnGameStart.Add(function()
+    if VSCRegisterIsometricMaterial then
+        VSCRegisterIsometricMaterial("Base.AcesW900AircraftDeck", "vsc_surface")
+        VSCRegisterIsometricMaterial("Base.AcesW900ExtendedDeck", "vsc_surface")
+    end
     deck.registerWalkSurfaces()
     last, shown = setmetatable({}, {__mode="k"}), setmetatable({}, {__mode="k"})
     nextView = 0

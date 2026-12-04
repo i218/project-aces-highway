@@ -9,7 +9,7 @@ The Mod ID is now `AceProjectHighway`. For existing saves, enable AceProject - H
 
 Use the debug vehicle spawn menu on clear, flat ground to create
 `Base.AcesW900AircraftTrailer` or `Base.AcesW900AircraftTrailerExtended`.
-Use the W900 fifth-wheel interaction to couple
+Use the [W900 Semi-Truck](https://steamcommunity.com/sharedfiles/filedetails/?id=3409472393) fifth-wheel interaction to couple
 the semitrailer. Stop the truck and trailer, park an empty aircraft nearby, shut
 it down and exit. Open **V** outside the trailer or right-click its deck.
 Use **Level trailer** in the deck context menu to right a stopped and
@@ -22,6 +22,9 @@ Viewpoint Source Movement.
 With Petyarbuilt enabled, align the tractor's fifth wheel below the front of
 either Highway semitrailer. Use **Couple to [tractor]** in the semitrailer
 context menu. It uses the game's standard walking and hitch action.
+
+The [Western Star 4900 [MXMS]](https://steamcommunity.com/sharedfiles/filedetails/?id=3844028330)
+uses the MXMS trailer menu to couple to Highway's fifth-wheel pin.
 
 Unload left, right or behind the trailer on a clear solid surface at the
 same level. The server calculates the location and checks the full aircraft

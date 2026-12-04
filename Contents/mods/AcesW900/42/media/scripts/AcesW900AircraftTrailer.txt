@@ -454,8 +454,8 @@ module Base
         useChassisPhysicsCollision = false,
         physics box { offset = 0 0.265 0, extents = 3.54 0.28 13.58, rotate = 0 0 0, }
         /* The landing legs support the trailer nose until it is coupled. */
-        physics box { offset =  0.70 -0.275 4.45, extents = 0.32 0.62 0.36, rotate = 0 0 0, }
-        physics box { offset = -0.70 -0.275 4.45, extents = 0.32 0.62 0.36, rotate = 0 0 0, }
+        physics box { offset =  0.70 -0.315 4.45, extents = 0.32 0.70 0.36, rotate = 0 0 0, }
+        physics box { offset = -0.70 -0.315 4.45, extents = 0.32 0.70 0.36, rotate = 0 0 0, }
     }
 
     vehicle AcesW900AircraftTrailerExtended
@@ -469,8 +469,8 @@ module Base
         maxSuspensionTravelCm = 8,
         useChassisPhysicsCollision = false,
         physics box { offset = 0 0.265 0.61, extents = 4.28 0.28 14.81, rotate = 0 0 0, }
-        physics box { offset =  0.84 -0.275 5.251, extents = 0.384 0.62 0.425, rotate = 0 0 0, }
-        physics box { offset = -0.84 -0.275 5.251, extents = 0.384 0.62 0.425, rotate = 0 0 0, }
+        physics box { offset =  0.84 -0.315 5.251, extents = 0.384 0.70 0.425, rotate = 0 0 0, }
+        physics box { offset = -0.84 -0.315 5.251, extents = 0.384 0.70 0.425, rotate = 0 0 0, }
         /* Axle carrier limits chassis penetration when the rear suspension bottoms out. */
         physics box { offset = 0 -0.40 -4.265, extents = 0.70 0.32 1.35, rotate = 0 0 0, }
         shadowExtents = 4.28 14.81,

@@ -33,9 +33,15 @@ description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=38423
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3825500218]FTZ Helicopters[/url] (Hummingbird, Orca and Hellcat, all 12 liveries)
 description=[/list]
 description=
+description=[h2]Supported tractors[/h2]
+description=[list]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3409472393]W900 Semi-Truck[/url] (Kenworth W900, using the fifth-wheel interaction)
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3403314193]Autotsar Tuning Atelier - Petyarbuilt 379 [B42][/url] (standard cab, Sleeper and Sleeper Long, via the semitrailer coupling menu)
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3844028330]Western Star 4900 [MXMS][/url] (using the MXMS trailer menu)
+description=[/list]
+description=
 description=[h2]Optional integrations[/h2]
 description=[list]
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3403314193]Autotsar Tuning Atelier - Petyarbuilt 379 [B42][/url] (standard cab, Sleeper and Sleeper Long, via the semitrailer coupling menu)
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809306528]Viewpoint[/url] vehicle interaction menu. Both decks support walking with the Aces Core Java Bridge and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3811141563]Viewpoint Source Movement[/url].
 description=[/list]
 description=

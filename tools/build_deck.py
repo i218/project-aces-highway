@@ -55,8 +55,8 @@ for side in (-1,1):
     beam((side*.89,.06,-.02),(.21,.20,13.30),3)
     # Landing legs, jack sleeves and footplates.
     beam((side*.70,-.16,4.45),(.19,.54,.22),8)
-    beam((side*.70,-.445,4.45),(.126,.23,.125),9)
-    beam((side*.70,-.555,4.45),(.32,.060,.36),3)
+    beam((side*.70,-.485,4.45),(.126,.31,.125),9)
+    beam((side*.70,-.635,4.45),(.32,.060,.36),3)
     beam((side*1.04,-.02,4.45),(.52,.06,.07),8)
     beam((side*1.31,-.045,4.34),(.045,.11,.23),9)
     # Tool cabinet mounted under the side rail, with a recessed lid and latch.
