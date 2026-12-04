@@ -49,9 +49,14 @@ public final class PatchViewpointTrailerFrame {
         if (!AircraftRoadCargo.supports(trailer, 0) || slot.modelData.isEmpty()) return;
         var root = slot.modelData.getFirst();
         if (root.xfrm == null || !root.xfrm.isFinite()) return;
-        var tractor = trailer.getVehicleTowedBy();
-        if (tractor == null) return;
-        boolean markers = tractor.getHeadlightsOn(), stops = tractor.getStoplightsOn();
+        if (trailer.getVehicleTowedBy() == null) return;
+        boolean markers = false, stops = false;
+        for (var part : slot.modelData) {
+            if (part.modelInstance == null || part.modelInstance.modelScript == null) continue;
+            String name = part.modelInstance.modelScript.getName();
+            markers |= "AcesW900AircraftDeckMarkers".equals(name) || "AcesW900ExtendedDeckMarkers".equals(name);
+            stops |= "AcesW900AircraftDeckStops".equals(name) || "AcesW900ExtendedDeckStops".equals(name);
+        }
         if (!markers && !stops) return;
         var renderer = RENDERER.get(frame.getClass()).orElse(null);
         if (renderer == null) return;
@@ -61,12 +66,12 @@ public final class PatchViewpointTrailerFrame {
             float width = AircraftRoadCargo.extendedDeck(trailer) ? 1.2f : 1f;
             var point = new Vector3f();
             for (int side = -1; side <= 1; side += 2) {
-                var rear = pose.transformPosition(side * (stops ? 1.33f : 1.54f) * width, .217f, -6.9f, point);
+                var rear = pose.transformPosition(side * (stops ? 1.33f : 1.54f) * width, .217f, -6.898f, point);
                 if (!light(renderer, scene, rear, stops ? 2.4f : 1.55f, stops ? .87f : .43f, .045f, .025f)) return;
             }
             if (markers) {
                 for (int side = -1; side <= 1; side += 2) {
-                    var flank = pose.transformPosition(side * 1.82f * width, .274f, -3.15f, point);
+                    var flank = pose.transformPosition(side * 1.817f * width, .274f, -3.15f, point);
                     if (!light(renderer, scene, flank, 1.35f, .46f, .20f, .035f)) return;
                 }
             }

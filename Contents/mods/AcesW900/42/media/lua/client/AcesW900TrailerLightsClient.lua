@@ -5,7 +5,7 @@ local sources = {}
 local position = Vector3f.new()
 
 local function remove(entry)
-    entry.cell:removeLamppost(entry.light)
+    if entry.cell == getCell() then entry.cell:removeLamppost(entry.light) end
 end
 
 local function clear()
@@ -36,6 +36,12 @@ end
 
 local marker, brake, amber = {.43,.045,.025,2}, {.87,.055,.03,3}, {.46,.20,.035,2}
 
+local function isometric()
+    if VSCIsIsometricView then return VSCIsIsometricView() end
+    local view = Viewpoint and Viewpoint.View
+    return not (view and view.next) or view.next() == "first"
+end
+
 Events.OnTick.Add(function()
     local now = getTimestampMs()
     local cell = getCell()
@@ -45,6 +51,8 @@ Events.OnTick.Add(function()
     end
     if now < nextUpdate then return end
     nextUpdate = now + 75
+    local nativeLights = isometric()
+    local player = nativeLights and getPlayer()
     local vehicles = cell:getVehicles():iterator()
     local seen = {}
     while vehicles:hasNext() do
@@ -53,15 +61,16 @@ Events.OnTick.Add(function()
             local extended = trailer:getScriptName() == AcesW900.extended
             local markers, stops = Lights.update(trailer,extended)
             local square = trailer:getCurrentSquare()
-            if square and (markers or stops) then
+            if player and square and (markers or stops)
+                and (player:getX()-trailer:getX())^2+(player:getY()-trailer:getY())^2 < 45^2 then
                 seen[trailer] = true
                 local lamps = sources[trailer] or {}
                 sources[trailer] = lamps
                 local width, level = extended and 1.2 or 1, square:getZ()
                 for side = -1, 1, 2 do
-                    updatePoint(lamps,side,trailer,cell,side*(stops and 1.33 or 1.54)*width,.217,-6.9,level,stops and brake or marker)
+                    updatePoint(lamps,side,trailer,cell,side*(stops and 1.33 or 1.54)*width,.217,-6.898,level,stops and brake or marker)
                     if markers then
-                        updatePoint(lamps,2*side,trailer,cell,side*1.82*width,.274,-3.15,level,amber)
+                        updatePoint(lamps,2*side,trailer,cell,side*1.817*width,.274,-3.15,level,amber)
                     elseif lamps[2*side] then
                         remove(lamps[2*side]); lamps[2*side] = nil
                     end

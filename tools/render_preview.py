@@ -13,6 +13,7 @@ extended = "--extended" in args
 with_tractor = "--tractor" in args
 crates = "--crates" in args
 hardware = "--hardware" in args
+tail_detail = "--tail-detail" in args
 output.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -233,6 +234,8 @@ if hardware:
         ("left-spare-and-fender", (10,-9,2.1), (0,-3.15,-.10), 8.5, (1500,800), False),
         ("right-toolbox-and-fender", (-10,-8,2.2), (0,-1.9,-.1), 10, (1500,800), False),
     )
+if tail_detail:
+    views = (("nozzle-detail", (2.2,-9.6,2.1), (0,-5.3,2.25), 5.75, (1280,800), False),)
 tractor_view_names = {view[0] for view in tractor_views}
 for name, position, focus, width, resolution, show_empty in views + tractor_views:
     for part in (empty, *empty_wheels):

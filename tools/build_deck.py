@@ -277,3 +277,5 @@ texture.putdata([texel(x,y) for y in range(tile) for x in range(texture.width)])
 texture.save(media/"textures/Vehicles/AcesW900AircraftDeck.png")
 body_atlas.save(media/"textures/Vehicles/AcesW900DeckBody.png")
 Image.new("RGBA", (16, 16), (0, 0, 0, 0)).save(media/"textures/Vehicles/AcesW900DeckNeutral.png")
+# The stock body shader reserves exact RGB values for removable vehicle panels.
+Image.new("RGBA", (16, 16), (43, 67, 91, 255)).save(media/"textures/Vehicles/AcesW900DeckMask.png")

@@ -1,6 +1,6 @@
 module Base
 {
-    model AcesHighwayDualWheel { mesh = AcesHighwayDualWheel, texture = Vehicles/AcesHighwayDualWheel, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesHighwayDualWheel { mesh = AcesHighwayDualWheel, texture = Vehicles/AcesHighwayDualWheel, shader = vsc_highway_opaque, static = true, invertX = false, }
     model AcesW900AircraftDeckMarkers { mesh = AcesW900AircraftDeckMarkers, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
     model AcesW900AircraftDeckStops { mesh = AcesW900AircraftDeckStops, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
     model AcesW900ExtendedDeckMarkers { mesh = AcesW900ExtendedDeckMarkers, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
@@ -142,7 +142,7 @@ module Base
     {
         mesh = AcesW900AircraftDeck,
         texture = Vehicles/AcesW900DeckBody,
-        shader = vehiclewheel,
+        shader = vehicle_noreflect,
         static = true,
         invertX = false,
         scale = 1.0,
@@ -152,7 +152,7 @@ module Base
     {
         mesh = AcesW900CoveredF16,
         texture = Vehicles/AcesW900CoveredF16,
-        shader = vehiclewheel,
+        shader = vsc_highway_opaque,
         static = true,
         invertX = false,
         scale = 1.0,
@@ -184,7 +184,7 @@ module Base
     template vehicle AcesW900TrailerBase
     {
         skin { texture = Vehicles/AcesW900DeckBody, }
-        textureMask = Vehicles/AcesW900DeckNeutral,
+        textureMask = Vehicles/AcesW900DeckMask,
         textureRust = Vehicles/AcesW900DeckNeutral,
         textureLights = Vehicles/AcesW900DeckNeutral,
         textureDamage1Overlay = Vehicles/AcesW900DeckNeutral,
@@ -449,7 +449,7 @@ module Base
     {
         mesh = AcesW900ExtendedDeck,
         texture = Vehicles/AcesW900DeckBody,
-        shader = vehiclewheel,
+        shader = vehicle_noreflect,
         static = true,
         invertX = false,
     }
@@ -458,7 +458,7 @@ module Base
     {
         mesh = AcesW900PackedF16,
         texture = Vehicles/AcesW900PackedCargo,
-        shader = vehiclewheel,
+        shader = vsc_highway_opaque,
         static = true,
         invertX = false,
     }

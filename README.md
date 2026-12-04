@@ -75,9 +75,9 @@ run `tools/build_rafale_cargo.py`, passing Highway's `42/media` after `--`, to
 generate the two Rafale transport configurations.
 `tools/build_deck.py` uses NumPy and Pillow to bake the deck finish into the vehicle atlas.
 `tools/build_dual_wheel.py` uses Pillow to generate the packaged wheel mesh and texture.
-Run `tools/build_cargo_visual.py` in
-background Blender, passing Railroaded's and this add-on's `42/media`
-directories as the final two arguments. For `tools/render_preview.py`, pass
+Run `tools/build_cargo_visual.py` in background Blender, passing Railroaded's
+`42/media`, `artwork/F16-Transport/F16-Transport.blend` and this add-on's
+`42/media` after `--`. For `tools/render_preview.py`, pass
 this add-on's `42/media`, the optional W900 `common/media` path and the output directory.
 Use `unused` in place of the W900 path for previews without the tractor.
 For the archived crate preview, run `tools/build_deck.py --crated` and then

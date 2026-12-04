@@ -1,6 +1,6 @@
 #version 330
 layout(location=0) in vec3 vertex;
-layout(location=2) in vec2 uv;
+layout(location=3) in vec2 uv;
 uniform mat4 ModelViewProjection;
 uniform mat4 transform;
 uniform float targetDepth = 0.5;
