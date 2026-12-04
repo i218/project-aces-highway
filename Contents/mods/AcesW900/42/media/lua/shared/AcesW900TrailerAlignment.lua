@@ -1,7 +1,16 @@
 local Alignment = {}
 local physicsLevelHeight = 2.44949
-local restingHeight = 0.385
-local directions = {{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}}
+local restingHeight = 0.415
+local alternatives = {}
+for dx = -10, 10 do
+    for dy = -10, 10 do
+        local distance = dx*dx + dy*dy
+        if distance > 0 and distance <= 100 then
+            alternatives[#alternatives+1] = {dx,dy,distance}
+        end
+    end
+end
+table.sort(alternatives,function(a,b) return a[3] < b[3] end)
 
 local function clearance(cell, trailer, obstacles, x, y, level, forwardX, forwardY, length, width)
     local radius = math.ceil(length + width + 1)
@@ -35,7 +44,7 @@ end
 
 function Alignment.apply(trailer, level)
     if trailer:getVehicleTowedBy() or trailer:getVehicleTowing() then return "alignDetach" end
-    if not trailer:isStopped() then return "stop" end
+    if trailer:getCurrentAbsoluteSpeedKmHour() >= .8 then return "stop" end
 
     local cell = getCell()
     local x,y = trailer:getX(),trailer:getY()
@@ -46,11 +55,15 @@ function Alignment.apply(trailer, level)
     if length < 0.1 then dx,dy,length = 0,1,1 end
     dx,dy = dx/length,dy/length
     local yaw = math.deg(math.atan2(dx,dy))
-    -- These dimensions follow the deck instead of the expanded vehicle bounds.
+    -- Cover the visible deck, including the coupling tongue at the front.
     local script = trailer:getScript()
     local deck = script:getShadowExtents()
-    local halfLength,halfWidth = deck:y()/2,deck:x()/2
-    local centerOffset = script:getShadowOffset():y()
+    local extents = script:getExtents()
+    local originalCenter = script:getShadowOffset():y()
+    local back = math.min(-6.93,originalCenter-deck:y()/2)
+    local front = trailer:getScriptName() == "Base.AcesW900AircraftTrailerExtended" and 8.63 or 7.31
+    local halfLength,halfWidth = (front-back)/2,extents:x()/2
+    local centerOffset = (front+back)/2
     local obstacles = {}
     local iter = cell:getVehicles():iterator()
     while iter:hasNext() do
@@ -69,26 +82,24 @@ function Alignment.apply(trailer, level)
 
     local tx,ty = x,y
     local square = placement(tx,ty)
-    for distance = 1, 7 do
+    for _, offset in ipairs(alternatives) do
         if square then break end
-        for _, direction in ipairs(directions) do
-            local lx,ly = direction[1]*distance,direction[2]*distance
-            if lx == 0 or ly == 0 or distance <= 5 then
-                tx,ty = x + ly*dx + lx*dy,y + ly*dy - lx*dx
-                square = placement(tx,ty)
-                if square then break end
-            end
-        end
+        local lx,ly = offset[1],offset[2]
+        tx,ty = x + ly*dx + lx*dy,y + ly*dy - lx*dx
+        square = placement(tx,ty)
     end
-    if not square then return "unsafeGround" end
+    if not square then return "alignNoGround" end
 
     -- Move the original vehicle so its key, cargo receipt and persistent ID stay together.
-    trailer:setAngles(0,yaw,0)
     local pose = trailer:getWorldTransform(Transform.new())
     local native = pose:getOrigin()
-    native:set(native:x() + tx - origin:x(), (level + restingHeight)*physicsLevelHeight,
-        native:z() + ty - origin:y())
+    local nx, nz = native:x(), native:z()
+    -- Reset the native basis directly. The Euler getters can report zero on a flipped hull.
+    pose:setIdentity()
+    native:set(nx + tx - origin:x(), (level + restingHeight)*physicsLevelHeight,
+        nz + ty - origin:y())
     trailer:setWorldTransform(pose)
+    trailer:setAngles(0,yaw,0)
     trailer:setX(tx)
     trailer:setY(ty)
     trailer:setZ(level)

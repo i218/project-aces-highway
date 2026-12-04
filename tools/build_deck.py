@@ -127,35 +127,62 @@ if crated:
                 beam((side*1.516, bottom+height/2, station), (.026, height, .085), 5)
                 beam((side*1.608, .416, station), (.19, .025, .10), 4)
 
-normals = []
-for a, b, c in triangles:
-    o, p, q = (vertices[i] for i in (a,b,c))
-    u = tuple(p[i]-o[i] for i in range(3))
-    v = tuple(q[i]-o[i] for i in range(3))
-    n = (u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
-    length = math.sqrt(sum(value*value for value in n))
-    normals.append(tuple(value/length for value in n))
+def write_mesh(name, model_dir):
+    normals = []
+    for a, b, c in triangles:
+        o, p, q = (vertices[i] for i in (a,b,c))
+        u = tuple(p[i]-o[i] for i in range(3))
+        v = tuple(q[i]-o[i] for i in range(3))
+        n = (u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+        length = math.sqrt(sum(value*value for value in n))
+        normals.append(tuple(value/length for value in n))
 
-out = ["xof 0303txt 0032",f"Mesh {name} {{",f"{len(vertices)};",
-       *[f"{x:.5f};{y:.5f};{z:.5f};"+(";" if i == len(vertices)-1 else ",")
-         for i,(x,y,z) in enumerate(vertices)],
-       f"{len(triangles)};",
-       *[f"3;{a},{b},{c};"+(";" if i == len(triangles)-1 else ",")
-         for i,(a,b,c) in enumerate(triangles)],
-       "MeshNormals {",f"{len(normals)};",
-       *[f"{x:.5f};{y:.5f};{z:.5f};"+(";" if i == len(normals)-1 else ",")
-         for i,(x,y,z) in enumerate(normals)],
-       f"{len(normals)};",
-       *[f"3;{i},{i},{i};"+(";" if i == len(normals)-1 else ",")
-         for i in range(len(normals))],"}",
-       "MeshTextureCoords {", f"{len(vertices)};",
-       *[f"{u:.6f};{v:.6f};"+(";" if i == len(uvs)-1 else ",")
-         for i,(u,v) in enumerate(uvs)],"}","}"]
+    out = ["xof 0303txt 0032",f"Mesh {name} {{",f"{len(vertices)};",
+           *[f"{x:.5f};{y:.5f};{z:.5f};"+(";" if i == len(vertices)-1 else ",")
+             for i,(x,y,z) in enumerate(vertices)],
+           f"{len(triangles)};",
+           *[f"3;{a},{b},{c};"+(";" if i == len(triangles)-1 else ",")
+             for i,(a,b,c) in enumerate(triangles)],
+           "MeshNormals {",f"{len(normals)};",
+           *[f"{x:.5f};{y:.5f};{z:.5f};"+(";" if i == len(normals)-1 else ",")
+             for i,(x,y,z) in enumerate(normals)],
+           f"{len(normals)};",
+           *[f"3;{i},{i},{i};"+(";" if i == len(normals)-1 else ",")
+             for i in range(len(normals))],"}",
+           "MeshTextureCoords {", f"{len(vertices)};",
+           *[f"{u:.6f};{v:.6f};"+(";" if i == len(uvs)-1 else ",")
+             for i,(u,v) in enumerate(uvs)],"}","}"]
+    (model_dir/(name + ".x")).write_text("\n".join(out)+"\n",encoding="ascii",newline="\n")
+
 model_dir = root/"build/cargo-previews/assets" if crated else media/"models_X"
 model_dir.mkdir(parents=True, exist_ok=True)
-(model_dir/(name + ".x")).write_text("\n".join(out)+"\n",encoding="ascii",newline="\n")
+write_mesh(name, model_dir)
 if crated:
     sys.exit(0)
+
+for kind in ("Markers", "Stops"):
+    vertices.clear()
+    triangles.clear()
+    uvs.clear()
+    for side in (-1,1):
+        if kind == "Markers":
+            beam((side*1.54,.217,-6.894),(.09,.073,.008),12)
+            for station in (-6.18,-3.15,.55,4.95,6.25):
+                beam((side*1.811,.274,station),(.011,.032,.136),12 if station < -6 else 11)
+            for station in (-4.85,-2.0,1.9,5.7):
+                beam((side*1.796,.36,station),(.013,.029,.67),11)
+        else:
+            beam((side*1.33,.217,-6.894),(.09,.073,.008),6)
+    if extended:
+        vertices[:] = [(x*1.20,y,z*(1.18 if z>0 else 1)) for x,y,z in vertices]
+    write_mesh(name+kind, model_dir)
+
+lamp_colors = {6:(255,64,26,255), 11:(245,156,44,255), 12:(221,48,24,255)}
+lamp_texture = Image.new("RGBA", (1024,64))
+lamp_texture.putdata([lamp_colors.get(x*len(palette)//1024,(0,0,0,255))
+                      for y in range(64) for x in range(1024)])
+lamp_texture.save(media/"textures/Vehicles/AcesW900Lamps.png")
+
 
 def texel(x, y):
     column, u = divmod(x,tile)

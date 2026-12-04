@@ -1,5 +1,9 @@
 module Base
 {
+    model AcesW900AircraftDeckMarkers { mesh = AcesW900AircraftDeckMarkers, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
+    model AcesW900AircraftDeckStops { mesh = AcesW900AircraftDeckStops, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
+    model AcesW900ExtendedDeckMarkers { mesh = AcesW900ExtendedDeckMarkers, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
+    model AcesW900ExtendedDeckStops { mesh = AcesW900ExtendedDeckStops, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
     model AcesW900TiedownsF16 { mesh = AcesW900TiedownsF16, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
     model AcesW900TiedownsF16Extended { mesh = AcesW900TiedownsF16Extended, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
     model AcesW900CoveredRafale { mesh = AcesW900CoveredRafale, texture = Vehicles/AcesW900CoveredRafale, shader = vsc_surface, static = true, invertX = false, }
@@ -421,6 +425,14 @@ module Base
             anim Unlock { sound = VehicleTrunkUnlockStandard, }
             anim IsLocked { sound = VehicleDoorIsLockedStandard, }
             lua { create = Vehicles.Create.TrunkDoor, use = Vehicles.Use.TrunkDoor, }
+        }
+        part AcesW900Lamps
+        {
+            category = nodisplay,
+            model markersStandard { file = AcesW900AircraftDeckMarkers, scale = 1.0, }
+            model stopsStandard { file = AcesW900AircraftDeckStops, scale = 1.0, }
+            model markersExtended { file = AcesW900ExtendedDeckMarkers, scale = 1.0, }
+            model stopsExtended { file = AcesW900ExtendedDeckStops, scale = 1.0, }
         }
         attachment trailerTruck
         {

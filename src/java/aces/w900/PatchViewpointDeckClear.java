@@ -13,11 +13,15 @@ public final class PatchViewpointDeckClear {
     public static void enter(@Patch.Argument(2) Texture texture,
                              @Patch.Argument(value = 7, readOnly = false) int flags) {
         if (texture == null) return;
-        String name = texture.getName();
-        if (name == null) return;
+        if (usesTexture(texture, "AcesW900DeckBody") || usesTexture(texture, "AcesW900Lamps"))
+            flags |= SOLID;
+    }
+
+    public static boolean usesTexture(Texture texture, String stem) {
+        String name = texture == null ? null : texture.getName();
+        if (name == null) return false;
         int slash = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\'));
         String file = name.substring(slash + 1);
-        if ("AcesW900DeckBody".equalsIgnoreCase(file) || "AcesW900DeckBody.png".equalsIgnoreCase(file))
-            flags |= SOLID;
+        return stem.equalsIgnoreCase(file) || (stem + ".png").equalsIgnoreCase(file);
     }
 }

@@ -64,8 +64,17 @@ function M.handle(player, action, args)
 
     local carrier = trailer:getSqlId()
     local square = trailer:getCurrentSquare()
-    if carrier <= 0 or not square or trailer:isRemovedFromWorld() then return "tooFar" end
-    local x,y,level = trailer:getX(),trailer:getY(),square:getZ()
+    if carrier <= 0 or trailer:isRemovedFromWorld() then return "tooFar" end
+    if not square and action ~= "align" then return "tooFar" end
+    local x,y,level = trailer:getX(),trailer:getY(),square and square:getZ()
+    if action == "align" then
+        local floor = player:getCurrentSquare()
+        if floor and (not square or not square:TreatAsSolidFloor())
+            and math.abs((level or trailer:getZ())-floor:getZ()) <= 1 then
+            level = floor:getZ()
+        end
+        if not level then return "tooFar" end
+    end
     if action == "view" then
         if player:isDead() or not within(x,y,player,58) then return "tooFar" end
     elseif not near(player,x,y,level,11) then return "tooFar" end
@@ -73,9 +82,10 @@ function M.handle(player, action, args)
     if action == "align" then
         if player:getVehicle() or status == "busy" then return "busy" end
         local before = trailer:getDebugZ()
+        local up = trailer:getUpVectorDot()
         local result = alignment.apply(trailer,level)
-        print(string.format("[Aces Highway] align %s id=%s result=%s z=%.3f->%.3f",
-            trailer:getScriptName(), tostring(carrier), result, before, trailer:getDebugZ()))
+        print(string.format("[Aces Highway] align %s id=%s result=%s z=%.3f->%.3f up=%.3f->%.3f",
+            trailer:getScriptName(), tostring(carrier), result, before, trailer:getDebugZ(), up, trailer:getUpVectorDot()))
         return result
     end
     if action == "view" then

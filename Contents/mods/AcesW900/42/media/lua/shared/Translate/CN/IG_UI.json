@@ -2,6 +2,7 @@
   "IGUI_AcesW900_align": "扶正挂车",
   "IGUI_AcesW900_aligned": "挂车已扶正",
   "IGUI_AcesW900_alignDetach": "请先断开挂车",
+  "IGUI_AcesW900_alignNoGround": "附近没有可扶正挂车的空旷坚实地面",
   "IGUI_AcesW900_keyShort": "Highway 半挂车钥匙",
   "IGUI_AcesW900_keyExtended": "Highway 加长半挂车钥匙",
   "IGUI_VehicleNameAcesW900AircraftTrailer": "飞机运输半挂车",
