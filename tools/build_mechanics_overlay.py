@@ -14,7 +14,7 @@ def blank():
     return Image.new("RGBA", (WIDTH, HEIGHT))
 
 
-def draw_trailer(prefix, wheel_inset, toolbox_inset, axles, toolbox_y, deck):
+def draw_trailer(prefix, wheel_inset, toolbox_inset, axles, toolbox_y, right_span, deck):
     def save_part(name, x, y, width, height, radius):
         part = blank()
         ImageDraw.Draw(part).rounded_rectangle(
@@ -45,11 +45,12 @@ def draw_trailer(prefix, wheel_inset, toolbox_inset, axles, toolbox_y, deck):
         for axle, y in zip(("front", "rear"), axles):
             save_part(f"wheel_{axle}_{side}", wheel_x, y - 12, 16, 24, 4)
             save_part(f"suspension_{axle}_{side}", suspension_x, y - 7, 21, 14, 3)
-        save_part(f"toolbox_{side}", toolbox_x, toolbox_y - 17, 18, 34, 3)
+        top, bottom = (toolbox_y - 17, toolbox_y + 17) if left_side else right_span
+        save_part(f"toolbox_{side}", toolbox_x, top, 18, bottom - top, 3)
 
 
 if __name__ == "__main__":
     OUTPUT.mkdir(parents=True, exist_ok=True)
     # Part locations match the click regions in AcesW900Mechanics.lua.
-    draw_trailer("acesw900_short_", 79, 64, (402, 439), 201, (70, 68, 192, 506))
-    draw_trailer("acesw900_extended_", 73, 58, (418, 450), 227, (64, 43, 198, 531))
+    draw_trailer("acesw900_short_", 79, 64, (402, 439), 201, (179, 378), (70, 68, 192, 506))
+    draw_trailer("acesw900_extended_", 73, 58, (418, 450), 227, (204, 396), (64, 43, 198, 531))

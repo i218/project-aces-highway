@@ -170,6 +170,13 @@ function M.initCargo(vehicle, part)
     if not isClient() then pendingKeys[vehicle] = true end
 end
 
+function M.initRightToolbox(_, part)
+    local container = part:getItemContainer()
+    if container and container:getCapacity() < 75 then
+        container:setCapacity(75)
+    end
+end
+
 function M.toolboxAccess(vehicle, part, player)
     if not vehicle:isInArea(part:getArea(), player) then return false end
     return not part:getInventoryItem() or part:getDoor():isOpen()

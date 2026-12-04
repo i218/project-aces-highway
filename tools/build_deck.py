@@ -40,20 +40,38 @@ def quad(points, color, mapped=False):
         triangle((points[0], points[2], points[3]), color)
 
 
-def beam(center, size, color):
+def body_quad(face, color, owner=-1):
+    if record_body:
+        body_faces.append((face, color, owner))
+    quad(face, color, color in {0,1,2,8,9,10})
+
+
+def beam(center, size, color, pitch=0):
     x, y, z = center
     a, b, c = (n / 2 for n in size)
-    p = [(x+dx*a, y+dy*b, z+dz*c)
+    cos, sin = math.cos(pitch), math.sin(pitch)
+    p = [(x+dx*a, y+dy*b*cos-dz*c*sin, z+dy*b*sin+dz*c*cos)
          for dx, dy, dz in ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),
                             (-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))]
     owner = len(body_boxes)
     if record_body:
-        body_boxes.append(((x-a,y-b,z-c),(x+a,y+b,z+c)))
+        small = tuple(map(min, zip(*p)))
+        large = tuple(map(max, zip(*p)))
+        body_boxes.append((small, large))
     for indices in ((3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
-        face = [p[i] for i in indices]
-        if record_body:
-            body_faces.append((face,color,owner))
-        quad(face, color, color in {0,1,2,8,9,10})
+        body_quad([p[i] for i in indices], color, owner)
+
+
+def spare_wheel(x, z):
+    # A single horizontal wheel with an open centre through the pressed steel rim.
+    profile = ((-.45,.10,9),(-.45,.19,9),(-.49,.22,9),(-.49,.36,10),
+               (-.46,.412,7),(-.31,.412,7),(-.28,.36,10),(-.28,.22,9),
+               (-.32,.20,9),(-.33,.10,9),(-.45,.10,9))
+    for (h0, r0, color), (h1, r1, _) in zip(profile, profile[1:]):
+        for segment in range(24):
+            a, b = (math.tau * i / 24 for i in (segment, segment+1))
+            body_quad([(x+r*math.cos(t), h, z+r*math.sin(t))
+                       for h, r, t in ((h0,r0,a),(h1,r1,a),(h1,r1,b),(h0,r0,b))], color)
 
 
 # Vehicle coordinates are X across, Y vertical, Z longitudinal.
@@ -70,14 +88,21 @@ for side in (-1,1):
     beam((side*1.04,-.02,4.45),(.52,.06,.07),8)
     beam((side*1.31,-.045,4.34),(.045,.11,.23),9)
     # Tool cabinet mounted under the side rail, with a recessed lid and latch.
-    beam((side*1.39,-.112,2.04),(.61,.49,1.26),0)
-    beam((side*1.701,-.112,2.04),(.022,.444,1.19),3)
-    beam((side*1.714,-.113,2.04),(.021,.400,1.144),8)
-    for station in (1.65,2.43):
-        beam((side*1.732,.065,station),(.035,.043,.09),9)
+    rear, front = (-3.04, 2.67) if side == -1 else (1.41, 2.67)
+    midpoint, length = (rear+front)/2, front-rear
+    beam((side*1.39,-.112,midpoint),(.61,.49,length),0)
+    beam((side*1.701,-.112,midpoint),(.022,.444,length-.07),3)
+    doors = 3 if side == -1 else 1
+    span = length / doors
+    for door in range(doors):
+        station = rear + span * (door + .5)
+        beam((side*1.714,-.113,station),(.021,.400,span-.116),8)
+        for hinge in (station-span*.31, station+span*.31):
+            beam((side*1.732,.065,hinge),(.035,.043,.09),9)
+        beam((side*1.734,-.142,station),(.024,.118,.192),10)
+        beam((side*1.75,-.112,station),(.026,.039,.143),9)
+    for station in (rear+.24, front-.24) if side == 1 else (rear+.24,-1.61,-.23,1.12,front-.24):
         beam((side*1.36,.143,station),(.54,.086,.07),3)
-    beam((side*1.734,-.142,2.04),(.024,.118,.192),10)
-    beam((side*1.75,-.112,2.04),(.026,.039,.143),9)
     # Frame web reinforcement, side markers and rub-rail fasteners.
     for station in (-6.35,-5.6,-3.2,-1.7,0,1.7,3.3,4.8,6.2):
         beam((side*1.762,.185,station),(.034,.135,.095),8)
@@ -89,8 +114,18 @@ for side in (-1,1):
     # Reflective conspicuity panels and rear mud flaps.
     for i, joint in enumerate((-6.05,-5.53,-2.6,-1.55,-.5,.55,1.6,2.65,3.7,4.75,5.8)):
         beam((side*1.752,.087,joint),(.017,.046,.28),6 if i%2 == 0 else 12)
-    beam((side*1.36,-.34,-5.33),(.52,.31,.048),10)
-    beam((side*1.36,-.203,-5.33),(.61,.036,.071),9)
+    # Tandem fender, end brackets to the frame and a transverse flap mount.
+    beam((side*1.37,.125,-4.265),(.54,.05,1.77),3)
+    for end in (-1,1):
+        station = -4.265+end*.99
+        beam((side*1.37,.054,station),(.54,.052,.30),8,pitch=end*.55)
+        beam((side*1.13,.08,station),(.54,.065,.085),3)
+        beam((side*1.03,.115,station),(.084,.22,.090),8)
+    beam((side*1.37,-.103,-5.43),(.55,.071,.095),8)
+    beam((side*1.37,-.036,-5.39),(.11,.18,.10),3)
+    beam((side*1.37,-.267,-5.46),(.53,.31,.040),10)
+    for x in (1.17,1.37,1.57):
+        beam((side*x,-.116,-5.486),(.027,.027,.014),9)
     beam((side*1.40,.19,-6.829),(.43,.235,.095),10)
     for x, color in ((1.54,6),(1.33,6),(1.20,12)):
         beam((side*x,.217,-6.883),(.095,.078,.016),color)
@@ -98,6 +133,15 @@ for side in (-1,1):
         beam((side*1.02,-.155,axle),(.22,.32,.42),3)
     for end in (-6.6,6.6):
         beam((side*1.54,.397,end),(.27,.024,.17),5)
+# Left underbody cradle and retaining bar connect the spare to the frame.
+spare_wheel(1.26, -2.43)
+for z in (-2.81,-2.05):
+    beam((1.18,-.513,z),(.89,.058,.075),8)
+    for x in (.78,1.62):
+        beam((x,-.26,z),(.064,.51,.072),3)
+for x in (.78,1.62):
+    beam((x,-.513,-2.43),(.072,.058,.85),8)
+beam((1.26,-.505,-2.43),(.54,.046,.085),9)
 beam((0,.28,-6.82),(3.46,.16,.075),8)
 beam((0,-.025,-6.81),(2.54,.105,.085),8)
 for x in (-1.17,1.17):
@@ -118,6 +162,7 @@ for z in (-4.79,-3.74):
 record_body = False
 if not crated:
     body_atlas, uvs[:] = bake_deck_finish(body_faces, body_boxes, palette)
+    body_atlas = body_atlas.convert("RGBA")
 
 if extended:
     vertices[:] = [(x*1.20, y, z*(1.18 if z > 0 else 1)) for x,y,z in vertices]

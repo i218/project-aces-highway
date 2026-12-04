@@ -48,8 +48,9 @@ The Rafale B uses its covered transport airframe on both trailers. Its wings,
 canards and fin are secured separately on the extended trailer.
 Both semitrailers include their own dual-wheel model. Install any supported
 tractor you want to use for towing.
-Each side has a 25-unit toolbox. If the game has not already provided a
-trailer key, check the left toolbox. Its lock is released when the key is placed.
+The right toolbox holds 75 units. The left holds 25 units and sits ahead of
+the spare wheel cradle. If the game has not already provided a trailer key,
+check the left toolbox. Its lock is released when the key is placed.
 
 With F-16 and Car Wreck Congestion enabled, one loaded convoy appears on the Muldraugh
 approach to the Dixie pileup. This uses the original Knox wreck zone and runs

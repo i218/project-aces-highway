@@ -12,6 +12,7 @@ media, w900_media, output = (Path(arg).resolve() for arg in args[:3])
 extended = "--extended" in args
 with_tractor = "--tractor" in args
 crates = "--crates" in args
+hardware = "--hardware" in args
 output.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -178,7 +179,7 @@ if with_tractor:
     wheel_paint = material("W900 wheels", (.11,.11,.11), wheel_texture)
     tractor = load_sleeper(wheel_paint)
 pavement = material("Concrete", (.23,.24,.23))
-box("Concrete apron", (0,0,-.778), (200,200,.10), pavement)
+box("Concrete apron", (0,0,-.89 if hardware else -.778), (200,200,.10), pavement)
 ground = bpy.context.object
 
 bpy.ops.object.camera_add()
@@ -227,6 +228,11 @@ if crates:
     views = () if tractor else (("crates-on-platform", (12,10,7.5), (0,0,1.30), 18.5, (1560,1080), False),)
     if tractor:
         tractor_views = (("crates-on-road-train", (15,18,10), (0,3.7,1.3), 25.5, (1820,1150), False),)
+if hardware:
+    views = (
+        ("left-spare-and-fender", (10,-9,2.1), (0,-3.15,-.10), 8.5, (1500,800), False),
+        ("right-toolbox-and-fender", (-10,-8,2.2), (0,-1.9,-.1), 10, (1500,800), False),
+    )
 tractor_view_names = {view[0] for view in tractor_views}
 for name, position, focus, width, resolution, show_empty in views + tractor_views:
     for part in (empty, *empty_wheels):

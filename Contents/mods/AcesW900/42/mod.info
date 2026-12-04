@@ -1,7 +1,7 @@
 name=AceProject - Highway
 id=AceProjectHighway
 description=Aircraft transport semitrailers for compatible fifth-wheel tractors.
-modversion=0.0.46
+modversion=0.0.47
 versionMin=42.22
 versionMax=42.22
 require=\ProjectAcesCore

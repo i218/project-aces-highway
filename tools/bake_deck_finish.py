@@ -110,7 +110,8 @@ def bake_deck_finish(faces, boxes, palette):
         ao = np.asarray(Image.fromarray(ao.astype(np.float32)).resize((width,height), Image.Resampling.BILINEAR))
         u, v = np.meshgrid(np.linspace(0,1,width), np.linspace(0,1,height))
         surface = points[0] + u[...,None]*tangent + v[...,None]*bitangent
-        tone, oxidation = _finish(surface, u, v, lengths, color, ao, np.random.default_rng(owner * 31 + x + y))
+        seed = max(owner, 0) * 31 + x + y
+        tone, oxidation = _finish(surface, u, v, lengths, color, ao, np.random.default_rng(seed))
         if color in METAL:
             # Slightly lift the painted steel's base value to preserve dark-night readability.
             base = np.asarray(palette[color]) * 1.22

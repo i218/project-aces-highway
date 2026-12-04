@@ -142,8 +142,9 @@ module Base
     {
         mesh = AcesW900AircraftDeck,
         texture = Vehicles/AcesW900DeckBody,
-        shader = vehicle_noreflect,
+        shader = vehiclewheel,
         static = true,
+        invertX = false,
         scale = 1.0,
     }
 
@@ -397,7 +398,7 @@ module Base
             lua { create = AcesW900.initCargo, init = AcesW900.initCargo, }
         }
         area AcesW900ToolboxL { xywh =  1.88 2.04 0.65 1.30, }
-        area AcesW900ToolboxR { xywh = -1.88 2.04 0.65 1.30, }
+        area AcesW900ToolboxR { xywh = -1.88 -0.185 0.65 5.71, }
         /* Left and Right in a door ID make the native key roll treat it as a side door into the cab. */
         part AcesW900ToolboxL
         {
@@ -419,13 +420,13 @@ module Base
             area = AcesW900ToolboxR,
             itemType = Base.TrunkDoor,
             door { }
-            container { capacity = 25, conditionAffectsCapacity = false, test = AcesW900.toolboxAccess, }
+            container { capacity = 75, conditionAffectsCapacity = false, test = AcesW900.toolboxAccess, }
             anim Open { sound = VehicleTrunkOpenStandard, }
             anim Close { sound = VehicleTrunkCloseStandard, }
             anim Lock { sound = VehicleTrunkLockStandard, }
             anim Unlock { sound = VehicleTrunkUnlockStandard, }
             anim IsLocked { sound = VehicleDoorIsLockedStandard, }
-            lua { create = Vehicles.Create.TrunkDoor, use = Vehicles.Use.TrunkDoor, }
+            lua { create = Vehicles.Create.TrunkDoor, init = AcesW900.initRightToolbox, use = Vehicles.Use.TrunkDoor, }
         }
         part AcesW900Lamps
         {
@@ -448,8 +449,9 @@ module Base
     {
         mesh = AcesW900ExtendedDeck,
         texture = Vehicles/AcesW900DeckBody,
-        shader = vehicle_noreflect,
+        shader = vehiclewheel,
         static = true,
+        invertX = false,
     }
 
     model AcesW900PackedF16
@@ -498,7 +500,7 @@ module Base
         area TireRearLeft   { xywh =  2.10 -4.79 1 1, }
         area TireRearRight  { xywh = -2.10 -4.79 1 1, }
         area AcesW900ToolboxL { xywh =  2.26 2.407 0.65 1.53, }
-        area AcesW900ToolboxR { xywh = -2.26 2.407 0.65 1.53, }
+        area AcesW900ToolboxR { xywh = -2.26 0.0553 0.65 6.1906, }
         part AcesW900Cargo
         {
             model covered { file = AcesW900PackedF16, scale = 1.0, }

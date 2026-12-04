@@ -64,12 +64,16 @@ final class NativeW900CarrierCheck {
             }
         }
         if (carrier.neverSpawnKey()) throw new AssertionError("Native key roll must stay enabled");
-        for (String side : Set.of("Left", "Right")) {
-            var toolbox = carrier.getPartById("AcesW900Toolbox" + side.charAt(0));
-            if (toolbox == null || toolbox.door == null || toolbox.container == null
-                || toolbox.container.capacity != 25 || !"AcesW900.toolboxAccess".equals(toolbox.container.luaTest)
-                || !"Vehicles.Use.TrunkDoor".equals(toolbox.luaFunctions.get("use")))
-                throw new AssertionError("Invalid toolbox on the " + side);
+        for (var trailer : Set.of(carrier, extended)) {
+            for (String side : Set.of("Left", "Right")) {
+                var toolbox = trailer.getPartById("AcesW900Toolbox" + side.charAt(0));
+                int capacity = side.equals("Right") ? 75 : 25;
+                if (toolbox == null || toolbox.door == null || toolbox.container == null
+                    || toolbox.container.capacity != capacity || !"AcesW900.toolboxAccess".equals(toolbox.container.luaTest)
+                    || (capacity == 75 && !"AcesW900.initRightToolbox".equals(toolbox.luaFunctions.get("init")))
+                    || !"Vehicles.Use.TrunkDoor".equals(toolbox.luaFunctions.get("use")))
+                    throw new AssertionError("Invalid toolbox on the " + side + " of " + trailer.getName());
+            }
         }
         var extendedHook = extended.getAttachmentById("trailerTruck");
         var packedCargo = extended.getPartById("AcesW900Cargo").getModelById("covered");

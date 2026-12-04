@@ -3,7 +3,7 @@ require "Vehicles/ISUI/ISCarMechanicsOverlay"
 local overlay = ISCarMechanicsOverlay
 local imageX = 10
 
-local function register(script, prefix, wheelInset, toolboxInset, frontAxle, rearAxle, toolboxY)
+local function register(script, prefix, wheelInset, toolboxInset, frontAxle, rearAxle, toolboxY, rightTop, rightBottom)
     overlay.CarList["Base." .. script] = { imgPrefix = prefix, x = imageX, y = 0 }
 
     local function add(id, image, x, y, width, height)
@@ -27,9 +27,11 @@ local function register(script, prefix, wheelInset, toolboxInset, frontAxle, rea
         add("TireRear" .. side, "wheel_rear_" .. suffix, wheelX, rearAxle - 12, 16, 24)
         add("SuspensionFront" .. side, "suspension_front_" .. suffix, suspensionX, frontAxle - 7, 21, 14)
         add("SuspensionRear" .. side, "suspension_rear_" .. suffix, suspensionX, rearAxle - 7, 21, 14)
-        add(left and "AcesW900ToolboxL" or "AcesW900ToolboxR", "toolbox_" .. suffix, toolboxX, toolboxY - 17, 18, 34)
+        local top = left and toolboxY - 17 or rightTop
+        local height = left and 34 or rightBottom - rightTop
+        add(left and "AcesW900ToolboxL" or "AcesW900ToolboxR", "toolbox_" .. suffix, toolboxX, top, 18, height)
     end
 end
 
-register("AcesW900AircraftTrailer", "acesw900_short_", 79, 64, 402, 439, 201)
-register("AcesW900AircraftTrailerExtended", "acesw900_extended_", 73, 58, 418, 450, 227)
+register("AcesW900AircraftTrailer", "acesw900_short_", 79, 64, 402, 439, 201, 179, 378)
+register("AcesW900AircraftTrailerExtended", "acesw900_extended_", 73, 58, 418, 450, 227, 204, 396)
