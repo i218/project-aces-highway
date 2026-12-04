@@ -154,9 +154,9 @@ def box(name, center, scale, paint):
 
 
 if extended:
-    deck = load_model("AcesW900ExtendedDeck", "AcesW900AircraftDeck")
+    deck = load_model("AcesW900ExtendedDeck", "AcesW900DeckBody")
 else:
-    deck = load_model("AcesW900AircraftDeck")
+    deck = load_model("AcesW900AircraftDeck", "AcesW900DeckBody")
 if crates:
     load_model("AcesW900CratedAircraft", "AcesW900AircraftDeck",
                Path(__file__).resolve().parents[1] / "build/cargo-previews/assets")

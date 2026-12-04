@@ -3,6 +3,7 @@ from pathlib import Path
 import math
 import sys
 from PIL import Image
+from bake_deck_finish import bake_deck_finish
 
 root = Path(__file__).resolve().parents[1]
 media = root / "Contents/mods/AcesW900/42/media"
@@ -12,6 +13,9 @@ name = "AcesW900CratedAircraft" if crated else "AcesW900ExtendedDeck" if extende
 vertices = []
 triangles = []
 uvs = []
+body_faces = []
+body_boxes = []
+record_body = not crated
 tile = 48
 palette = [(48, 64, 60), (86, 73, 54), (117, 98, 71), (37, 42, 41),
            (132, 133, 115), (216, 175, 65), (148, 41, 28), (26, 27, 26),
@@ -42,8 +46,14 @@ def beam(center, size, color):
     p = [(x+dx*a, y+dy*b, z+dz*c)
          for dx, dy, dz in ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),
                             (-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))]
+    owner = len(body_boxes)
+    if record_body:
+        body_boxes.append(((x-a,y-b,z-c),(x+a,y+b,z+c)))
     for indices in ((3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
-        quad([p[i] for i in indices], color, color in {0,1,2,8,9,10})
+        face = [p[i] for i in indices]
+        if record_body:
+            body_faces.append((face,color,owner))
+        quad(face, color, color in {0,1,2,8,9,10})
 
 
 # Vehicle coordinates are X across, Y vertical, Z longitudinal.
@@ -104,6 +114,10 @@ for z in (-6.0,-4.79,-3.74,-2.7,-.9,.9,2.7,4.45,6.0,6.61):
     beam((0,.101,z),(3.08,.095,.128),3)
 for z in (-4.79,-3.74):
     beam((0,-.44,z),(2.68,.14,.14),3)
+
+record_body = False
+if not crated:
+    body_atlas, uvs[:] = bake_deck_finish(body_faces, body_boxes, palette)
 
 if extended:
     vertices[:] = [(x*1.20, y, z*(1.18 if z > 0 else 1)) for x,y,z in vertices]
@@ -200,5 +214,5 @@ def texel(x, y):
 texture = Image.new("RGBA",(len(palette)*tile,tile))
 texture.putdata([texel(x,y) for y in range(tile) for x in range(texture.width)])
 texture.save(media/"textures/Vehicles/AcesW900AircraftDeck.png")
-texture.resize((1024, 64), Image.Resampling.BILINEAR).save(media/"textures/Vehicles/AcesW900DeckBody.png")
+body_atlas.save(media/"textures/Vehicles/AcesW900DeckBody.png")
 Image.new("RGBA", (16, 16), (0, 0, 0, 0)).save(media/"textures/Vehicles/AcesW900DeckNeutral.png")

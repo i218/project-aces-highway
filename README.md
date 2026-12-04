@@ -71,7 +71,8 @@ recovery in a live world and the multiplayer visual still need an in-game run.
 Open `artwork/Rafale-Transport/Rafale-Transport.blend` in background Blender and
 run `tools/build_rafale_cargo.py`, passing Highway's `42/media` after `--`, to
 generate the two Rafale transport configurations.
-`tools/build_deck.py` uses Pillow. Run `tools/build_cargo_visual.py` in
+`tools/build_deck.py` uses NumPy and Pillow to bake the deck finish into the vehicle atlas.
+Run `tools/build_cargo_visual.py` in
 background Blender, passing Railroaded's and this add-on's `42/media`
 directories as the final two arguments. For `tools/render_preview.py`, pass
 this add-on's `42/media`, W900's `common/media` and the output directory.
