@@ -55,8 +55,8 @@ for side in (-1,1):
     beam((side*.89,.06,-.02),(.21,.20,13.30),3)
     # Landing legs, jack sleeves and footplates.
     beam((side*.70,-.16,4.45),(.19,.54,.22),8)
-    beam((side*.70,-.485,4.45),(.126,.31,.125),9)
-    beam((side*.70,-.635,4.45),(.32,.060,.36),3)
+    beam((side*.70,-.565,4.45),(.126,.47,.125),9)
+    beam((side*.70,-.795,4.45),(.32,.060,.36),3)
     beam((side*1.04,-.02,4.45),(.52,.06,.07),8)
     beam((side*1.31,-.045,4.34),(.045,.11,.23),9)
     # Tool cabinet mounted under the side rail, with a recessed lid and latch.
@@ -79,13 +79,13 @@ for side in (-1,1):
     # Reflective conspicuity panels and rear mud flaps.
     for i, joint in enumerate((-6.05,-5.53,-2.6,-1.55,-.5,.55,1.6,2.65,3.7,4.75,5.8)):
         beam((side*1.752,.087,joint),(.017,.046,.28),6 if i%2 == 0 else 12)
-    beam((side*1.36,-.18,-5.33),(.52,.31,.048),10)
-    beam((side*1.36,-.043,-5.33),(.61,.036,.071),9)
+    beam((side*1.36,-.34,-5.33),(.52,.31,.048),10)
+    beam((side*1.36,-.203,-5.33),(.61,.036,.071),9)
     beam((side*1.40,.19,-6.829),(.43,.235,.095),10)
     for x, color in ((1.54,6),(1.33,6),(1.20,12)):
         beam((side*x,.217,-6.883),(.095,.078,.016),color)
     for axle in (-3.74,-4.79):
-        beam((side*1.02,-.075,axle),(.22,.16,.42),3)
+        beam((side*1.02,-.155,axle),(.22,.32,.42),3)
     for end in (-6.6,6.6):
         beam((side*1.54,.397,end),(.27,.024,.17),5)
 beam((0,.28,-6.82),(3.46,.16,.075),8)
@@ -103,7 +103,7 @@ for i in range(57):
 for z in (-6.0,-4.79,-3.74,-2.7,-.9,.9,2.7,4.45,6.0,6.61):
     beam((0,.101,z),(3.08,.095,.128),3)
 for z in (-4.79,-3.74):
-    beam((0,-.28,z),(2.68,.14,.14),3)
+    beam((0,-.44,z),(2.68,.14,.14),3)
 
 if extended:
     vertices[:] = [(x*1.20, y, z*(1.18 if z > 0 else 1)) for x,y,z in vertices]

@@ -1,6 +1,6 @@
 local Alignment = {}
 local physicsLevelHeight = 2.44949
-local restingHeight = 0.32
+local restingHeight = 0.385
 local directions = {{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}}
 
 local function clearance(cell, trailer, obstacles, x, y, level, forwardX, forwardY, length, width)
