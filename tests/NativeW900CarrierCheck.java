@@ -72,7 +72,7 @@ final class NativeW900CarrierCheck {
             || extended.getExtents().z > 18
             || !"AcesW900AircraftDeck".equals(carrier.getModel().getFile())
             || !"AcesW900ExtendedDeck".equals(extended.getModel().getFile())
-            || carrier.getPhysicsShapeCount() != 3 || extended.getPhysicsShapeCount() != 3
+            || carrier.getPhysicsShapeCount() != 3 || extended.getPhysicsShapeCount() != 4
             || extended.getWheel(0).offset.z < -4 || extended.neverSpawnKey()
             || extended.getPartById("AcesW900ToolboxL") == null
             || !"AcesW900PackedF16".equals(packedCargo.getFile())

@@ -5,12 +5,13 @@ local directions = {{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}}
 
 local function clearance(cell, trailer, obstacles, x, y, level, forwardX, forwardY, length, width)
     local radius = math.ceil(length + width + 1)
+    local tileMargin = 0.5 * (math.abs(forwardX) + math.abs(forwardY))
     local tiles = {}
     for sy = math.floor(y) - radius, math.floor(y) + radius do
         for sx = math.floor(x) - radius, math.floor(x) + radius do
             local dx,dy = sx + 0.5 - x,sy + 0.5 - y
-            if math.abs(dx*forwardX + dy*forwardY) <= length + 0.71
-                and math.abs(dx*forwardY - dy*forwardX) <= width + 0.71 then
+            if math.abs(dx*forwardX + dy*forwardY) < length + tileMargin
+                and math.abs(dx*forwardY - dy*forwardX) < width + tileMargin then
                 local square = cell:getGridSquare(sx,sy,level)
                 if not square or not square:TreatAsSolidFloor() or square:isWaterSquare()
                     or square:isSolid() or square:isSolidTrans() then return end
@@ -32,7 +33,7 @@ local function clearance(cell, trailer, obstacles, x, y, level, forwardX, forwar
     return cell:getGridSquare(math.floor(x),math.floor(y),level)
 end
 
-function Alignment.apply(trailer, level, extended)
+function Alignment.apply(trailer, level)
     if trailer:getVehicleTowedBy() or trailer:getVehicleTowing() then return "alignDetach" end
     if not trailer:isStopped() then return "stop" end
 
@@ -45,9 +46,11 @@ function Alignment.apply(trailer, level, extended)
     if length < 0.1 then dx,dy,length = 0,1,1 end
     dx,dy = dx/length,dy/length
     local yaw = math.deg(math.atan2(dx,dy))
-    local bounds = trailer:getScript():getExtents()
-    local halfLength,halfWidth = bounds:z()/2,bounds:x()/2
-    local centerOffset = extended and 0.61 or 0
+    -- These dimensions follow the deck instead of the expanded vehicle bounds.
+    local script = trailer:getScript()
+    local deck = script:getShadowExtents()
+    local halfLength,halfWidth = deck:y()/2,deck:x()/2
+    local centerOffset = script:getShadowOffset():y()
     local obstacles = {}
     local iter = cell:getVehicles():iterator()
     while iter:hasNext() do

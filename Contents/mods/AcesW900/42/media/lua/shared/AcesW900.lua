@@ -72,7 +72,11 @@ function M.handle(player, action, args)
     local status = storage.status(carrier)
     if action == "align" then
         if player:getVehicle() or status == "busy" then return "busy" end
-        return alignment.apply(trailer,level,trailer:getScriptName() == M.extended)
+        local before = trailer:getDebugZ()
+        local result = alignment.apply(trailer,level)
+        print(string.format("[Aces Highway] align %s id=%s result=%s z=%.3f->%.3f",
+            trailer:getScriptName(), tostring(carrier), result, before, trailer:getDebugZ()))
+        return result
     end
     if action == "view" then
         local cargoStatus = near(player,x,y,level,11) and status or nil

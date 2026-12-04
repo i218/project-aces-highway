@@ -136,8 +136,8 @@ module Base
     model AcesW900AircraftDeck
     {
         mesh = AcesW900AircraftDeck,
-        texture = Vehicles/AcesW900AircraftDeck,
-        shader = vehiclewheel,
+        texture = Vehicles/AcesW900DeckBody,
+        shader = vehicle_noreflect,
         static = true,
         scale = 1.0,
     }
@@ -177,7 +177,14 @@ module Base
 
     template vehicle AcesW900TrailerBase
     {
-        skin { texture = Vehicles/AcesW900AircraftDeck, }
+        skin { texture = Vehicles/AcesW900DeckBody, }
+        textureMask = Vehicles/AcesW900DeckNeutral,
+        textureRust = Vehicles/AcesW900DeckNeutral,
+        textureLights = Vehicles/AcesW900DeckNeutral,
+        textureDamage1Overlay = Vehicles/AcesW900DeckNeutral,
+        textureDamage1Shell = Vehicles/AcesW900DeckNeutral,
+        textureDamage2Overlay = Vehicles/AcesW900DeckNeutral,
+        textureDamage2Shell = Vehicles/AcesW900DeckNeutral,
         mechanicType = 2,
         mass = 3400,
         /* Spawn height is computed from the bounds before suspension settles. */
@@ -426,8 +433,8 @@ module Base
     model AcesW900ExtendedDeck
     {
         mesh = AcesW900ExtendedDeck,
-        texture = Vehicles/AcesW900AircraftDeck,
-        shader = vehiclewheel,
+        texture = Vehicles/AcesW900DeckBody,
+        shader = vehicle_noreflect,
         static = true,
     }
 
@@ -457,10 +464,15 @@ module Base
         model { file = AcesW900ExtendedDeck, scale = 1.0, offset = 0 0 0, }
         mass = 3900,
         extents = 4.28 2.088 17.40,
+        suspensionStiffness = 52,
+        suspensionCompression = 5.4,
+        maxSuspensionTravelCm = 8,
         useChassisPhysicsCollision = false,
         physics box { offset = 0 0.265 0.61, extents = 4.28 0.28 14.81, rotate = 0 0 0, }
         physics box { offset =  0.84 -0.275 5.251, extents = 0.384 0.62 0.425, rotate = 0 0 0, }
         physics box { offset = -0.84 -0.275 5.251, extents = 0.384 0.62 0.425, rotate = 0 0 0, }
+        /* Axle carrier limits chassis penetration when the rear suspension bottoms out. */
+        physics box { offset = 0 -0.40 -4.265, extents = 0.70 0.32 1.35, rotate = 0 0 0, }
         shadowExtents = 4.28 14.81,
         shadowOffset = 0 0.61,
         wheel FrontLeft  { front = false, offset =  1.644 -0.28 -3.74, radius = 0.44, width = 0.34, }

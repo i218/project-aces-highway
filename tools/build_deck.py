@@ -173,3 +173,5 @@ def texel(x, y):
 texture = Image.new("RGBA",(len(palette)*tile,tile))
 texture.putdata([texel(x,y) for y in range(tile) for x in range(texture.width)])
 texture.save(media/"textures/Vehicles/AcesW900AircraftDeck.png")
+texture.resize((1024, 64), Image.Resampling.BILINEAR).save(media/"textures/Vehicles/AcesW900DeckBody.png")
+Image.new("RGBA", (16, 16), (0, 0, 0, 0)).save(media/"textures/Vehicles/AcesW900DeckNeutral.png")
