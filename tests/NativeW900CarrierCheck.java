@@ -22,7 +22,6 @@ import zombie.vehicles.BaseVehicle;
 import zombie.vehicles.VehicleDoor;
 import zombie.vehicles.VehiclePart;
 import aces.w900.AircraftRoadCargo;
-import aces.w900.RoadsideConvoy;
 
 final class NativeW900CarrierCheck {
     public static void main(String[] args) throws Exception {
@@ -102,37 +101,10 @@ final class NativeW900CarrierCheck {
         zombie.ZomboidFileSystem.instance.base.set(Path.of(args[0]).toFile());
         checkKeys(carrier);
         checkSlots(carrier, extended);
-        checkConvoy(extended, f16);
+        if (f16.getPartById("VSCF16SurvivalHold").container == null)
+            throw new AssertionError("Legacy F-16 access cards need their original storage part");
         if (args.length > 3) checkPetyarbuilt(Path.of(args[3]), pin, extendedHook);
         System.out.println("PASS stock vehicle parser, standalone Highway wheels, fifth-wheel attachment and Java registration");
-    }
-
-    private static void checkConvoy(VehicleScript extended, VehicleScript f16) throws Exception {
-        var module = RoadsideConvoy.class;
-        var method = module.getMethod("spawn").getAnnotation(LuaMethod.class);
-        if (!Exposer.isClassExposed(module) || !method.global() ||
-            !"AcesW900SpawnDixieConvoy".equals(method.name()))
-            throw new AssertionError("Dixie placement is not exposed to Lua");
-        if (f16.getPartById("VSCF16SurvivalHold").container == null)
-            throw new AssertionError("F-16 access card needs an accessible storage part");
-        var align = module.getDeclaredMethod("alignHitches", BaseVehicle.class, BaseVehicle.class);
-        align.setAccessible(true);
-        for (float hitch : new float[]{-1.9649f, -3.3385f}) {
-            var script = (VehicleScript)NativeVehicleSupport.load(
-                "module Base { vehicle ConvoyTractor { attachment trailerTruck { offset = 0 0 " + hitch + ", } } }",
-                "ConvoyTractor");
-            var tractor = trailer(script);
-            var deck = trailer(extended);
-            tractor.setX(10588.5f);
-            tractor.setY(11113.5f);
-            tractor.savedRot.rotationY(zombie.iso.IsoDirections.S.toAngle() + (float)Math.PI);
-            align.invoke(null, tractor, deck);
-            if (Math.abs(deck.getX() - tractor.getX()) > .002 || deck.getY() >= tractor.getY()
-                || deck.getY() - extended.getExtents().z / 2 < 11092
-                || tractor.getY() - deck.getY() < 9)
-                throw new AssertionError("Trailer must sit behind the southbound tractor within the reserved area");
-        }
-        System.out.println("PASS Dixie Java registration, access-card storage and both southbound rig lengths");
     }
 
     private static void checkPetyarbuilt(Path path, zombie.scripting.objects.ModelAttachment... trailerPins) throws Exception {

@@ -7,7 +7,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import aces.w900.AircraftRoadCargo;
 import aces.w900.AircraftCargoProfile;
-import aces.w900.RoadsideConvoy;
 import zombie.iso.IsoWorld;
 import zombie.scripting.objects.ScriptModule;
 import zombie.scripting.objects.VehicleScript;
@@ -20,7 +19,7 @@ public final class NativeHighwayIgnitionCheck {
         var snapshot = AircraftRoadCargo.class.getDeclaredMethod("snapshot", BaseVehicle.class);
         var restore = AircraftRoadCargo.class.getDeclaredMethod("restore", zombie.iso.IsoCell.class,
             byte[].class, int.class, String.class);
-        var migrate = RoadsideConvoy.class.getDeclaredMethod("moveOriginalCardToIgnition", BaseVehicle.class);
+        var migrate = AircraftRoadCargo.class.getDeclaredMethod("moveOriginalCardToIgnition", BaseVehicle.class);
         snapshot.setAccessible(true);
         restore.setAccessible(true);
         migrate.setAccessible(true);

@@ -99,16 +99,6 @@ public final class AircraftRoadCargo {
         return root().resolve("AcesW900Cargo").resolve(trailer.getSqlId() + suffix + ".bin");
     }
 
-    static void storeSceneAircraft(BaseVehicle trailer, BaseVehicle aircraft) throws IOException {
-        if (!carrier(trailer) || !AIRCRAFT.equals(aircraft.getScriptName()) || aircraft.addedToWorld)
-            throw new IOException("invalid initial aircraft cargo");
-        Path path = manifest(trailer, 0);
-        if (Files.exists(path)) throw new IOException("initial cargo slot already exists");
-        write(path, new Manifest(Phase.LOADED, new Cargo(AIRCRAFT, PARKED_HEIGHT), UUID.randomUUID().toString(), -1,
-            IsoWorld.getWorldVersion(), snapshot(aircraft),
-            trailer.getX(), trailer.getY(), level(trailer)));
-    }
-
     static byte[] snapshot(BaseVehicle vehicle) throws IOException {
         var buffer = ByteBuffer.allocate(LIMIT);
         vehicle.save(buffer, false);
@@ -127,8 +117,20 @@ public final class AircraftRoadCargo {
         return vehicle;
     }
 
-    static void discardSceneAircraft(BaseVehicle trailer) throws IOException {
-        Files.deleteIfExists(manifest(trailer, 0));
+    // Early convoy manifests stored the fuel-matched access card in the survival hold.
+    private static void moveOriginalCardToIgnition(BaseVehicle aircraft) {
+        if (aircraft.isKeysInIgnition()) return;
+        var hold = aircraft.getPartById("VSCF16SurvivalHold");
+        if (hold == null || hold.getItemContainer() == null) return;
+        var container = hold.getItemContainer();
+        for (int i = 0; i < container.getItems().size(); i++) {
+            var card = container.getItems().get(i);
+            if ("Base.VSCAircraftAccessCard".equals(card.getFullType()) && card.getKeyId() == aircraft.getKeyId()) {
+                container.DoRemoveItem(card);
+                aircraft.setCurrentKey(card);
+                return;
+            }
+        }
     }
 
     private static boolean carrier(BaseVehicle trailer) {
@@ -475,8 +477,10 @@ public final class AircraftRoadCargo {
             }
             // Move the original 0.0.13 card on its first unload. Player cargo
             // has a receipt after placement and retains the player's key state.
-            if (AIRCRAFT.equals(row.cargo.script) && RoadsideConvoy.isSceneVehicle(trailer) && v.getModData().rawget(RECEIPT) == null)
-                RoadsideConvoy.moveOriginalCardToIgnition(v);
+            if (AIRCRAFT.equals(row.cargo.script)
+                && Boolean.TRUE.equals(trailer.getModData().rawget("AcesW900DixieConvoy"))
+                && v.getModData().rawget(RECEIPT) == null)
+                moveOriginalCardToIgnition(v);
             v.getModData().rawset(RECEIPT, token);
             v.getModData().rawset("VSCFlightState", null);
             v.setPreviouslyEntered(true);

@@ -17,6 +17,11 @@ if ($JdkDirectory) {
     $archiver = Join-Path $JdkDirectory 'bin/jar'
 }
 $classes = New-Item -ItemType Directory -Path (Join-Path $repo 'build/java/classes') -Force
+$compiledPackage = Join-Path $classes.FullName 'aces/w900'
+if (Test-Path -LiteralPath $compiledPackage) {
+    Get-ChildItem -LiteralPath $compiledPackage -Filter '*.class' -File |
+        ForEach-Object { Remove-Item -LiteralPath $_.FullName }
+}
 $javaSources = Get-ChildItem -LiteralPath (Join-Path $repo 'src/java/aces/w900') -Filter '*.java' -File
 & $compiler --release 21 -g:none -encoding UTF-8 -cp $classpath -d $classes.FullName @($javaSources.FullName)
 if ($LASTEXITCODE -ne 0) { throw 'W900 Java compilation failed.' }
