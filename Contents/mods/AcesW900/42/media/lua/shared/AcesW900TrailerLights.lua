@@ -14,6 +14,7 @@ function Lights.update(trailer, extended)
     if not previous or previous.markers ~= markers or previous.stops ~= stops then
         shown[part] = {markers=markers,stops=stops}
     end
+    return markers, stops
 end
 
 return Lights

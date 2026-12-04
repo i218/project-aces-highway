@@ -1,7 +1,6 @@
 """Bake the covered F-16, pallet and tie-downs for the road carrier."""
 from collections import Counter
 import bpy
-import shutil
 import sys
 from pathlib import Path
 
@@ -42,5 +41,13 @@ out=["xof 0303txt 0032","Mesh AcesW900CoveredF16 {", f"{len(vertices)};",*coordi
      f"{len(faces)};",*faces,"MeshNormals {",f"{len(normals)};",*coordinates(normals),
      f"{len(faces)};",*faces,"}","MeshTextureCoords {",f"{len(uvs)};",*coordinates(uvs),"}","}"]
 (media/"models_X/AcesW900CoveredF16.x").write_text("\n".join(out)+"\n",encoding="ascii",newline="\n")
-shutil.copyfile(rail_media/"textures/Body/AcesRailFlatcarCargo200.png",media/"textures/Vehicles/AcesW900CoveredF16.png")
+atlas_file = rail_media/"textures/Body/AcesRailFlatcarCargo200.png"
+atlas = bpy.data.images.load(str(atlas_file))
+# The rail shader uses alpha as material data. The road load is fully opaque.
+atlas.alpha_mode = "CHANNEL_PACKED"
+pixels = list(atlas.pixels)
+pixels[3::4] = [1.0] * (len(pixels) // 4)
+atlas.pixels.foreach_set(pixels)
+atlas.filepath_raw = str(media/"textures/Vehicles/AcesW900CoveredF16.png")
+atlas.save()
 print("Baked", len(faces), "cargo triangles, including", sum(columns[key] for key in tie_downs), "tie-down triangles")

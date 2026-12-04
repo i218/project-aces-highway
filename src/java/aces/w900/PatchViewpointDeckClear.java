@@ -13,7 +13,8 @@ public final class PatchViewpointDeckClear {
     public static void enter(@Patch.Argument(2) Texture texture,
                              @Patch.Argument(value = 7, readOnly = false) int flags) {
         if (texture == null) return;
-        if (usesTexture(texture, "AcesW900DeckBody") || usesTexture(texture, "AcesW900Lamps"))
+        if (usesTexture(texture, "AcesW900DeckBody") || usesTexture(texture, "AcesW900Lamps")
+            || usesTexture(texture, "AcesW900CoveredF16") || usesTexture(texture, "AcesW900PackedCargo"))
             flags |= SOLID;
     }
 

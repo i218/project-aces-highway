@@ -63,15 +63,26 @@ def beam(center, size, color, pitch=0):
 
 
 def spare_wheel(x, z):
-    # A single horizontal wheel with an open centre through the pressed steel rim.
-    profile = ((-.45,.10,9),(-.45,.19,9),(-.49,.22,9),(-.49,.36,10),
-               (-.46,.412,7),(-.31,.412,7),(-.28,.36,10),(-.28,.22,9),
-               (-.32,.20,9),(-.33,.10,9),(-.45,.10,9))
+    # Rolled steel rim with a recessed hub opening and molded tread channels.
+    profile = ((-.425,.084,9),(-.426,.128,9),(-.456,.157,3),(-.474,.211,9),
+               (-.473,.228,10),(-.473,.348,10),(-.462,.383,10),(-.445,.405,7),
+               (-.422,.413,7),(-.400,.413,7),(-.396,.406,7),(-.389,.406,7),
+               (-.385,.413,7),(-.363,.413,7),(-.359,.406,7),(-.352,.406,7),
+               (-.348,.413,7),(-.322,.413,7),(-.295,.400,10),(-.281,.367,10),
+               (-.280,.227,9),(-.307,.196,9),(-.332,.084,3),(-.425,.084,9))
+    segments = 36
     for (h0, r0, color), (h1, r1, _) in zip(profile, profile[1:]):
-        for segment in range(24):
-            a, b = (math.tau * i / 24 for i in (segment, segment+1))
+        for segment in range(segments):
+            a, b = (math.tau * i / segments for i in (segment, segment+1))
             body_quad([(x+r*math.cos(t), h, z+r*math.sin(t))
                        for h, r, t in ((h0,r0,a),(h1,r1,a),(h1,r1,b),(h0,r0,b))], color)
+
+
+def cradle_strap(x, points):
+    for (y0, z0), (y1, z1) in zip(points, points[1:]):
+        dy, dz = y1-y0, z1-z0
+        beam((x,(y0+y1)/2,(z0+z1)/2), (.085,.039,math.hypot(dy,dz)+.024), 8,
+             pitch=-math.atan2(dy,dz))
 
 
 # Vehicle coordinates are X across, Y vertical, Z longitudinal.
@@ -133,15 +144,20 @@ for side in (-1,1):
         beam((side*1.02,-.155,axle),(.22,.32,.42),3)
     for end in (-6.6,6.6):
         beam((side*1.54,.397,end),(.27,.024,.17),5)
-# Left underbody cradle and retaining bar connect the spare to the frame.
+# Two bent straps carry the tire close under the side rail. A pinned crossbar
+# traps it in the cradle while leaving the outer side accessible.
 spare_wheel(1.26, -2.43)
-for z in (-2.81,-2.05):
-    beam((1.18,-.513,z),(.89,.058,.075),8)
-    for x in (.78,1.62):
-        beam((x,-.26,z),(.064,.51,.072),3)
-for x in (.78,1.62):
-    beam((x,-.513,-2.43),(.072,.058,.85),8)
-beam((1.26,-.505,-2.43),(.54,.046,.085),9)
+for x in (1.04,1.48):
+    cradle_strap(x, ((.045,-2.91),(-.405,-2.91),(-.466,-2.86),(-.494,-2.78),
+                    (-.494,-2.08),(-.466,-2.00),(-.405,-1.95),(.045,-1.95)))
+    for z in (-2.91,-1.95):
+        beam((x,.049,z),(.163,.045,.14),3)
+        beam((x,.011,z),(.11,.036,.102),9)
+for z in (-2.91,-1.95):
+    beam((1.25,.078,z),(1.01,.075,.14),3)
+beam((1.30,-.481,-2.43),(.69,.045,.10),3)
+beam((1.64,-.48,-2.43),(.07,.105,.11),9)
+beam((1.676,-.449,-2.43),(.055,.026,.10),4)
 beam((0,.28,-6.82),(3.46,.16,.075),8)
 beam((0,-.025,-6.81),(2.54,.105,.085),8)
 for x in (-1.17,1.17):

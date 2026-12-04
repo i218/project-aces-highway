@@ -152,7 +152,7 @@ module Base
     {
         mesh = AcesW900CoveredF16,
         texture = Vehicles/AcesW900CoveredF16,
-        shader = vsc_surface,
+        shader = vehiclewheel,
         static = true,
         invertX = false,
         scale = 1.0,
@@ -458,7 +458,7 @@ module Base
     {
         mesh = AcesW900PackedF16,
         texture = Vehicles/AcesW900PackedCargo,
-        shader = vsc_surface,
+        shader = vehiclewheel,
         static = true,
         invertX = false,
     }
