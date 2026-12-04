@@ -47,15 +47,21 @@ final class NativeW900CarrierCheck {
         if (carrier.getWheelCount() != 4 || carrier.getPassengerCount() != 0
             || carrier.getExtents().x < 3.4f || carrier.getExtents().z < 14f)
             throw new AssertionError("Unexpected carrier dimensions or wheel setup");
-        for (String wheel : Set.of("FrontLeft", "FrontRight", "RearLeft", "RearRight")) {
-            var part = carrier.getPartById("Tire" + wheel);
-            var model = part.getModelById("InflatedTirePlusWheel");
-            var w900Model = "Rotators.TrailerVan" + wheel.replace("Left", "WheelLeft").replace("Right", "WheelRight");
-            if (part.getModelCount() != 1 || !wheel.equals(part.wheel)
-                || !"Vehicles.Init.Tire".equals(part.luaFunctions.get("init"))
-                || model == null || !w900Model.equals(model.getFile())
-                || model.getScale() != 1.08f)
-                throw new AssertionError("Missing original W900 model for " + wheel);
+        var wheelModel = blocks.getBlock("module", "Base").getBlock("model", "AcesHighwayDualWheel");
+        var media = Path.of(args[1]).toAbsolutePath().getParent().getParent();
+        if (wheelModel == null || !Files.isRegularFile(media.resolve("models_X/AcesHighwayDualWheel.x"))
+            || !Files.isRegularFile(media.resolve("textures/Vehicles/AcesHighwayDualWheel.png")))
+            throw new AssertionError("Missing packaged Highway wheel assets");
+        for (var trailer : Set.of(carrier, extended)) {
+            for (String wheel : Set.of("FrontLeft", "FrontRight", "RearLeft", "RearRight")) {
+                var part = trailer.getPartById("Tire" + wheel);
+                var model = part.getModelById("InflatedTirePlusWheel");
+                if (part.getModelCount() != 1 || !wheel.equals(part.wheel)
+                    || !"Vehicles.Init.Tire".equals(part.luaFunctions.get("init"))
+                    || model == null || !"Base.AcesHighwayDualWheel".equals(model.getFile())
+                    || model.getScale() != 1.08f)
+                    throw new AssertionError("Missing Highway wheel on " + trailer.getName() + ": " + wheel);
+            }
         }
         if (carrier.neverSpawnKey()) throw new AssertionError("Native key roll must stay enabled");
         for (String side : Set.of("Left", "Right")) {
@@ -72,8 +78,8 @@ final class NativeW900CarrierCheck {
             || extended.getExtents().z > 18
             || !"AcesW900AircraftDeck".equals(carrier.getModel().getFile())
             || !"AcesW900ExtendedDeck".equals(extended.getModel().getFile())
-            || carrier.getPhysicsShapeCount() != 3 || extended.getPhysicsShapeCount() != 4
-            || extended.getWheel(0).offset.z < -4 || extended.neverSpawnKey()
+            || carrier.getPhysicsShapeCount() != 4 || extended.getPhysicsShapeCount() != 4
+            || Math.abs(extended.getWheel(0).offset.z + 3.74f) > 0.001f || extended.neverSpawnKey()
             || extended.getPartById("AcesW900ToolboxL") == null
             || !"AcesW900PackedF16".equals(packedCargo.getFile())
             || extended.getPartById("AcesW900CartL") != null
@@ -94,7 +100,7 @@ final class NativeW900CarrierCheck {
         checkSlots(carrier, extended);
         checkConvoy(extended, f16);
         if (args.length > 3) checkPetyarbuilt(Path.of(args[3]), pin, extendedHook);
-        System.out.println("PASS stock vehicle parser, W900 wheel models, fifth-wheel attachment and standalone Java registration");
+        System.out.println("PASS stock vehicle parser, standalone Highway wheels, fifth-wheel attachment and Java registration");
     }
 
     private static void checkConvoy(VehicleScript extended, VehicleScript f16) throws Exception {

@@ -1,7 +1,7 @@
 # AceProject - Highway
 
-Aircraft transport for Project Zomboid B42.22, W900 Semi-Truck and Project
-Aces Core 0.0.227 or newer. Enable the add-on on the server and clients in
+Aircraft transport for Project Zomboid B42.22 and Project Aces Core 0.0.227
+or newer. Enable the add-on on the server and clients in
 multiplayer. Loading, unloading and trailer keys work in Lua through the
 normal game APIs. Zombie Buddy is optional for cargo model rendering.
 
@@ -46,7 +46,8 @@ The stowed parts are visual and the vehicle's saved equipment stays intact.
 Aircraft which overhang the platform keep their original scale.
 The Rafale B uses its covered transport airframe on both trailers. Its wings,
 canards and fin are secured separately on the extended trailer.
-The semitrailer references the original dual-wheel models from W900.
+Both semitrailers include their own dual-wheel model. Install any supported
+tractor you want to use for towing.
 Each side has a 25-unit toolbox. If the game has not already provided a
 trailer key, check the left toolbox. Its lock is released when the key is placed.
 
@@ -72,10 +73,12 @@ Open `artwork/Rafale-Transport/Rafale-Transport.blend` in background Blender and
 run `tools/build_rafale_cargo.py`, passing Highway's `42/media` after `--`, to
 generate the two Rafale transport configurations.
 `tools/build_deck.py` uses NumPy and Pillow to bake the deck finish into the vehicle atlas.
+`tools/build_dual_wheel.py` uses Pillow to generate the packaged wheel mesh and texture.
 Run `tools/build_cargo_visual.py` in
 background Blender, passing Railroaded's and this add-on's `42/media`
 directories as the final two arguments. For `tools/render_preview.py`, pass
-this add-on's `42/media`, W900's `common/media` and the output directory.
+this add-on's `42/media`, the optional W900 `common/media` path and the output directory.
+Use `unused` in place of the W900 path for previews without the tractor.
 For the archived crate preview, run `tools/build_deck.py --crated` and then
 pass `--crates --tractor` to `tools/render_preview.py`.
 For the extended trailer, run `tools/build_deck.py --extended`, then open

@@ -1,5 +1,6 @@
 module Base
 {
+    model AcesHighwayDualWheel { mesh = AcesHighwayDualWheel, texture = Vehicles/AcesHighwayDualWheel, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900AircraftDeckMarkers { mesh = AcesW900AircraftDeckMarkers, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
     model AcesW900AircraftDeckStops { mesh = AcesW900AircraftDeckStops, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
     model AcesW900ExtendedDeckMarkers { mesh = AcesW900ExtendedDeckMarkers, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
@@ -223,19 +224,19 @@ module Base
         template = Tire/part/TireRearRight,
         part TireFrontLeft
         {
-            model InflatedTirePlusWheel { file = Rotators.TrailerVanFrontWheelLeft, scale = 1.08, }
+            model InflatedTirePlusWheel { file = Base.AcesHighwayDualWheel, scale = 1.08, }
         }
         part TireFrontRight
         {
-            model InflatedTirePlusWheel { file = Rotators.TrailerVanFrontWheelRight, scale = 1.08, }
+            model InflatedTirePlusWheel { file = Base.AcesHighwayDualWheel, scale = 1.08, }
         }
         part TireRearLeft
         {
-            model InflatedTirePlusWheel { file = Rotators.TrailerVanRearWheelLeft, scale = 1.08, }
+            model InflatedTirePlusWheel { file = Base.AcesHighwayDualWheel, scale = 1.08, }
         }
         part TireRearRight
         {
-            model InflatedTirePlusWheel { file = Rotators.TrailerVanRearWheelRight, scale = 1.08, }
+            model InflatedTirePlusWheel { file = Base.AcesHighwayDualWheel, scale = 1.08, }
         }
         template = Suspension/part/SuspensionFrontLeft,
         template = Suspension/part/SuspensionFrontRight,

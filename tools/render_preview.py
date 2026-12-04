@@ -76,15 +76,18 @@ def wheel_mesh(asset, paint):
     return mesh
 
 
-def load_wheels(empty_offset, paint):
-    mesh = wheel_mesh("vehicles_SemiTruck_Wheel_Double", paint)
+def load_wheels(empty_offset):
+    source = load_model("AcesHighwayDualWheel")
+    mesh = source.data
+    bpy.data.objects.remove(source, do_unlink=True)
     script = (media / "scripts/AcesW900AircraftTrailer.txt").read_text(encoding="utf-8")
     wells = re.findall(r"wheel (\w+)\s*\{[^}]*offset =\s*([^,]+)", script)
     wells = wells[-4:] if extended else wells[:4]
     wheel_scales = {
-        axle + side: float(scale)
-        for axle, side, scale in re.findall(
-            r"file = Rotators\.TrailerVan(Front|Rear)Wheel(Left|Right), scale = ([\d.]+)", script
+        name: float(scale)
+        for name, scale in re.findall(
+            r"part Tire(FrontLeft|FrontRight|RearLeft|RearRight)\s*\{\s*"
+            r"model InflatedTirePlusWheel \{ file = Base\.AcesHighwayDualWheel, scale = ([\d.]+)", script
         )
     }
     assert len(wells) == len(wheel_scales) == 4
@@ -92,9 +95,9 @@ def load_wheels(empty_offset, paint):
     for name, offset in wells:
         x, y, z = map(float, offset.split())
         scale = wheel_scales[name]
-        wheel = bpy.data.objects.new("W900 " + name, mesh)
+        wheel = bpy.data.objects.new("Highway " + name, mesh)
         wheel.location = (x, z, y)
-        wheel.scale = (-scale if name.endswith("Right") else scale, scale, scale)
+        wheel.scale = (scale, scale, scale)
         bpy.context.collection.objects.link(wheel)
         copy = wheel.copy()
         copy.location.x += empty_offset
@@ -168,10 +171,12 @@ empty = deck.copy()
 empty.name = "Empty semitrailer"
 bpy.context.collection.objects.link(empty)
 empty.location.x = -8.7
-wheel_texture = w900_media / "textures/vehicles/Trucks/vehicles_rSemiTruck_Wheel.png"
-wheel_paint = material("W900 wheels", (.11,.11,.11), wheel_texture)
-empty_wheels = load_wheels(empty.location.x, wheel_paint)
-tractor = load_sleeper(wheel_paint) if with_tractor else []
+empty_wheels = load_wheels(empty.location.x)
+tractor = []
+if with_tractor:
+    wheel_texture = w900_media / "textures/vehicles/Trucks/vehicles_rSemiTruck_Wheel.png"
+    wheel_paint = material("W900 wheels", (.11,.11,.11), wheel_texture)
+    tractor = load_sleeper(wheel_paint)
 pavement = material("Concrete", (.23,.24,.23))
 box("Concrete apron", (0,0,-.778), (200,200,.10), pavement)
 ground = bpy.context.object

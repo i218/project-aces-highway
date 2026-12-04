@@ -1,6 +1,6 @@
 version=1
 title=AceProject - Highway
-description=[b]Two road semitrailers for transporting aircraft behind a W900.[/b]
+description=[b]Two road semitrailers for transporting aircraft with compatible fifth-wheel tractors.[/b]
 description=
 description=[h2]Transport[/h2]
 description=[list]
@@ -9,7 +9,7 @@ description=[*]The Rafale B has a transport cover on both platforms. On the exte
 description=[*]Park the trailer and shut down the aircraft nearby. Leave the cockpit and use the outside [b]V[/b] menu or right-click anywhere on the deck. Unload to either side or behind the trailer on clear, solid ground at the same level.
 description=[*]Each trailer has two side toolboxes. If the game does not spawn its key, check the unlocked left toolbox.
 description=[*]Load and unload aircraft with the current Project Aces Core. To carry cargo forward from Highway 0.0.22 or earlier, unload it with the old version before updating.
-description=[*]With the F-16 and Car Wreck Congestion enabled, find one loaded convoy on the approach to the Dixie pileup. One soldier carries the tractor key. The F-16's access card is in the ignition.
+description=[*]With the F-16, Car Wreck Congestion and either W900 or Petyarbuilt enabled, find one loaded convoy on the approach to the Dixie pileup. One soldier carries the tractor key. The F-16's access card is in the ignition.
 description=[/list]
 description=
 description=[h2]Supported aircraft mods[/h2]
@@ -34,6 +34,7 @@ description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=38255
 description=[/list]
 description=
 description=[h2]Supported tractors[/h2]
+description=Both semitrailers include their own wheels. Enable any of the following tractor mods for towing.
 description=[list]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3409472393]W900 Semi-Truck[/url] (Kenworth W900, using the fifth-wheel interaction)
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3403314193]Autotsar Tuning Atelier - Petyarbuilt 379 [B42][/url] (standard cab, Sleeper and Sleeper Long, via the semitrailer coupling menu)
