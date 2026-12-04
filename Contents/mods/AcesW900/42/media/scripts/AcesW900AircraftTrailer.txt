@@ -188,8 +188,8 @@ module Base
         mechanicType = 2,
         mass = 3400,
         /* Spawn height is computed from the bounds before suspension settles. */
-        extents = 3.54 2.088 14.65,
-        physicsChassisShape = 3.54 0.28 13.58,
+        extents = 3.62 2.088 14.65,
+        physicsChassisShape = 3.62 0.28 13.58,
         centerOfMassOffset = 0 0.26 0,
         shadowExtents = 3.54 14.65,
         shadowOffset = 0 0,
@@ -452,7 +452,7 @@ module Base
         template! = Base.AcesW900TrailerBase,
         model { file = AcesW900AircraftDeck, scale = 1.0, offset = 0 0 0, }
         useChassisPhysicsCollision = false,
-        physics box { offset = 0 0.265 0, extents = 3.54 0.28 13.58, rotate = 0 0 0, }
+        physics box { offset = 0 0.265 0, extents = 3.62 0.28 13.58, rotate = 0 0 0, }
         /* The landing legs support the trailer nose until it is coupled. */
         physics box { offset =  0.70 -0.315 4.45, extents = 0.32 0.70 0.36, rotate = 0 0 0, }
         physics box { offset = -0.70 -0.315 4.45, extents = 0.32 0.70 0.36, rotate = 0 0 0, }
@@ -463,12 +463,13 @@ module Base
         template! = Base.AcesW900TrailerBase,
         model { file = AcesW900ExtendedDeck, scale = 1.0, offset = 0 0 0, }
         mass = 3900,
-        extents = 4.28 2.088 17.40,
+        extents = 4.35 2.088 17.40,
+        physicsChassisShape = 4.35 0.28 14.81,
         suspensionStiffness = 52,
         suspensionCompression = 5.4,
         maxSuspensionTravelCm = 8,
         useChassisPhysicsCollision = false,
-        physics box { offset = 0 0.265 0.61, extents = 4.28 0.28 14.81, rotate = 0 0 0, }
+        physics box { offset = 0 0.265 0.61, extents = 4.35 0.28 14.81, rotate = 0 0 0, }
         physics box { offset =  0.84 -0.315 5.251, extents = 0.384 0.70 0.425, rotate = 0 0 0, }
         physics box { offset = -0.84 -0.315 5.251, extents = 0.384 0.70 0.425, rotate = 0 0 0, }
         /* Axle carrier limits chassis penetration when the rear suspension bottoms out. */

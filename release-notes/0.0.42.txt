@@ -3,6 +3,7 @@
 [h2]Semitrailers[/h2]
 [list]
 [*]Both semitrailers sit slightly higher at the front when uncoupled.
+[*]Side collision now follows the outer edges of both decks.
 [*]Both platforms can use the shared Core surface material in isometric view with Zombie Buddy. The original finish remains available as a fallback.
 [*]Extended the front frame rails and added a crossmember on both semitrailers. Viewpoint keeps the trailer frame visible near the camera. Parkour support uses the deck height and follows the steps down to the coupling plate.
 [*]Corrected the deck material and texture maps used by both semitrailers in isometric view. Revised the extended semitrailer suspension and axle clearance so it no longer sinks as far when it settles.
