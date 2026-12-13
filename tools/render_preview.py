@@ -14,6 +14,7 @@ with_tractor = "--tractor" in args
 crates = "--crates" in args
 hardware = "--hardware" in args
 tail_detail = "--tail-detail" in args
+packed = extended or "--packed" in args
 output.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -158,22 +159,28 @@ def box(name, center, scale, paint):
     obj.data.materials.append(paint)
 
 
-if extended:
-    deck = load_model("AcesW900ExtendedDeck", "AcesW900DeckBody")
-else:
-    deck = load_model("AcesW900AircraftDeck", "AcesW900DeckBody")
+deck_name = "AcesW900ExtendedDeck" if extended else "AcesW900AircraftDeck"
+deck = load_model(deck_name, "AcesW900DeckBody")
+for side in ("L","R"):
+    lid = load_model(deck_name+"Lid"+side+"Closed", "AcesW900DeckBody")
+    lid.parent = deck
 if crates:
     load_model("AcesW900CratedAircraft", "AcesW900AircraftDeck",
                Path(__file__).resolve().parents[1] / "build/cargo-previews/assets")
-elif extended:
-    load_model("AcesW900PackedF16", "AcesW900PackedCargo")
+elif packed:
+    load_model("AcesW900PackedF16" if extended else "AcesW900PackedF16Standard", "AcesW900PackedCargo")
 else:
-    load_model("AcesW900CoveredF16")
+    load_model("AcesW900AssembledF16", "AcesW900PackedCargo")
 empty = deck.copy()
 empty.name = "Empty semitrailer"
 bpy.context.collection.objects.link(empty)
 empty.location.x = -8.7
 empty_wheels = load_wheels(empty.location.x)
+for lid in deck.children:
+    copy = lid.copy()
+    bpy.context.collection.objects.link(copy)
+    copy.parent = empty
+    empty_wheels.append(copy)
 tractor = []
 if with_tractor:
     wheel_texture = w900_media / "textures/vehicles/Trucks/vehicles_rSemiTruck_Wheel.png"

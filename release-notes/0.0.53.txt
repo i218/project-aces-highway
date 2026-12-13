@@ -1,0 +1,8 @@
+[h1]AceProject - Highway 0.0.53[/h1]
+
+[list]
+[*]Both semitrailers have separate toolbox lids with matching interaction zones. Each lid opens, closes and locks independently.
+[*]Pack or unpack a loaded F-16 directly from either trailer's V or context menu. Both transport configurations use the F-16's textured exterior.
+[*]The aircraft disappears from the deck when unloading starts. It reappears on the deck if the unload is refused.
+[*]The extended semitrailer can carry static F-16 displays from Real USA. Park beside a complete display and load it through the outside V menu or the deck context menu. Unload it onto a clear, level area with room for the full display.
+[/list]

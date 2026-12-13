@@ -44,7 +44,7 @@ public final class AircraftCargoVisual {
 
     @LuaMethod(name="AcesW900ShowAircraftCargo", global=true)
     public static void show(BaseVehicle trailer, String script) {
-        if (GameServer.server || !AircraftRoadCargo.supports(trailer, 0)) return;
+        if (GameServer.server || !HighwayTrailer.matches(trailer)) return;
         var part = trailer.getPartById("AcesW900Cargo");
         if (part == null) return;
         var style = script == null ? null : AIRFRAMES.get(script);
@@ -64,7 +64,7 @@ public final class AircraftCargoVisual {
             && ScriptManager.instance.getVehicle(script) != null;
         part.setModelVisible("rafale", rafale);
         if (source == null) return;
-        for (var model : components(source, style, modelPrefix, AircraftRoadCargo.extendedDeck(trailer)))
+        for (var model : components(source, style, modelPrefix, HighwayTrailer.extended(trailer)))
             trailer.setModelVisible(part, model, true);
     }
 

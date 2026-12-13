@@ -1,12 +1,9 @@
 package aces.w900;
 
 import java.util.Map;
-import me.zed_0xff.zombie_buddy.Exposer.LuaClass;
-import se.krka.kahlua.integration.annotations.LuaMethod;
 import se.krka.kahlua.vm.KahluaTable;
 import zombie.vehicles.BaseVehicle;
 
-@LuaClass(name="AcesW900.AircraftCargoProfile")
 public final class AircraftCargoProfile {
     static final String F16 = "Base.VSCF16Block40";
     static final String RAFALE = "Base.VSCRafaleB";
@@ -39,7 +36,6 @@ public final class AircraftCargoProfile {
         return script == null ? null : AIRCRAFT.get(script);
     }
 
-    @LuaMethod(name="AcesW900IsTransportAircraft", global=true)
     public static boolean isTransportAircraft(BaseVehicle vehicle) {
         return vehicle != null && find(vehicle.getScriptName()) != null;
     }

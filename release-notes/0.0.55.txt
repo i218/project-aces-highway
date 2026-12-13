@@ -1,0 +1,14 @@
+[h1]AceProject - Highway 0.0.55[/h1]
+
+[h2]Aircraft transport[/h2]
+[list]
+[*]Pack or unpack a loaded F-16 from the trailer's V or context menu. Both configurations show the textured exterior.
+[*]The extended semitrailer can carry complete static F-16 displays from Real USA. Load them using the V or deck context menu and unload on a clear, level area. The display restores its upper pieces after an interrupted save.
+[*]The deck copy is hidden during unloading. It reappears if the unload is refused or the trailer's parts are initialized again while cargo is still aboard.
+[/list]
+
+[h2]Semitrailers[/h2]
+[list]
+[*]Adjusted hitch height and trailer weight so the landing legs clear the road when towed by a Petyarbuilt. Aircraft now add a scaled load to the trailer while being carried.
+[*]Toolbox lids have separate interaction zones and open, close and lock independently. The standard vehicle interaction key also opens or closes the nearest lid.
+[/list]

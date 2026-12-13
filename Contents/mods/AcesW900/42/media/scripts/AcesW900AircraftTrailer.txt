@@ -1,5 +1,6 @@
 module Base
 {
+    item AcesHighwayCargoWeight { ItemType = base:normal, Weight = 0, Icon = CarBattery, }
     model AcesHighwayDualWheel { mesh = AcesHighwayDualWheel, texture = Vehicles/AcesHighwayDualWheel, shader = vsc_highway_opaque, static = true, invertX = false, }
     model AcesW900AircraftDeckMarkers { mesh = AcesW900AircraftDeckMarkers, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
     model AcesW900AircraftDeckStops { mesh = AcesW900AircraftDeckStops, texture = Vehicles/AcesW900Lamps, shader = vsc_highway_lamps, static = true, invertX = false, }
@@ -148,6 +149,17 @@ module Base
         scale = 1.0,
     }
 
+    model AcesW900AircraftDeckLidLClosed { mesh = AcesW900AircraftDeckLidLClosed, texture = Vehicles/AcesW900DeckBody, shader = vsc_highway_opaque, static = true, invertX = false, }
+    model AcesW900AircraftDeckLidLOpen { mesh = AcesW900AircraftDeckLidLOpen, texture = Vehicles/AcesW900DeckBody, shader = vsc_highway_opaque, static = true, invertX = false, }
+    model AcesW900AircraftDeckLidRClosed { mesh = AcesW900AircraftDeckLidRClosed, texture = Vehicles/AcesW900DeckBody, shader = vsc_highway_opaque, static = true, invertX = false, }
+    model AcesW900AircraftDeckLidROpen { mesh = AcesW900AircraftDeckLidROpen, texture = Vehicles/AcesW900DeckBody, shader = vsc_highway_opaque, static = true, invertX = false, }
+    model AcesW900ExtendedDeckLidLClosed { mesh = AcesW900ExtendedDeckLidLClosed, texture = Vehicles/AcesW900DeckBody, shader = vsc_highway_opaque, static = true, invertX = false, }
+    model AcesW900ExtendedDeckLidLOpen { mesh = AcesW900ExtendedDeckLidLOpen, texture = Vehicles/AcesW900DeckBody, shader = vsc_highway_opaque, static = true, invertX = false, }
+    model AcesW900ExtendedDeckLidRClosed { mesh = AcesW900ExtendedDeckLidRClosed, texture = Vehicles/AcesW900DeckBody, shader = vsc_highway_opaque, static = true, invertX = false, }
+    model AcesW900ExtendedDeckLidROpen { mesh = AcesW900ExtendedDeckLidROpen, texture = Vehicles/AcesW900DeckBody, shader = vsc_highway_opaque, static = true, invertX = false, }
+    model AcesW900AssembledF16 { mesh = AcesW900AssembledF16, texture = Vehicles/AcesW900PackedCargo, shader = vsc_highway_opaque, static = true, invertX = false, }
+    model AcesW900PackedF16Standard { mesh = AcesW900PackedF16Standard, texture = Vehicles/AcesW900PackedCargo, shader = vsc_highway_opaque, static = true, invertX = false, }
+
     model AcesW900CoveredF16
     {
         mesh = AcesW900CoveredF16,
@@ -193,7 +205,7 @@ module Base
         textureDamage2Shell = Vehicles/AcesW900DeckNeutral,
         mechanicType = 2,
         /* Keep towing resistance within the supported tractors' traction range. */
-        mass = 1450,
+        mass = 1300,
         /* Spawn height is computed from the bounds before suspension settles. */
         extents = 3.62 2.088 14.65,
         physicsChassisShape = 3.62 0.28 13.58,
@@ -247,6 +259,7 @@ module Base
         area TireFrontRight { xywh = -1.75 -3.74 1 1, }
         area TireRearLeft   { xywh =  1.75 -4.79 1 1, }
         area TireRearRight  { xywh = -1.75 -4.79 1 1, }
+        part AcesW900CargoWeight { category = nodisplay, }
         part AcesW900Cargo
         {
             category = nodisplay,
@@ -366,6 +379,8 @@ module Base
             model workshopHomemadeGyroReserveCan { file = AcesW900_workshopHomemadeGyroReserveCan, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }
             model covered { file = AcesW900CoveredF16, scale = 1.0, }
             model wrap { file = AcesW900TiedownsF16, scale = 1.0, }
+            model assembled { file = AcesW900AssembledF16, scale = 1.0, }
+            model packed { file = AcesW900PackedF16Standard, scale = 1.0, }
             model rafale { file = AcesW900CoveredRafale, scale = 1.0, }
             model nightfang1 { file = AcesW900PortableMH92Nightfang1, scale = 2.5, offset = 0 0.927 -1.5, rotate = 0 0 0, }
             model nightfang2 { file = AcesW900PortableMH92Nightfang2, scale = 2.5, offset = 0 0.927 -1.5, rotate = 0 0 0, }
@@ -397,8 +412,8 @@ module Base
             model cobraTies { file = AcesW900TiedownsAH1SuperCobra, scale = 1.0, }
             lua { create = AcesW900.initCargo, init = AcesW900.initCargo, }
         }
-        area AcesW900ToolboxL { xywh =  1.88 2.04 0.65 1.30, }
-        area AcesW900ToolboxR { xywh = -1.88 -0.185 0.65 5.71, }
+        area AcesW900ToolboxL { xywh = -1.88 2.04 0.65 1.30, }
+        area AcesW900ToolboxR { xywh =  1.88 -0.185 0.65 5.71, }
         /* Left and Right in a door ID make the native key roll treat it as a side door into the cab. */
         part AcesW900ToolboxL
         {
@@ -412,7 +427,9 @@ module Base
             anim Lock { sound = VehicleTrunkLockStandard, }
             anim Unlock { sound = VehicleTrunkUnlockStandard, }
             anim IsLocked { sound = VehicleDoorIsLockedStandard, }
-            lua { create = Vehicles.Create.TrunkDoor, use = Vehicles.Use.TrunkDoor, }
+            model lidClosed { file = AcesW900AircraftDeckLidLClosed, }
+            model lidOpen { file = AcesW900AircraftDeckLidLOpen, }
+            lua { create = Vehicles.Create.TrunkDoor, init = AcesW900.initToolbox, use = Vehicles.Use.TrunkDoor, }
         }
         part AcesW900ToolboxR
         {
@@ -426,7 +443,9 @@ module Base
             anim Lock { sound = VehicleTrunkLockStandard, }
             anim Unlock { sound = VehicleTrunkUnlockStandard, }
             anim IsLocked { sound = VehicleDoorIsLockedStandard, }
-            lua { create = Vehicles.Create.TrunkDoor, init = AcesW900.initRightToolbox, use = Vehicles.Use.TrunkDoor, }
+            model lidClosed { file = AcesW900AircraftDeckLidRClosed, }
+            model lidOpen { file = AcesW900AircraftDeckLidROpen, }
+            lua { create = Vehicles.Create.TrunkDoor, init = AcesW900.initToolbox, use = Vehicles.Use.TrunkDoor, }
         }
         part AcesW900Lamps
         {
@@ -438,7 +457,8 @@ module Base
         }
         attachment trailerTruck
         {
-            offset = 0 0.23 7.12,
+            /* Leave ground clearance under the landing legs after coupling. */
+            offset = 0 0.09 7.12,
             rotate = 0 0 0,
             canAttach = trailerTruck,
             updateconstraint = false,
@@ -480,7 +500,7 @@ module Base
     {
         template! = Base.AcesW900TrailerBase,
         model { file = AcesW900ExtendedDeck, scale = 1.0, offset = 0 0 0, }
-        mass = 1650,
+        mass = 1500,
         extents = 4.35 2.088 17.40,
         physicsChassisShape = 4.35 0.28 14.81,
         useChassisPhysicsCollision = false,
@@ -499,11 +519,21 @@ module Base
         area TireFrontRight { xywh = -2.10 -3.74 1 1, }
         area TireRearLeft   { xywh =  2.10 -4.79 1 1, }
         area TireRearRight  { xywh = -2.10 -4.79 1 1, }
-        area AcesW900ToolboxL { xywh =  2.26 2.407 0.65 1.53, }
-        area AcesW900ToolboxR { xywh = -2.26 0.0553 0.65 6.1906, }
+        area AcesW900ToolboxL { xywh = -2.26 2.407 0.65 1.53, }
+        area AcesW900ToolboxR { xywh =  2.26 0.0553 0.65 6.1906, }
+        part AcesW900ToolboxL
+        {
+            model lidClosed { file = AcesW900ExtendedDeckLidLClosed, }
+            model lidOpen { file = AcesW900ExtendedDeckLidLOpen, }
+        }
+        part AcesW900ToolboxR
+        {
+            model lidClosed { file = AcesW900ExtendedDeckLidRClosed, }
+            model lidOpen { file = AcesW900ExtendedDeckLidROpen, }
+        }
         part AcesW900Cargo
         {
-            model covered { file = AcesW900PackedF16, scale = 1.0, }
+            model packed { file = AcesW900PackedF16, scale = 1.0, }
             model wrap { file = AcesW900TiedownsF16Extended, scale = 1.0, }
             model rafale { file = AcesW900PackedRafale, scale = 1.0, }
             model nightfang1 { file = AcesW900PortableMH92Nightfang1, scale = 2.5, offset = 0 0.927 0, rotate = 0 0 0, }
@@ -514,7 +544,7 @@ module Base
         }
         attachment trailerTruck
         {
-            offset = 0 0.23 8.40,
+            offset = 0 0.09 8.40,
             rotate = 0 0 0,
             canAttach = trailerTruck,
             updateconstraint = false,

@@ -6,7 +6,7 @@ from PIL import Image
 from bake_deck_finish import bake_deck_finish
 
 root = Path(__file__).resolve().parents[1]
-media = root / "Contents/mods/AcesW900/42/media"
+media = Path(sys.argv[sys.argv.index("--media")+1]) if "--media" in sys.argv else root / "Contents/mods/AcesW900/42/media"
 extended = "--extended" in sys.argv
 crated = "--crated" in sys.argv
 name = "AcesW900CratedAircraft" if crated else "AcesW900ExtendedDeck" if extended else "AcesW900AircraftDeck"
@@ -15,6 +15,7 @@ triangles = []
 uvs = []
 body_faces = []
 body_boxes = []
+lid_triangles = {}
 record_body = not crated
 tile = 48
 palette = [(48, 64, 60), (86, 73, 54), (117, 98, 71), (37, 42, 41),
@@ -101,17 +102,25 @@ for side in (-1,1):
     # Tool cabinet mounted under the side rail, with a recessed lid and latch.
     rear, front = (-3.04, 2.67) if side == -1 else (1.41, 2.67)
     midpoint, length = (rear+front)/2, front-rear
-    beam((side*1.39,-.112,midpoint),(.61,.49,length),0)
-    beam((side*1.701,-.112,midpoint),(.022,.444,length-.07),3)
+    # The cabinet has a recessed interior behind its moving outer panels.
+    for y in (-.338,.113):
+        beam((side*1.39,y,midpoint),(.61,.038,length),0)
+    for station in (rear+.025,front-.025):
+        beam((side*1.39,-.112,station),(.61,.42,.05),0)
+    beam((side*1.105,-.112,midpoint),(.043,.42,length-.10),3)
     doors = 3 if side == -1 else 1
     span = length / doors
     for door in range(doors):
         station = rear + span * (door + .5)
+        first = len(triangles)
         beam((side*1.714,-.113,station),(.021,.400,span-.116),8)
-        for hinge in (station-span*.31, station+span*.31):
-            beam((side*1.732,.065,hinge),(.035,.043,.09),9)
         beam((side*1.734,-.142,station),(.024,.118,.192),10)
         beam((side*1.75,-.112,station),(.026,.039,.143),9)
+        lid_triangles.setdefault(side, []).extend(range(first, len(triangles)))
+        for hinge in (station-span*.31, station+span*.31):
+            beam((side*1.732,.085,hinge),(.035,.043,.09),9)
+    for panel in range(1, doors):
+        beam((side*1.39,-.112,rear+span*panel),(.61,.42,.04),3)
     for station in (rear+.24, front-.24) if side == 1 else (rear+.24,-1.61,-.23,1.12,front-.24):
         beam((side*1.36,.143,station),(.54,.086,.07),3)
     # Frame web reinforcement, side markers and rub-rail fasteners.
@@ -231,9 +240,36 @@ def write_mesh(name, model_dir):
 
 model_dir = root/"build/cargo-previews/assets" if crated else media/"models_X"
 model_dir.mkdir(parents=True, exist_ok=True)
-write_mesh(name, model_dir)
 if crated:
+    write_mesh(name, model_dir)
     sys.exit(0)
+
+deck_vertices, deck_uvs = vertices[:], uvs[:]
+deck_triangles = triangles[:]
+
+
+def write_faces(model, indices, transform):
+    vertices[:] = [transform(deck_vertices[i]) for face in indices for i in deck_triangles[face]]
+    uvs[:] = [deck_uvs[i] for face in indices for i in deck_triangles[face]]
+    triangles[:] = [(i,i+1,i+2) for i in range(0,len(vertices),3)]
+    write_mesh(model, model_dir)
+
+
+def open_lid(point, side):
+    pivot = side*1.72*(1.20 if extended else 1)
+    x,y,z = point
+    x,y = x-pivot,y-.085
+    angle = side*math.radians(100)
+    return pivot+x*math.cos(angle)-y*math.sin(angle), .085+x*math.sin(angle)+y*math.cos(angle), z
+
+
+lid_faces = {face for faces in lid_triangles.values() for face in faces}
+body = [i for i in range(len(deck_triangles)) if i not in lid_faces]
+write_faces(name, body, lambda point: point)
+for side, faces in lid_triangles.items():
+    suffix = "LidL" if side == 1 else "LidR"
+    write_faces(name+suffix+"Closed", faces, lambda point: point)
+    write_faces(name+suffix+"Open", faces, lambda point: open_lid(point, side))
 
 for kind in ("Markers", "Stops"):
     vertices.clear()

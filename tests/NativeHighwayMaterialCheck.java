@@ -77,7 +77,9 @@ public final class NativeHighwayMaterialCheck {
             GL.createCapabilities();
             Path media = Path.of(args[1]);
             verify(media, "vsc_highway_opaque",
-                List.of("AcesHighwayDualWheel", "AcesW900CoveredF16", "AcesW900PackedF16"));
+                List.of("AcesHighwayDualWheel", "AcesW900CoveredF16", "AcesW900AssembledF16", "AcesW900PackedF16",
+                    "AcesW900PackedF16Standard", "AcesW900AircraftDeckLidLClosed", "AcesW900AircraftDeckLidROpen",
+                    "AcesW900ExtendedDeckLidLOpen", "AcesW900ExtendedDeckLidRClosed"));
             verify(media, "vsc_highway_lamps",
                 List.of("AcesW900AircraftDeckMarkers", "AcesW900AircraftDeckStops",
                     "AcesW900ExtendedDeckMarkers", "AcesW900ExtendedDeckStops"));

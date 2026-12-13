@@ -46,7 +46,7 @@ public final class PatchViewpointTrailerFrame {
     }
 
     public static void capture(Object frame, ModelSlotRenderData slot, BaseVehicle trailer) {
-        if (!AircraftRoadCargo.supports(trailer, 0) || slot.modelData.isEmpty()) return;
+        if (!HighwayTrailer.matches(trailer) || slot.modelData.isEmpty()) return;
         var root = slot.modelData.getFirst();
         if (root.xfrm == null || !root.xfrm.isFinite()) return;
         if (trailer.getVehicleTowedBy() == null) return;
@@ -63,7 +63,7 @@ public final class PatchViewpointTrailerFrame {
         try {
             var scene = renderer.scene.get(frame);
             var pose = new Matrix4f((Matrix4f) renderer.placement.get(null)).mul(root.xfrm);
-            float width = AircraftRoadCargo.extendedDeck(trailer) ? 1.2f : 1f;
+            float width = HighwayTrailer.extended(trailer) ? 1.2f : 1f;
             var point = new Vector3f();
             for (int side = -1; side <= 1; side += 2) {
                 var rear = pose.transformPosition(side * (stops ? 1.33f : 1.54f) * width, .217f, -6.898f, point);

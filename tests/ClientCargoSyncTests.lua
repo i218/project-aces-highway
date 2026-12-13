@@ -14,9 +14,10 @@ local player={getCurrentSquare=function() return square end,getVehicle=function(
 getPlayer=function() return player end
 getSpecificPlayer=getPlayer
 local function vehicle(id,script,x)
+    local cargo={setModelVisible=function(_,model,visible) updates[#updates+1]={model,visible} end}
     return {getId=function() return id end,getScriptName=function() return script end,getX=function() return x end,getY=function() return 0 end,
-        getCurrentSquare=function() return square end,getPartById=function()
-            return {setModelVisible=function(_,id,visible) updates[#updates+1]={id,visible} end}
+        getCurrentSquare=function() return square end,getPartById=function(_,part)
+            if part=="AcesW900Cargo" then return cargo end
         end}
 end
 local trailer,plane=vehicle(12,"Base.AcesW900AircraftTrailer",1),vehicle(13,"Base.VSCF16Block40",3)
@@ -41,10 +42,11 @@ getCore=function() return {getZoom=function() return 1 end} end
 local picked
 IsoObjectPicker={Instance={PickVehicle=function() return picked end}}
 local vehicles={trailer,plane}
-AcesW900={workshopAircraft={},channel="AcesW900",trailer=trailer:getScriptName(),extended=extended:getScriptName(),
+AcesW900={f16="Base.VSCF16Block40",workshopAircraft={},channel="AcesW900",trailer=trailer:getScriptName(),extended=extended:getScriptName(),
+    realUSADisplay={cargoId="Highway.RealUSAF16",findNearby=function() return {{x=5,y=6}} end},
     isTrailer=function(v) return v==trailer or v==extended end,
     isTransportAircraft=function(v) return v==plane end,petyarbuiltTractor=function() end}
-getVehicleById=function(id) if id==12 then return trailer end end
+getVehicleById=function(id) if id==12 then return trailer elseif id==14 then return extended end end
 getScriptManager=function() return {getVehicle=function(_,s) return s=="Base.VSCF16Block40" or s=="Base.VSCRafaleB" end} end
 getCell=function() return {getVehicles=function() return {iterator=function()
     local i=0
@@ -66,18 +68,18 @@ local function menu()
     return self
 end
 ISContextMenu={getNew=function() return menu() end}
-local function response(action,result,cargoStatus)
-    callbacks.OnServerCommand("AcesW900","result",{action=action,trailer=12,slot=0,result=result,cargoStatus=cargoStatus})
+local function response(action,result,cargoStatus,packed)
+    callbacks.OnServerCommand("AcesW900","result",{action=action,trailer=12,slot=0,result=result,cargoStatus=cargoStatus,packed=packed})
 end
 function testHighwayClient()
     response("view","loaded:Base.VSCF16Block40")
-    assert(#updates==2 and updates[1][1]=="covered" and updates[2][1]=="wrap")
+    assert(#updates==1 and updates[1][1]=="assembled" and updates[1][2])
     response("view","loaded:Base.VSCF16Block40")
-    assert(#updates==2)
+    assert(#updates==1)
     response("view","loaded:Base.VSCRafaleB")
-    assert(#updates==5 and not updates[3][2] and not updates[4][2] and updates[5][1]=="rafale" and updates[5][2])
+    assert(#updates==3 and not updates[2][2] and updates[3][1]=="rafale" and updates[3][2])
     response("view","empty")
-    assert(#updates==6 and updates[6][1]=="rafale" and not updates[6][2])
+    assert(#updates==4 and updates[4][1]=="rafale" and not updates[4][2])
     response("view","empty","empty")
     local context=menu()
     callbacks.OnFillWorldObjectContextMenu(0,context,nil,false)
@@ -93,7 +95,7 @@ function testHighwayClient()
     context=menu()
     callbacks.OnFillWorldObjectContextMenu(0,context,nil,false)
     local unload=context.rows[1].child.rows
-    assert(#unload==4, "menu did not refresh after remote loading")
+    assert(#unload==5, "menu did not refresh after remote loading")
     for idx,side in ipairs({-1,1,0}) do
         unload[idx].callback()
         assert(sent[#sent].verb=="unload" and sent[#sent].args.side==side and sent[#sent].args.token==token)
@@ -111,11 +113,29 @@ function testHighwayClient()
     response("view","loaded:Base.VSCF16Block40",token)
     radial=menu()
     ISVehicleMenu.FillPartMenu(0,nil,radial,trailer)
-    assert(#radial.rows==3)
+    assert(#radial.rows==4)
     for i,side in ipairs({-1,1,0}) do
         radial.rows[i].callback()
         assert(sent[#sent].verb=="unload" and sent[#sent].args.side==side and sent[#sent].args.token==token)
     end
+    assert(radial.rows[4].text=="IGUI_AcesW900_pack")
+    radial.rows[4].callback()
+    assert(sent[#sent].verb=="pack" and sent[#sent].args.token==token)
+    local transition=#updates
+    response("view","loaded:Base.VSCF16Block40",token,true)
+    assert(#updates==transition+2 and updates[transition+1][1]=="assembled" and not updates[transition+1][2])
+    assert(updates[transition+2][1]=="packed" and updates[transition+2][2])
+    local cargo=trailer:getPartById("AcesW900Cargo")
+    cargo:setModelVisible("packed",false)
+    AcesW900.invalidateCargoModels(trailer)
+    response("view","loaded:Base.VSCF16Block40",token,true)
+    assert(updates[#updates][1]=="packed" and updates[#updates][2],
+        "An unchanged manifest must restore models after part initialization")
+    radial=menu()
+    ISVehicleMenu.FillPartMenu(0,nil,radial,trailer)
+    assert(radial.rows[4].text=="IGUI_AcesW900_unpack")
+    response("view","pending","busy")
+    assert(updates[#updates][1]=="packed" and not updates[#updates][2])
     radial=menu()
     ISVehicleMenu.FillPartMenu(0,nil,radial,plane)
     assert(#radial.rows==0)
@@ -156,5 +176,15 @@ function testHighwayClient()
     AcesW900.deck.registerWalkSurfaces()
     assert(registered[AcesW900.trailer][2]==.400 and registered[AcesW900.extended][9]==8.0122)
     assert(registered[AcesW900.trailer][45]==7.305 and registered[AcesW900.extended][45]==7.305*1.18)
+    callbacks.OnServerCommand("AcesW900","result",{action="view",trailer=14,result="empty",cargoStatus="empty"})
+    radial=menu()
+    ISVehicleMenu.FillPartMenu(0,nil,radial,extended)
+    local option=radial.rows[#radial.rows]
+    assert(option.text=="IGUI_AcesW900_loadRealUSADisplay")
+    option.callback()
+    assert(sent[#sent].verb=="loadDisplay" and sent[#sent].args.x==5 and sent[#sent].args.y==6)
+    local before=#updates
+    callbacks.OnServerCommand("AcesW900","result",{action="view",trailer=14,result="loaded:Highway.RealUSAF16",cargoStatus=token})
+    assert(#updates==before+1 and updates[before+1][1]=="assembled")
     print("PASS Highway client sync, stock V and Viewpoint radial proxy, entire deck picking and walk registration")
 end

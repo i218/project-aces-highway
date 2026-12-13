@@ -144,8 +144,7 @@ def rack_lashing(package, station, span):
     return fittings + lashing(package, station, span, .65)
 
 
-def side_lashing(package, station):
-    span = 2.01
+def side_lashing(package, station, span):
     fittings = []
     for x in (-span,span):
         fittings += step((x,station,.384),(.245,.32,.09),"Frame")
@@ -177,43 +176,81 @@ def save_atlas(texture_name):
     atlas.save()
 
 
-def build_f16():
-    body = transformed(group("Aircraft"), Matrix.Translation((0,0,.51)))
+def wheel_supports(fore):
+    supports = []
+    # Contact points of the three wheels in the transport source.
+    for x, station, radius, width in ((-1.221,-.512,.304,.38), (1.233,-.512,.304,.38), (-.034,3.074,.23,.25)):
+        y = station + fore
+        supports += step((x,y,.456),(width+.12,2*radius+.16,.108),"Wood")
+        for direction in (-1,1):
+            pitch = Matrix.Rotation(direction*radians(25),4,"X")
+            supports += step((x,y+direction*(radius-.037),.559),(width,.11,.11),"Wood",pitch)
+    return supports
+
+
+def build_assembled():
+    transform = Matrix.Translation((0,-.88,.51))
+    body = transformed(group("Aircraft"), transform)
+    assemblies = ("Left wing assembly", "Right wing assembly",
+                  "Left stabilizer assembly", "Right stabilizer assembly", "Vertical tail assembly")
+    cargo = body + [tri for name in assemblies for tri in transformed(group(name), transform)]
+    for rail in (-1.06,1.06):
+        cargo += step((rail,.31,.451),(.20,5.95,.102),"Wood")
+    for station in (-2.62,1.94,2.91):
+        cargo += step((0,station,.478),(2.81,.41,.052),"Wood")
+    cargo += wheel_supports(-.88)
+    for station in (4.25,-3.95):
+        cargo += lashing(body,station,1.61,.49)
+        for x in (-1.61,1.61):
+            cargo += tie_down_eye(x,station,.45)
+    save_model("AcesW900AssembledF16", cargo)
+
+
+def build_f16(extended):
+    fore = 0 if extended else -.88
+    wing = 5.66 if extended else 4.86
+    tail = -4.88 if extended else -4.72
+    deck_span = 2.01 if extended else 1.69
+    body = transformed(group("Aircraft"), Matrix.Translation((0,fore,.51)))
+    wing_angle = 0 if extended else radians(36)
     parts = [
-        packed(group("Left wing assembly"), Matrix.Identity(4), 5.66, .53),
-        packed(group("Right wing assembly"), Matrix.Rotation(radians(180),4,"Z"), 5.67, .92),
-        packed(group("Left stabilizer assembly"), Matrix.Rotation(radians(90),4,"Z"), -4.88, .49),
-        packed(group("Right stabilizer assembly"), Matrix.Rotation(radians(-90),4,"Z"), -4.88, .70),
-        packed(group("Vertical tail assembly"), Matrix.Rotation(radians(90),4,"Y"), -4.88, .91),
+        packed(group("Left wing assembly"), Matrix.Rotation(wing_angle,4,"Y"), wing, .53),
+        packed(group("Right wing assembly"), Matrix.Rotation(wing_angle,4,"Y") @ Matrix.Rotation(radians(180),4,"Z"), wing+.01, .92),
+        packed(group("Left stabilizer assembly"), Matrix.Rotation(radians(90),4,"Z"), tail, .49),
+        packed(group("Right stabilizer assembly"), Matrix.Rotation(radians(-90),4,"Z"), tail, .70),
+        packed(group("Vertical tail assembly"), Matrix.Rotation(radians(90),4,"Y"), tail, .91),
     ]
     airframe = bvh(body)
     for part in parts:
         assert not airframe.overlap(bvh(part)), "Stowed assembly intersects the fuselage or landing gear"
     cargo = body + [tri for part in parts for tri in part]
+    cargo += wheel_supports(fore)
     for rail in (-1.07,1.07):
-        cargo += step((rail, .85, .453), (.20,3.45,.106), "Wood")
-        cargo += step((rail,5.65,.455), (.19,4.45,.11), "Frame")
-        cargo += step((rail,-4.9,.443), (.19,3.3,.086), "Frame")
+        cargo += step((rail,.85+fore,.453), (.20,3.45,.106), "Wood")
+        cargo += step((rail,wing,.455), (.19,4.10 if extended else 3.70,.11), "Frame")
+        cargo += step((rail,tail,.443), (.19,3.3,.086), "Frame")
     for y in (-.52,3.08):
-        cargo += step((0,y,.482),(2.91,.51,.057),"Wood")
-    for y in (4.15,7.1):
-        cargo += step((0,y,.492),(3.91,.16,.08),"Wood")
-    for y in (-6,-3.7):
+        cargo += step((0,y+fore,.482),(2.91,.51,.057),"Wood")
+    for y in (wing-1.45,wing+1.44):
+        cargo += step((0,y,.492),(2*deck_span-.12,.16,.08),"Wood")
+    for y in (tail-1.12,tail+1.18):
         cargo += step((0,y,.462),(2.90,.15,.095),"Wood")
     for y in (1.42,-2.92):
-        cargo += lashing(body, y, 1.92)
-        for x in (-1.92,1.92):
-            cargo += step((x,y,.442),(.21,.17,.084),"Frame")
+        cargo += lashing(body, y+fore, deck_span-.09)
+        for x in (-deck_span+.09,deck_span-.09):
+            cargo += step((x,y+fore,.442),(.21,.17,.084),"Frame")
     wings = parts[0]+parts[1]
     tail = parts[2]+parts[3]+parts[4]
     # Each package has one strap tied to its rack and one to the side rails.
-    wing_fittings = rack_lashing(wings, 4.35, 1.93) + side_lashing(wings, 6.97)
+    wing_fittings = rack_lashing(wings, wing-1.31, deck_span-.08) + side_lashing(wings, wing+1.31, deck_span)
     assert not airframe.overlap(bvh(wing_fittings)), "Wing tie-downs intersect the fuselage or landing gear"
     cargo += wing_fittings
-    cargo += rack_lashing(tail, -4.72, 1.56) + side_lashing(tail, -5.46)
-    save_model("AcesW900PackedF16", cargo)
-    save_atlas("AcesW900PackedCargo")
+    cargo += rack_lashing(tail, -4.72, 1.53) + side_lashing(tail, -5.46, deck_span)
+    save_model("AcesW900PackedF16" if extended else "AcesW900PackedF16Standard", cargo)
 
 
 if __name__ == "__main__":
-    build_f16()
+    build_assembled()
+    build_f16(True)
+    build_f16(False)
+    save_atlas("AcesW900PackedCargo")

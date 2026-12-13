@@ -22,7 +22,12 @@ if (Test-Path -LiteralPath $compiledPackage) {
     Get-ChildItem -LiteralPath $compiledPackage -Filter '*.class' -File |
         ForEach-Object { Remove-Item -LiteralPath $_.FullName }
 }
-$javaSources = Get-ChildItem -LiteralPath (Join-Path $repo 'src/java/aces/w900') -Filter '*.java' -File
+# AcesW900CargoStorage.lua exclusively uses Core's VehicleCargo service.
+# The Lua-only dedicated-server round trip covers convoy spawn, restart,
+# rejected placement, retry and a second unload with the same receipt.
+# The old implementation stays in source as a reference for its manifest format.
+$javaSources = Get-ChildItem -LiteralPath (Join-Path $repo 'src/java/aces/w900') -Filter '*.java' -File |
+    Where-Object Name -ne 'AircraftRoadCargo.java'
 & $compiler --release 21 -g:none -encoding UTF-8 -cp $classpath -d $classes.FullName @($javaSources.FullName)
 if ($LASTEXITCODE -ne 0) { throw 'W900 Java compilation failed.' }
 $media = Join-Path $repo 'Contents/mods/AcesW900/42/media/java'

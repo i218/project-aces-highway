@@ -4,7 +4,7 @@ description=[b]Two road semitrailers for transporting aircraft with compatible f
 description=
 description=[h2]Transport[/h2]
 description=[list]
-description=[*]Aircraft are visibly secured with cables. The F-16 is carried with its cockpit covered or with its wings and tail stowed. The Huey, Nightfang and SuperCobra carry their rotor blades on the deck. The Cessna 172 keeps its wings fitted.
+description=[*]Aircraft are visibly secured with cables. Pack or unpack the F-16 from the trailer menu while it is loaded. When packed, its wings and tail are secured separately. The Huey, Nightfang and SuperCobra carry their rotor blades on the deck. The Cessna 172 keeps its wings fitted.
 description=[*]The Rafale B has a transport cover on both platforms. On the extended platform its wings, canards and fin are secured separately on the deck.
 description=[*]Park the trailer and shut down the aircraft nearby. Leave the cockpit and use the outside [b]V[/b] menu or right-click anywhere on the deck. Unload to either side or behind the trailer on clear, solid ground at the same level.
 description=[*]Each trailer has a 25-unit left toolbox, a 75-unit right toolbox and a spare wheel in a cradle ahead of the left tandem. If the game does not spawn its key, check the unlocked left toolbox.
@@ -13,9 +13,10 @@ description=[*]With the F-16, Car Wreck Congestion and either W900 or Petyarbuil
 description=[/list]
 description=
 description=[h2]Supported aircraft mods[/h2]
-description=Enable the aircraft mod for the vehicle you want to carry. The Chinook, Black Hawk and LV-93 require the extended semitrailer.
+description=Enable the relevant mod for the aircraft you want to carry. The Chinook, Black Hawk, LV-93 and Real USA F-16 displays require the extended semitrailer.
 description=[list]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3824481785]Project Aces - F-16CM Block 40 Fighting Falcon[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3829712469]Real USA[/url] (static F-16 displays)
 description=[*]Project Aces - Dassault Rafale B (local build)
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3794278331]Cessna 172 Plane Pack[/url] (Cessna 172, PA-18 Super Cub and Midwest Hornet)
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790837432]MiG-29 Jet[/url]

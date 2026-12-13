@@ -7,7 +7,7 @@ local aircraft = {}
 local token = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 local square = {getZ=function() return 0 end}
 local player = {getCurrentSquare=function() return square end, isDead=function() return false end,
-    getX=function() return 0 end, getY=function() return 0 end}
+    getX=function() return 0 end, getY=function() return 0 end, getVehicle=function() end}
 for id, vehicle in ipairs({trailer,extended}) do
     vehicle.getSqlId = function() return id end
     vehicle.getCurrentSquare = function() return square end
@@ -22,9 +22,12 @@ isServer = function() return false end
 getTimestampMs = function() return 0 end
 
 local stored = "empty"
-AcesW900 = {storage={
-    available=function() return false end,
+local available, packed = false, false
+AcesW900 = {f16="Base.VSCF16Block40",storage={
+    available=function() return available end,
     status=function() return stored end, script=function() return "Base.VSCF16Block40" end,
+    isPacked=function() return packed end,
+    setPacked=function(_,_,value) packed=value;return true end,
     tick=function() end,
 }}
 function require(name)
@@ -32,7 +35,8 @@ function require(name)
     if name == "AcesW900WorkshopAircraftParked" then return function() return true end end
     if name == "AcesW900TrailerKeys" then return { track=function() end, style=function() end } end
     if name == "AcesW900TrailerAlignment" then return { apply=function() return "aligned" end } end
-    assert(name == "AcesW900CargoStorage")
+    if name == "AcesW900RealUSADisplay" then return { status=function() return nil end } end
+    assert(name == "AcesW900CargoStorage" or name == "VSC/Registry")
 end
 getVehicleById = function(id) return ({[12]=trailer,[13]=stock,[14]=aircraft,[15]=extended})[id] end
 function testW900()
@@ -53,6 +57,29 @@ function testW900()
     player.getX = function() return 0 end
     assert(C.handle(player,"unload",{trailer=12,side=1,token=token})=="unavailable")
     assert(C.handle(player,"status",{trailer=12})==token)
+
+    available=true
+    trailer.getVehicleTowedBy=function() end
+    trailer.isStopped=function() return true end
+    trailer.getUpVectorDot=function() return 1 end
+    trailer.getForwardVector=function() return {x=function() return 0 end,z=function() return 1 end} end
+    Vector3f={new=function() return {} end}
+    local visible, packView
+    C.publishCargoView=function(_,view,_,_,isPacked) visible,packView=view,isPacked end
+    assert(C.handle(player,"pack",{trailer=12,token=token})=="packed" and packView)
+    assert(C.handle(player,"unpack",{trailer=12,token=token})=="unpacked" and not packView)
+    C.storage.unload=function()
+        assert(visible=="pending","the trailer must be hidden before spawning the aircraft")
+        return "unsafeGround"
+    end
+    assert(C.handle(player,"unload",{trailer=12,side=1,token=token})=="unsafeGround")
+    assert(visible=="loaded:Base.VSCF16Block40", "a rejected unload must restore the deck copy")
+    C.storage.unload=function()
+        assert(visible=="pending","the trailer must be hidden before spawning the aircraft")
+        stored="busy"
+        return "busy"
+    end
+    assert(C.handle(player,"unload",{trailer=12,side=1,token=token})=="busy" and visible=="pending")
 
     local modData, key = {}, {}
     local created, storedKey, entered, opened = 0, nil, false, false

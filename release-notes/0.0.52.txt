@@ -1,0 +1,5 @@
+[h1]AceProject - Highway 0.0.52[/h1]
+
+[list]
+[*]The extended semitrailer can carry static F-16 displays from Real USA. Park beside a complete display and load it through the outside V menu or the deck context menu. Unload it onto a clear, level area with room for the full display.
+[/list]

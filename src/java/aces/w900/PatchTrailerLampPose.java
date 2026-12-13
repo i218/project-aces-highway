@@ -15,7 +15,7 @@ public final class PatchTrailerLampPose {
         if (slot.modelData.isEmpty()) return;
         var root = slot.modelData.getFirst();
         if (root.modelInstance == null || !(root.modelInstance.object instanceof BaseVehicle vehicle)
-            || !AircraftRoadCargo.supports(vehicle, 0) || root.xfrm == null || !root.xfrm.isFinite()) return;
+            || !HighwayTrailer.matches(vehicle) || root.xfrm == null || !root.xfrm.isFinite()) return;
         // The lenses already contain their offsets from the deck in the mesh.
         for (var part : slot.modelData) {
             if (part != root && part.xfrm != null && part.model != null
