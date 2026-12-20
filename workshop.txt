@@ -30,7 +30,7 @@ description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=38219
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3807588367]Little Bird[/url]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819451599]Gyrocopters[/url] (factory and homemade)
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3822736890]LV-93 Business Jet[/url]
-description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842315345]Cumulus Sparrow[/url]
+description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842315345]Cirrus SF50 Vision Jet (formerly Cumulus Sparrow)[/url]
 description=[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3825500218]FTZ Helicopters[/url] (Hummingbird, Orca and Hellcat, all 12 liveries)
 description=[/list]
 description=

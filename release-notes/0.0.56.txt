@@ -1,0 +1,5 @@
+[h1]AceProject - Highway 0.0.56[/h1]
+[list]
+[*]Updated the Cirrus SF50 Vision Jet (formerly Cumulus Sparrow) for Xainner's Hangar 2.0. The trailer now uses the split wings, V-tail, new engine and closed doors from the aircraft mod.
+[*]Loading checks the new landing gear state. Lower the gear and park the jet before loading.
+[/list]

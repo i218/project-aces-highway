@@ -124,15 +124,23 @@ module Base
     model AcesW900_workshopAirBuzzSparrow2 { mesh = vehicles/SPR_Body|spr_fus_fr, texture = Vehicles/SPR_FusFR, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopAirBuzzSparrow3 { mesh = vehicles/SPR_Body|spr_fus_rl, texture = Vehicles/SPR_FusRL, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopAirBuzzSparrow4 { mesh = vehicles/SPR_Body|spr_fus_rr, texture = Vehicles/SPR_FusRR, shader = vehiclewheel, static = true, invertX = false, }
-    model AcesW900_workshopAirBuzzSparrow5 { mesh = vehicles/SPR_Body|spr_wing, texture = Vehicles/SPR_Wing, shader = vehiclewheel, static = true, invertX = false, }
-    model AcesW900_workshopAirBuzzSparrow6 { mesh = vehicles/SPR_Body|spr_tail, texture = Vehicles/SPR_Tail, shader = vehiclewheel, static = true, invertX = false, }
-    model AcesW900_workshopAirBuzzSparrow7 { mesh = vehicles/SPR_Body|spr_eng, texture = Vehicles/SPR_Eng, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow5 { mesh = vehicles/SPR_Body|spr_wingL, texture = Vehicles/SPR_Wing, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow6 { mesh = vehicles/SPR_Body|spr_tailL, texture = Vehicles/SPR_Tail, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow7 { mesh = vehicles/SPR_Body|spr_eng1, texture = Vehicles/SPR_Eng, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopAirBuzzSparrow8 { mesh = vehicles/SPR_Body|spr_shell, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopAirBuzzSparrow9 { mesh = vehicles/SPR_Body|spr_aill, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopAirBuzzSparrow10 { mesh = vehicles/SPR_Body|spr_ailr, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopAirBuzzSparrow11 { mesh = vehicles/SPR_Body|spr_rvl, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopAirBuzzSparrow12 { mesh = vehicles/SPR_Body|spr_rvr, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900_workshopAirBuzzSparrow13 { mesh = vehicles/SPR_Body|spr_gear, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow14 { mesh = vehicles/SPR_Body|spr_wingR, texture = Vehicles/SPR_Wing, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow15 { mesh = vehicles/SPR_Body|spr_tailR, texture = Vehicles/SPR_Tail, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow16 { mesh = vehicles/SPR_Body|spr_fair, texture = Vehicles/SPR_Wing, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow17 { mesh = vehicles/SPR_Body|spr_flapl, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow18 { mesh = vehicles/SPR_Body|spr_flapr, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow19 { mesh = vehicles/SPR_Body|spr_door, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow20 { mesh = vehicles/SPR_Body|spr_bagdoor, texture = Vehicles/SPR_Shell, shader = vehiclewheel, static = true, invertX = false, }
+    model AcesW900_workshopAirBuzzSparrow21 { mesh = vehicles/SPR_Body|spr_interior, texture = Vehicles/SPR_Interior, shader = vehiclewheel, static = true, invertX = false, }
     model AcesW900TiedownsAirBuzzSparrow { mesh = AcesW900TiedownsAirBuzzSparrow, texture = Vehicles/AcesW900AircraftDeck, static = true, invertX = false, }
 
     model AcesW900_workshopGyrocopterReserveCan { mesh = vehicles/Gyrocopter_ReserveCan, texture = Vehicles/Gyrocopter_Atlas, shader = vehiclewheel, static = true, invertX = false, }
@@ -373,6 +381,14 @@ module Base
             model workshopAirBuzzSparrow11 { file = AcesW900_workshopAirBuzzSparrow11, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
             model workshopAirBuzzSparrow12 { file = AcesW900_workshopAirBuzzSparrow12, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
             model workshopAirBuzzSparrow13 { file = AcesW900_workshopAirBuzzSparrow13, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow14 { file = AcesW900_workshopAirBuzzSparrow14, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow15 { file = AcesW900_workshopAirBuzzSparrow15, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow16 { file = AcesW900_workshopAirBuzzSparrow16, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow17 { file = AcesW900_workshopAirBuzzSparrow17, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow18 { file = AcesW900_workshopAirBuzzSparrow18, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow19 { file = AcesW900_workshopAirBuzzSparrow19, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow20 { file = AcesW900_workshopAirBuzzSparrow20, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
+            model workshopAirBuzzSparrow21 { file = AcesW900_workshopAirBuzzSparrow21, scale = 0.1, offset = 0 1.402 0.58226, rotate = 0 0 0, }
             model workshopAirBuzzSparrowTies { file = AcesW900TiedownsAirBuzzSparrow, scale = 1, }
             model workshopGyrocopterReserveCan { file = AcesW900_workshopGyrocopterReserveCan, scale = 1, offset = 0 1.252 0.44313, rotate = 0 0 0, }
             model workshopHomemadeGyroFuelCanMount { file = AcesW900_workshopHomemadeGyroFuelCanMount, scale = 1, offset = 0 1.252 1.15525, rotate = 0 0 0, }

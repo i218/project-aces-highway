@@ -1,6 +1,6 @@
 # AceProject - Highway
 
-Aircraft transport for Project Zomboid B42.22 and Project Aces Core 0.0.227
+Aircraft transport for Project Zomboid B42.22–42.23 and Project Aces Core 0.0.227
 or newer. Enable the add-on on the server and clients in
 multiplayer. Loading, unloading and trailer keys work in Lua through the
 normal game APIs. Zombie Buddy is optional for cargo model rendering.
@@ -44,6 +44,9 @@ The Huey and SuperCobra carry their stowed blades on rubber rollers. The Nightfa
 carries its main blades in two stacks and its tail rotor flat on rubber blocks.
 The stowed parts are visual and the vehicle's saved equipment stays intact.
 Aircraft which overhang the platform keep their original scale.
+The Cirrus Vision Jet 2.0.0 uses Xainner's Hangar (checked with 2.0.7).
+Lower the gear before loading. The trailer references the jet's own model
+with both wings attached. Allow clearance for the full 11.69-unit span.
 The Rafale B uses its covered transport airframe on both trailers. Its wings,
 canards and fin are secured separately on the extended trailer.
 Both semitrailers include their own dual-wheel model. Install any supported

@@ -40,6 +40,14 @@ return function(vehicle, profile)
         if aircraft and aircraft.Landing and aircraft.Landing.inspect then
             return aircraft.Landing.inspect(vehicle)
         end
+    elseif profile.xhangar then
+        -- Xainner's Hangar 2.0 defaults to down when XHangarGear is unset.
+        if XHangar and XHangar.gearDown then
+            local ok, down = pcall(XHangar.gearDown, vehicle)
+            if not ok or down ~= true then return false end
+        elseif (data.XHangarGear or data.WingsmithGear) == "up" then
+            return false
+        end
     elseif profile.wingsmith and data.WingsmithGear == "up" then
         return false
     end
