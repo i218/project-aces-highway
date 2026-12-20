@@ -1,0 +1,47 @@
+name: Mod checks
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validate mod metadata and packaged assets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, subprocess, zipfile
+
+          files = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+          roots = [Path(f).parent for f in files if f == '42/mod.info' or f.endswith('/42/mod.info')]
+          if not roots:
+              raise SystemExit('Missing Build 42 mod.info')
+          for root in roots:
+              fields = dict(line.split('=', 1) for line in (root / 'mod.info').read_text(encoding='utf-8-sig').splitlines() if '=' in line)
+              if not all(fields.get(key, '').strip() for key in ('name', 'id')):
+                  raise SystemExit(f'Invalid metadata in {root}')
+              print(root, fields['id'])
+          for name in files:
+              if '/media/' not in name:
+                  continue
+              path = Path(name)
+              if path.suffix == '.json':
+                  json.loads(path.read_text(encoding='utf-8-sig'))
+              elif path.suffix == '.jar':
+                  with zipfile.ZipFile(path) as jar:
+                      if jar.testzip() or not any(x.endswith('.class') for x in jar.namelist()):
+                          raise SystemExit(f'Invalid JAR: {name}')
+          PY
+      - name: Parse game Lua
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lua5.1
+          git ls-files -z '*/media/lua/*.lua' | xargs -0 -n1 luac5.1 -p
